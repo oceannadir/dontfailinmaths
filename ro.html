@@ -1,0 +1,522 @@
+<!DOCTYPE html>
+<html lang="ro">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>dontfailinmaths · LINA study hub</title>
+<meta name="claude:search" content="Hub de studiu pentru cursul de Linear Algebra din anul întâi de game development: trigonometrie, cercul unitate, funcții sinus, vectori, cinematică, dot și cross product, dinamică, matrici, transformări 2D și scene graphs. Lecții cu obiective, desene, exerciții rezolvate direct în pagină și pași GeoGebra, mock exams, formule și un studio de game dev în care formulele controlează un joc cu tancuri.">
+
+<script>try{const t=localStorage.getItem('lina-theme')||(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light');document.documentElement.dataset.theme=t}catch(e){}</script>
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="katex.min.css">
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+<nav class="top" aria-label="Sections"><div class="scroll" id="nav"><a class="brand" href="#start">dontfail<i>inmaths</i></a><a href="#studio">Studio</a><a href="#setup">GeoGebra</a><a href="#plan">Plan</a><a href="#l0">0 Aritmetică</a><a href="#l1">1 Triunghiuri</a><a href="#l2">2 Cercul unitate</a><a href="#l3">3 Funcții</a><a href="#l4">4 Vectori</a><a href="#l5">5 Cinematică</a><a href="#l6">6 Dot product</a><a href="#l7">7 Cross product</a><a href="#l8">8 Dinamică</a><a href="#l9">9 Matrici</a><a href="#l10">10 Transformări</a><a href="#l11">11 Scene graphs</a><a href="#mock">Mock exams</a><a href="#formule">Formule</a></div></nav>
+<section class="view" id="start">
+<div class="marq" aria-hidden="true"><span>★ bun venit pe dontfailinmaths ★ examenul e pe 15 ianuarie ★ nou: tot Studio-ul e gata, 31 de tickete ★ rezolvă, bifează, livrează ★ fără calculator la partea pe hârtie!!! ★ ★ bun venit pe dontfailinmaths ★ examenul e pe 15 ianuarie ★ nou: tot Studio-ul e gata, 31 de tickete ★ rezolvă, bifează, livrează ★ fără calculator la partea pe hârtie!!! ★ </span></div>
+<div class="band hero"><div class="wrap herogrid">
+<div>
+<p class="eyebrow">al doilea creier · linear algebra</p>
+<h1>Linear Algebra, <span>de la zero</span> până la examen.</h1>
+<p class="lead">Tot cursul LINA de la Howest DAE, explicat pas cu pas, cu termenii în engleză ca la examen. Fiecare lecție are obiectivele oficiale, teoria desenată, exemple rezolvate, exerciții pe care le rezolvi direct aici și pașii în GeoGebra. Iar în Studio construiești un joc din formule.</p>
+<p class="cta"><a href="#studio" class="bigcta">►► CLICK AICI CA SĂ JOCI ȘI SĂ ÎNVEȚI ◄◄<small>un joc cu tancuri care te învață tot cursul, câte o formulă pe rând</small></a></p><p class="cta2">sau citește întâi teoria: <a href="#l0">lecția 0 →</a> · <a href="#setup">instalează GeoGebra →</a> · <a href="#plan">planul de studiu →</a></p><div class="count"><svg class="burst" viewBox="0 0 200 200" style="transform:rotate(-6deg)" aria-label="zile rămase"><polygon points="100,0 112,20 130,4 136,26 158,14 156,38 180,34 170,56 194,60 178,78 200,92 180,104 198,122 176,128 188,150 164,150 168,176 146,166 138,190 122,174 106,198 94,178 76,194 70,172 48,184 48,160 24,166 32,142 6,136 24,118 2,102 22,90 4,70 28,64 16,40 42,42 40,16 62,28 70,4 86,22" fill="#FFFF00"/><text id="days" x="100" y="104" text-anchor="middle" font-size="58" fill="#000">–</text><text x="100" y="134" text-anchor="middle" font-size="17" fill="#000">zile rămase</text></svg><svg class="burst" viewBox="0 0 200 200" style="transform:rotate(5deg)" aria-label="gata"><polygon points="100,0 112,20 130,4 136,26 158,14 156,38 180,34 170,56 194,60 178,78 200,92 180,104 198,122 176,128 188,150 164,150 168,176 146,166 138,190 122,174 106,198 94,178 76,194 70,172 48,184 48,160 24,166 32,142 6,136 24,118 2,102 22,90 4,70 28,64 16,40 42,42 40,16 62,28 70,4 86,22" fill="#FF00FF"/><text id="pct" x="100" y="104" text-anchor="middle" font-size="58" fill="#FFFF00">0%</text><text x="100" y="134" text-anchor="middle" font-size="17" fill="#FFFF00">gata</text></svg><span class="examd">examen: 15 ianuarie</span></div>
+<div class="fmt">
+<div><h4>Partea 1 · pen &amp; paper</h4><p>80 de minute, books closed, <strong>fără calculator</strong>. Se notează pașii, nu doar rezultatul.</p></div>
+<div><h4>Partea 2 · GeoGebra</h4><p>40 de minute în <strong>Exam Mode</strong>. Rezultatele se dau cu <strong>5 zecimale</strong>.</p></div>
+</div>
+</div>
+<div class="uc" aria-label="Unit circle"><span class="tag">★ joacă-te cu mine ★</span>
+<svg id="ucsvg" viewBox="0 0 420 330" role="img" aria-label="Unit circle with sin and cos"></svg>
+<div class="row"><label for="ucang">Unghi α</label><input type="range" id="ucang" min="0" max="360" value="150"><b id="ucdeg">150°</b></div>
+<div class="vals"><div>rad<b id="ucrad"></b></div><div>cos α<b id="uccos"></b></div><div>sin α<b id="ucsin"></b></div><div>tan α<b id="uctan"></b></div></div>
+</div>
+</div></div>
+<div class="band"><div class="wrap">
+<h2>Progresul tău</h2>
+<p>Bifezi obiectivele și rezolvi exercițiile, iar progresul se salvează pe dispozitivul ăsta, în browserul ăsta.</p>
+<div class="prog" id="prog"></div>
+<h3>Mută progresul pe alt dispozitiv</h3>
+<p>Progresul nu pleacă de pe dispozitiv. Ca să-l muți (de pe laptop pe telefon, de exemplu): apeși <strong>Copy progress</strong> aici, trimiți textul pe celălalt dispozitiv, îl lipești acolo și apeși <strong>Load progress</strong>.</p>
+<div class="row"><button class="chk" id="expbtn" type="button">Copy progress</button><button class="btn2" id="impbtn" type="button">Load progress</button><span id="expmsg" class="res"></span></div>
+<textarea id="exptxt" aria-label="Progress" placeholder="Aici apare textul cu progresul tău, sau lipești unul pe care vrei să-l încarci"></textarea>
+<p class="hint">Rezolvi direct aici, dar examenul real se dă pe hârtie și fără calculator. Din când în când scrie pașii și de mână.</p>
+<h3>Materialele oficiale</h3>
+<p>Tot ce citează hub-ul e pe LEHO, la cursul MTS1 · Linear Algebra:</p>
+<ul><li><strong>Theo00–Theo12</strong>: obiectivele de examen pentru fiecare săptămână</li><li><strong>Lab Activity 01–12</strong>: exercițiile de lab, exact tipul de probleme de la examen</li><li><strong>Lab Solutions</strong>: soluțiile oficiale (PDF + .ggb)</li><li><strong>Lab08 Mock Lab Exam</strong>: mock exam-ul oficial, cu soluții</li><li>modulul <strong>GEOGEBRA CLASSIC 6 only!</strong>: installer-ul și manualul</li><li><strong>BOOK Animation Maths</strong>: răspunsurile și errata cărții</li></ul>
+</div></div>
+</section>
+<section class="view lesson" id="studio">
+<div class="sbar"><h1>Studio: <span>Tank Outpost</span></h1><span class="stag">tu ești gameplay programmer-ul · înveți o formulă → rezolvi misiuni → livrezi mecanica</span><span class="sgo"><a href="#studio" data-go="board">toate ticketele ↓</a> · <a href="#studio" data-go="how">cum funcționează?</a></span></div>
+<div class="ws">
+<div class="stage"><svg id="stsvg" viewBox="0 0 640 400" aria-label="Game map"></svg><div class="hud" id="sthud" aria-live="polite"></div></div>
+<div id="stpanel"></div>
+</div>
+<div class="band board" id="board"><div class="wrap">
+<h2>Toate ticketele</h2>
+<details id="how"><summary>cum funcționează?</summary><p>Fiecare ticket e o mecanică de implementat, iar matematica e implementarea. Fluxul e mereu același: citești brief-ul, înveți conceptul pas cu pas, apoi rezolvi misiuni pe 2–3 niveluri de dificultate. Răspunsul tău chiar mișcă tancul, deci vezi pe hartă dacă ai lovit. Când termini toate nivelurile, mecanica intră în joc: o încerci la <strong>Playtest</strong>.</p></details>
+<div id="tklist"></div>
+</div></div>
+</section>
+
+<section class="view lesson" id="setup"><div class="band"><div class="wrap">
+<h2>GeoGebra Classic 6: instalare și primii pași</h2>
+<p>La examen lucrezi obligatoriu în <strong>GeoGebra Classic 6 standalone</strong> (aplicația instalată, nu site-ul) și fără calculator. Partea de GeoGebra valorează cam o treime din examen, deci merită să o exersezi până devine reflex.</p>
+<ol class="steps">
+<li><h4>Instalează aplicația</h4><p>Descarcă installer-ul și rulează-l. Dacă Windows întreabă, apeși „Run anyway”. Nu e nevoie de cont.</p><div class="dls"><a class="dl main" href="https://leho-howest.instructure.com/courses/33406/files/6487110/download?download_frd=1" rel="noopener">⬇ GeoGebra Classic 6 · Windows<small>versiunea de la profesor (6.0.857), de pe LEHO · trebuie să fii logat</small></a><a class="dl alt" href="https://download.geogebra.org/package/win-autoupdate" rel="noopener">⬇ Classic 6 · Windows<small>ultima versiune, direct de la geogebra.org</small></a><a class="dl alt" href="https://download.geogebra.org/package/mac-port" rel="noopener">⬇ Classic 6 · Mac<small>portable .zip, de la geogebra.org</small></a></div><p class="btw">Dacă poți, ia-o pe cea de pe LEHO: e exact versiunea folosită la examen. Fișierul e în modulul <strong>GEOGEBRA CLASSIC 6 only!</strong>, alături de manual.</p></li>
+<li><h4>Deschide-o corect</h4>Pornește întâi GeoGebra Classic 6. Fișierele .ggb le deschizi <em>din</em> aplicație: <strong>Menu ☰ → Open → Local file</strong>. Dublu-click pe .ggb poate deschide altă versiune.</li>
+<li><h4>Setează 5 zecimale</h4><strong>Options → Rounding → 5 Decimal Places</strong>. Examenul cere exact 5 zecimale (π = 3.14159, 2/3 = 0.66667). Numerele întregi rămân întregi (scrii 3, nu 3.00000).</li>
+<li><h4>Deschide view-urile de care ai nevoie</h4>Din meniul <strong>View</strong>: <strong>Algebra</strong> (lista obiectelor), <strong>Graphics</strong> (desenul 2D), <strong>CAS</strong> (calcul simbolic, Ctrl+Shift+K), <strong>3D Graphics</strong> (Ctrl+Shift+3) și <strong>Spreadsheet</strong> (pentru matrici).</li>
+<li><h4>Grade vs radiani</h4>GeoGebra lucrează implicit în radiani: <code>sin(30)</code> înseamnă sinus de 30 de radiani. Pentru grade pui simbolul ° cu <strong>Alt+O</strong>: <code>sin(30°)</code>. Funcțiile inverse <code>asin</code>, <code>acos</code>, <code>atan</code> dau rezultatul în radiani. Variantele <code>asind</code>, <code>acosd</code>, <code>atand</code> dau rezultatul în grade.</li>
+<li><h4>Antrenează-te în Exam Mode</h4>La examen GeoGebra rulează în <strong>Exam Mode</strong> (din Menu ☰), cu laptopul în flight mode. Exersează măcar o dată așa înainte, ca să nu te surprindă nimic. Dacă meniul arată altfel la tine, întreabă-l pe asistent la lab.</li>
+</ol>
+
+<h3>Comenzile de care ai nevoie, pe teme</h3>
+<div class="scroll"><table class="stack">
+<thead><tr><th>Temă</th><th>Comenzi (scrise în Input bar sau CAS)</th></tr></thead>
+<tbody>
+<tr><td>Calcul</td><td><code>Solve(x^2-5x-6=0)</code>, <code>NSolve(...)</code>, butonul ≈ în CAS pentru zecimale, <code>Substitute(expr, x=2)</code>, <code>Simplify(...)</code></td></tr>
+<tr><td>Triunghiuri</td><td><code>A=(0,0)</code>, <code>Polygon(A,B,C)</code>, <code>Angle(B,A,C)</code>, <code>Distance(A,B)</code>, <code>Midpoint(A,B)</code>, <code>Segment(C,M)</code>, <code>PerpendicularLine(C, Line(A,B))</code>, <code>AngleBisector(B,A,C)</code>, <code>PerpendicularBisector(A,B)</code>, <code>Intersect(f,g)</code>, <code>Circle(A,5)</code></td></tr>
+<tr><td>Funcții</td><td><code>f(x)=3 sin(2x-π/2)+1</code>, <code>Root(f, 0, 7)</code>, <code>Extremum(f,0,7)</code>, slider <code>r=Slider(0,5)</code>, <code>atan2(y,x)</code>, <code>atan2d(y,x)</code></td></tr>
+<tr><td>Vectori</td><td><code>u=Vector((3,1))</code>, <code>Vector(A,B)</code>, <code>Length(u)</code>, <code>UnitVector(u)</code>, <code>u+v</code>, <code>2u</code>, <code>u*v</code> (dot product), <code>Cross(u,v)</code>, <code>Angle(u,v)</code></td></tr>
+<tr><td>Cinematică</td><td><code>t=Slider(0,10,0.01)</code>, <code>P=(v0 cos(α) t, v0 sin(α) t - 0.5 g t^2)</code> + <strong>Trace On</strong> (click dreapta pe punct)</td></tr>
+<tr><td>Matrici</td><td><code>M={{1,2},{8,6}}</code>, <code>M*N</code>, <code>Transpose(M)</code>, <code>Determinant(M)</code>, <code>Invert(M)</code>, <code>M^3</code>, <code>Identity(3)</code></td></tr>
+<tr><td>Transformări</td><td><code>T={{1,0,3},{0,1,7},{0,0,1}}</code>, <code>ApplyMatrix(T*R*S, poly1)</code>. O matrice 3×3 aplicată unui poligon 2D e tratată în coordonate omogene.</td></tr>
+</tbody></table></div>
+<div class="note warn"><strong>Capcane frecvente:</strong> în GeoGebra <code>xy</code> e o variabilă cu numele „xy”, nu un produs, deci scrie <code>x y</code> sau <code>x*y</code>. Împărțirea se scrie cu <code>/</code>, nu cu <code>:</code>. Iar dacă uiți ° la sinus primești un rezultat greșit fără nicio eroare.</div>
+</div></div></section>
+<section class="view lesson" id="plan"><div class="band"><div class="wrap">
+<h2>Planul până pe 15 ianuarie</h2>
+<p>Lecțiile noi le termini în decembrie, iar în ianuarie doar repeți și faci mock-uri, pentru că atunci se strâng și celelalte examene. O lecție îți ia cam 2–3 ore: teoria, exercițiile, apoi aceleași exerciții în GeoGebra, iar la final ticket-urile din Studio pentru capitolul respectiv.</p>
+<div class="plan" id="plangrid"></div>
+<div class="note">Regula de aur din laburi: rezolvi întâi pe hârtie, apoi verifici în GeoGebra. La examen partea pe hârtie e fără calculator, deci trebuie să știi pe de rost valorile exacte (√2/2, √3/2, 1/2) și să lucrezi cu fracții și radicali.</div>
+</div></div></section>
+<section class="view lesson" id="l0"><div class="band"><div class="wrap">
+<h2>0 · Arithmetic refresher</h2>
+<p class="meta">Week00 · Animation Maths §1.1–1.2, §3.1–3.3 · MathsRefresher-EN p. 49–56</p>
+<p>Lecția asta e mai mult de calibrare: notațiile și termenii în engleză pe care îi folosește cursul.</p>
+<ul class="obj" data-l="l0">
+<li>Calculez cu puteri și fracții, aplic distributivitatea</li>
+<li>Fac operații cu polinoame (adunare, înmulțire, împărțire la monom, ridicare la putere)</li>
+<li>Rezolv ecuații liniare și ecuații de gradul 2 cu discriminantul</li>
+<li>Convertesc între radiani și grade</li>
+<li>Știu prefixele puterilor lui 10 și literele grecești uzuale</li>
+</ul><p class="btw">Fracțiile și puterile par banale, dar la partea pe hârtie (fără calculator!) aici se pierd cele mai multe puncte. Fă-le încet o dată, apoi repede de zece ori.</p>
+<h3>Ecuația de gradul 2 (quadratic equation)</h3>
+<div class="f">\[ax^2+bx+c=0 \;\Rightarrow\; D=b^2-4ac,\qquad x_{1,2}=\frac{-b\pm\sqrt D}{2a}\]
+\(D&gt;0\): două soluții · \(D=0\): o soluție dublă · \(D&lt;0\): nicio soluție reală</div>
+<h3>Grade ↔ radiani</h3>
+<div class="f">\[\text{rad}=\text{deg}\cdot\frac{\pi}{180}\qquad \text{deg}=\text{rad}\cdot\frac{180}{\pi}\qquad 1\text{ rad}\approx 57.2958^\circ\]</div>
+<h3>Vocabular util</h3>
+<div class="scroll"><table><thead><tr><th>Prefix</th><th>Valoare</th><th>Greacă</th><th>Folosită pentru</th></tr></thead><tbody>
+<tr><td>kilo k</td><td>10³</td><td>α β γ θ</td><td>unghiuri</td></tr>
+<tr><td>mega M</td><td>10⁶</td><td>ω (omega)</td><td>angular frequency</td></tr>
+<tr><td>milli m</td><td>10⁻³</td><td>Δ (delta)</td><td>diferență, ex. Δx</td></tr>
+<tr><td>micro µ</td><td>10⁻⁶</td><td>Σ (sigma)</td><td>sumă, ex. ΣF</td></tr>
+<tr><td>nano n</td><td>10⁻⁹</td><td>π, λ, μ</td><td>pi, lungime de undă, coeficient</td></tr>
+</tbody></table></div>
+<h3>Exercises</h3>
+<p class="hint">Type numbers or expressions (<code>2/3</code>, <code>sqrt(5200)</code>, <code>pi/6</code>, <code>3*sqrt(3)</code>, <code>sind(30)</code>), then press Check. Use the working box for your steps.</p>
+<div class="exs" data-l="l0"></div>
+<div class="gg"><strong>În GeoGebra (CAS):</strong><ol><li>View → CAS.</li><li>Scrie <code>Solve(2x^2-3x-5=0)</code> și apasă Enter.</li><li>Pentru zecimale apasă butonul ≈. Pentru grade folosește Alt+O, de exemplu <code>150° / 1</code>.</li></ol></div>
+<h3>Materiale oficiale (LEHO)</h3>
+<ul class="files"><li><code>LINA-Lab Activity 01_ArithmeticRefresher26-27.pdf</code>: 13 exerciții; ex. 13 are probleme 3D cu Pitagora</li><li><code>LINA-Lab Solution 01_...\</code>: câte un .ggb cu soluția pentru fiecare exercițiu</li><li><code>MathsRefresher-EN(2021).pdf</code></li></ul>
+</div></div></section>
+<section class="view lesson" id="l1"><div class="band"><div class="wrap">
+<h2>1 · Trigonometry fundamentals (triunghiuri)</h2>
+<p class="meta">Week01 · Animation Maths §3.1–3.3, p. 75 (scalene triangles)</p>
+<ul class="obj" data-l="l1">
+<li>Stăpânesc primitivele: unghi (orientat), radian, grad, sin, cos, tan, teorema lui Pitagora</li>
+<li>Știu vocabularul: scalene/isosceles/equilateral; median, altitude, angular bisector, perpendicular bisector; apex, foot, midpoint</li>
+<li>Aplic Pythagorean Identity sin²+cos²=1 și tan = sin/cos</li>
+<li>Aplic Law of Sines, Law of Cosines și formula ariei pentru orice triunghi</li>
+<li>În GeoGebra: desenez triunghiuri, unghiuri, cercuri și liniile speciale; rezolv formulele după o necunoscută</li>
+</ul><p class="btw">Nu învăța Law of Sines și Law of Cosines ca pe două poezii. Întreabă-te mereu: ce știu, două unghiuri sau două laturi cu unghiul dintre ele? Răspunsul îți alege formula.</p>
+<h3>Unghiul și radianul</h3>
+<p>Definiția oficială a unghiului în radiani: <strong>unghi = lungimea arcului / raza</strong>. Un cerc complet are 2π rad = 360°. Unghiul orientat (oriented angle) e pozitiv în sens invers acelor de ceasornic (counterclockwise).</p>
+<div class="f">\[\theta=\frac{\ell}{r}\qquad\text{(arcul }\ell\text{, raza }r)\]</div>
+<h3>Triunghiul dreptunghic: SOH CAH TOA</h3>
+<div class="two"><div class="f">\[\sin\alpha=\frac{\text{opposite}}{\text{hypotenuse}}\quad\cos\alpha=\frac{\text{adjacent}}{\text{hypotenuse}}\quad\tan\alpha=\frac{\text{opposite}}{\text{adjacent}}\]
+\[a^2+b^2=c^2\qquad \sin^2\alpha+\cos^2\alpha=1\qquad \tan\alpha=\frac{\sin\alpha}{\cos\alpha}\]</div>
+<svg viewBox="0 0 300 170" aria-label="Triunghi dreptunghic cu laturile denumite față de α"><polygon points="30,145 260,145 260,35" fill="none" stroke="currentColor" stroke-width="2"/><rect x="246" y="131" width="14" height="14" fill="none" stroke="currentColor"/><path d="M70,145 A40,40 0 0,0 66,128" fill="none" stroke="var(--red)" stroke-width="2"/><text x="76" y="138" fill="var(--red)" font-size="15">α</text><text x="120" y="162" font-size="14" fill="currentColor">adjacent</text><text x="266" y="95" font-size="14" fill="currentColor">opposite</text><text x="100" y="80" font-size="14" fill="var(--blue)" transform="rotate(-25 130 90)">hypotenuse</text></svg></div>
+<h3>Vocabularul de examen</h3>
+<div class="scroll"><table class="stack"><thead><tr><th>Termen</th><th>Ce înseamnă</th></tr></thead><tbody>
+<tr><td>scalene / isosceles / equilateral</td><td>toate laturile diferite / 2 laturi egale / 3 laturi egale (toate unghiurile de 60°)</td></tr>
+<tr><td>median</td><td>segmentul de la un vârf la <em>midpoint</em>-ul laturii opuse</td></tr>
+<tr><td>altitude</td><td>perpendiculara dintr-un vârf pe latura opusă; punctul unde o atinge se numește <em>foot</em></td></tr>
+<tr><td>angular bisector</td><td>dreapta care împarte unghiul în două unghiuri egale</td></tr>
+<tr><td>perpendicular bisector</td><td>dreapta perpendiculară pe o latură, care trece prin mijlocul ei (nu pleacă neapărat din vârf)</td></tr>
+<tr><td>apex</td><td>vârful unde se întâlnesc cele două laturi egale ale unui triunghi isoscel</td></tr>
+</tbody></table></div>
+<div class="two"><svg class="tri" data-tri='{"P":{"A":[0,0],"B":[8,0],"C":[2,4.5]},"lines":1}' aria-label="Median, altitude, angular bisector și perpendicular bisector într-un triunghi scalene"></svg>
+<div><p>Toate patru, desenate din C (pentru latura AB) într-un triunghi scalene:</p><ul><li><strong style="color:var(--green)">median</strong>: din C până la midpoint-ul M</li><li><strong style="color:var(--red)">altitude</strong>: din C perpendicular pe AB, cu piciorul (foot) în F</li><li><strong style="color:var(--blue)">angular bisector</strong>: împarte γ în două unghiuri egale</li><li><strong>perpendicular bisector</strong>: trece prin M, perpendicular pe AB, și nu trece prin C</li></ul><p>La un triunghi isoscel (CA = CB), toate patru coincid. La unul echilateral coincid din orice vârf.</p></div></div>
+<h3>Orice triunghi: notația</h3>
+<div class="two"><div>
+<p>De aici încolo triunghiul nu mai e neapărat dreptunghic, deci SOH CAH TOA nu mai merge direct. Ai nevoie de două legi noi. Mai întâi notația, pe care examenul o folosește peste tot:</p>
+<ul><li>vârfurile sunt <strong>A, B, C</strong>, iar unghiurile din ele sunt <strong>α, β, γ</strong></li>
+<li>latura <strong>a</strong> e <em>opusă</em> lui A (adică BC), <strong>b</strong> e opusă lui B (CA), <strong>c</strong> e opusă lui C (AB)</li></ul>
+<p>Regula de memorat: <strong>litera mică stă vizavi de litera mare</strong>. Perechea (a, α) e o „pereche opusă”, la fel (b, β) și (c, γ).</p></div>
+<svg class="tri" data-tri='{"P":{"A":[0,0],"B":[7,0],"C":[2.2,3.6]},"s":{"a":"a","b":"b","c":"c"},"g":{"A":"α","B":"β","C":"γ"},"pair":"A"}' aria-label="Triunghi cu notația a, b, c opuse lui A, B, C"></svg></div>
+
+<h3>Law of Sines: de unde vine</h3>
+<div class="two"><svg class="tri" data-tri='{"P":{"A":[0,0],"B":[7,0],"C":[2.2,3.6]},"s":{"a":"a","b":"b"},"g":{"A":"α","B":"β"},"h":"C","t":[[0.0,-0.75,"h = b·sin α","blue"],[3.9,-0.75,"h = a·sin β","blue"]]}' aria-label="Înălțimea h din C împarte triunghiul în două triunghiuri dreptunghice"></svg>
+<div><p>Duci înălțimea <strong>h</strong> din C pe AB, cu piciorul în F. Obții <strong>două triunghiuri dreptunghice</strong>, iar în fiecare poți folosi SOH:</p>
+<ul><li>în triunghiul AFC: \(\sin\alpha=\frac{h}{b}\Rightarrow h=b\sin\alpha\)</li>
+<li>în triunghiul BFC: \(\sin\beta=\frac{h}{a}\Rightarrow h=a\sin\beta\)</li></ul>
+<p>Ambele expresii sunt aceeași înălțime h, deci \(b\sin\alpha=a\sin\beta\). Împarți la \(\sin\alpha\sin\beta\) și obții \(\frac{a}{\sin\alpha}=\frac{b}{\sin\beta}\). Cu o înălțime din alt vârf iese la fel și perechea (c, γ).</p></div></div>
+<div class="f">\[\frac{a}{\sin\alpha}=\frac{b}{\sin\beta}=\frac{c}{\sin\gamma}\;(=2R)\]
+<strong>Ce înseamnă:</strong> raportul latură / sinusul unghiului opus e <em>același</em> pentru toate cele trei perechi. Consecință: unghiul cel mai mare stă vizavi de latura cea mai lungă. Raportul comun e chiar diametrul cercului circumscris (2R), lucru pe care îl vezi în Triangle lab de mai jos.<br><strong>Când îl folosești:</strong> când știi o pereche completă (o latură și unghiul ei opus) plus încă o valoare.</div>
+
+<h3>Law of Cosines: Pitagora „cu corecție”</h3>
+<div class="two"><div><p>Pitagora merge doar când unghiul e de 90°. Law of Cosines e Pitagora plus un termen de corecție pentru orice alt unghi. Derivarea pornește din aceeași înălțime h din C:</p>
+<ol><li>În AFC: \(AF=b\cos\alpha\) și \(h=b\sin\alpha\)</li>
+<li>Restul bazei: \(FB=c-b\cos\alpha\)</li>
+<li>Pitagora în BFC: \(a^2=h^2+FB^2=b^2\sin^2\alpha+(c-b\cos\alpha)^2\)</li>
+<li>Desfaci parantezele: \(a^2=b^2(\sin^2\alpha+\cos^2\alpha)+c^2-2bc\cos\alpha\)</li>
+<li>Iar cum \(\sin^2+\cos^2=1\): \(\boxed{a^2=b^2+c^2-2bc\cos\alpha}\)</li></ol></div>
+<svg class="tri" data-tri='{"P":{"A":[0,0],"B":[7,0],"C":[2.2,3.6]},"s":{"a":"a","b":"b"},"g":{"A":"α"},"h":"C","t":[[0.15,-0.75,"b·cos α","blue"],[3.3,-0.75,"c − b·cos α","red"]]}' aria-label="Baza AB împărțită de piciorul înălțimii în b cos α și c minus b cos α"></svg></div>
+<div class="f">\[a^2=b^2+c^2-2bc\cos\alpha\qquad b^2=a^2+c^2-2ac\cos\beta\qquad c^2=a^2+b^2-2ab\cos\gamma\]
+Tiparul e același în toate trei: <strong>latura din stânga</strong> e cea opusă unghiului din cosinus, iar în dreapta apar <strong>celelalte două</strong> laturi. Pentru un unghi necunoscut, întorci formula: \(\cos\gamma=\frac{a^2+b^2-c^2}{2ab}\).<br>
+<strong>Corecția are sens:</strong> la γ = 90° ai cos γ = 0 și rămâne Pitagora. La γ &lt; 90° cos e pozitiv, deci c iese <em>mai scurtă</em> decât la Pitagora. La γ &gt; 90° cos e negativ, deci c iese <em>mai lungă</em>.</div>
+
+<h3>Aria oricărui triunghi</h3>
+<div class="two"><svg class="tri" data-tri='{"P":{"B":[0,0],"C":[7,0],"A":[2.2,3.6]},"s":{"a":"a (bază)","b":"b"},"g":{"C":"γ"},"h":"A","t":[[2.45,1.3,"h = b·sin γ","blue"]]}' aria-label="Înălțimea din A pe latura a"></svg>
+<div><p>Aria e ½ · bază · înălțime. Iei baza <strong>a</strong> (BC) și duci înălțimea din A. În triunghiul dreptunghic cu ipotenuza b obții \(h=b\sin\gamma\). De aici:</p>
+<div class="f">\[\text{Area}=\tfrac12\,a\,b\,\sin\gamma\]
+Mai pe scurt: jumătate din produsul a două laturi, înmulțit cu sinusul unghiului dintre ele.</div></div></div>
+
+<h3>Care formulă? Te uiți la ce ți se dă</h3>
+<div class="scroll"><table class="stack"><thead><tr><th>Ce știi</th><th>Cod</th><th>Formula</th><th>Primul pas</th></tr></thead><tbody>
+<tr><td>3 laturi</td><td>SSS</td><td>Law of Cosines</td><td>\(\cos\gamma=\frac{a^2+b^2-c^2}{2ab}\), apoi celelalte unghiuri</td></tr>
+<tr><td>2 laturi + unghiul <em>dintre</em> ele</td><td>SAS</td><td>Law of Cosines</td><td>calculezi latura a treia, apoi treci la Law of Sines</td></tr>
+<tr><td>2 unghiuri + o latură</td><td>ASA / AAS</td><td>Law of Sines</td><td>al treilea unghi = 180° − celelalte două</td></tr>
+<tr><td>2 laturi + un unghi <em>care nu e între ele</em></td><td>SSA</td><td>Law of Sines</td><td>atenție, pot ieși <strong>două</strong> triunghiuri (vezi mai jos)</td></tr>
+</tbody></table></div>
+
+<h3>Triangle lab: trage de vârfuri</h3>
+<p>Mută A, B sau C cu mouse-ul (sau cu degetul) și urmărește cum se schimbă numerele: cele trei rapoarte din Law of Sines rămân mereu egale între ele și cu diametrul cercului. Iar bara de corecție din Law of Cosines își schimbă semnul exact când γ trece de 90°.</p>
+<div class="wid"><svg id="tlab" viewBox="0 0 640 400" style="touch-action:none" aria-label="Triunghi interactiv cu vârfuri care se pot trage"></svg>
+<div class="row"><label><input type="checkbox" id="tlcirc" checked> cercul circumscris (2R)</label><label><input type="checkbox" id="tlalt"> înălțimea din C</label></div>
+<div id="tlinfo"></div></div>
+
+<h3>Exemple rezolvate, fiecare cu desenul lui</h3>
+<p class="hint">Albastru = ce știi. Roșu = ce cauți.</p>
+<div class="ex"><h4>Exemplul 1 · AAS → Law of Sines</h4><div class="two">
+<svg class="tri" data-tri='{"P":{"A":[0,0],"B":[19.319,0],"C":[12.247,7.071]},"s":{"a":"a = 10","b":"b = ?","c":"c = ?"},"g":{"A":"30°","B":"45°","C":"γ"},"k":["a","A","B"],"u":["b","c"]}'></svg>
+<div><p>Se dau a = 10, α = 30°, β = 45°. Află b și c.</p><ol><li>Perechea completă e (a, α), deci raportul e \(\frac{10}{\sin30^\circ}=\frac{10}{1/2}=20\).</li><li>\(b=20\sin45^\circ=20\cdot\frac{\sqrt2}{2}=10\sqrt2\approx14.14\)</li><li>\(\gamma=180^\circ-30^\circ-45^\circ=105^\circ\)</li><li>\(c=20\sin105^\circ\approx19.32\)</li></ol></div></div></div>
+<div class="ex"><h4>Exemplul 2 · SAS → Law of Cosines</h4><div class="two">
+<svg class="tri" data-tri='{"P":{"C":[0,0],"B":[5,0],"A":[3.5,6.062]},"s":{"a":"a = 5","b":"b = 7","c":"c = ?"},"g":{"C":"60°"},"k":["a","b","C"],"u":["c"]}'></svg>
+<div><p>Se dau a = 5, b = 7 și unghiul dintre ele γ = 60°. Află c și aria.</p><ol><li>γ e unghiul dintre a și b, deci \(c^2=a^2+b^2-2ab\cos\gamma\).</li><li>\(c^2=25+49-2\cdot5\cdot7\cdot\frac12=74-35=39\)</li><li>\(c=\sqrt{39}\approx6.24\)</li><li>Aria \(=\frac12\cdot5\cdot7\cdot\sin60^\circ=\frac{35\sqrt3}{4}\approx15.16\)</li></ol></div></div></div>
+<div class="ex"><h4>Exemplul 3 · SSS → Law of Cosines întoarsă</h4><div class="two">
+<svg class="tri" data-tri='{"P":{"A":[0,0],"B":[8,0],"C":[4.6875,3.745]},"s":{"a":"a = 5","b":"b = 6","c":"c = 8"},"g":{"C":"γ = ?"},"k":["a","b","c"],"u":["C"]}'></svg>
+<div><p>Laturile sunt 5, 6 și 8. Cât e unghiul opus laturii celei mai lungi?</p><ol><li>Latura cea mai lungă e c = 8, deci cauți γ.</li><li>\(\cos\gamma=\frac{5^2+6^2-8^2}{2\cdot5\cdot6}=\frac{-3}{60}=-0.05\)</li><li>cos e negativ, deci unghiul e obtuz: \(\gamma=\arccos(-0.05)\approx92.87^\circ\).</li><li>Verificare: 8² = 64 &gt; 5² + 6² = 61, deci c e mai lungă decât „la Pitagora”, ceea ce înseamnă γ &gt; 90°. ✓</li></ol></div></div></div>
+<div class="ex"><h4>Exemplul 4 · SSA → cazul ambiguu (două triunghiuri!)</h4><div class="two">
+<svg id="ssafig" viewBox="0 0 360 240" aria-label="Două poziții posibile pentru B pe același cerc"></svg>
+<div><p>Se dau a = 6, b = 8, α = 40°. Află β.</p><ol><li>Perechea completă e (a, α): \(\sin\beta=\frac{b\sin\alpha}{a}=\frac{8\sin40^\circ}{6}\approx0.857\).</li><li>arcsin dă \(\beta_1\approx59.0^\circ\). Dar și \(\beta_2=180^\circ-59.0^\circ=121.0^\circ\) are același sinus!</li><li>Pe desen: latura a (lungimea 6) pornește din C și poate atinge baza în <strong>două puncte</strong>, B₁ și B₂. Ambele triunghiuri sunt valide.</li><li>Triunghiul 1: γ = 81.0°, c ≈ 9.22. Triunghiul 2: γ = 19.0°, c ≈ 3.04.</li></ol></div></div></div>
+<h3>Exercises</h3>
+<p class="hint">Type numbers or expressions (<code>2/3</code>, <code>sqrt(5200)</code>, <code>pi/6</code>, <code>3*sqrt(3)</code>, <code>sind(30)</code>), then press Check. Use the working box for your steps.</p>
+<div class="exs" data-l="l1"></div>
+<div class="gg"><strong>În GeoGebra (Lab02 §1.1.3):</strong><ol><li>Desenează triunghiul cu butonul Polygon. GeoGebra numește automat latura opusă lui A cu <em>a</em>.</li><li>Construiește liniile speciale: <code>M=Midpoint(A,B)</code> și <code>Segment(C,M)</code> (median), <code>PerpendicularLine(C,Line(A,B))</code> (altitude), <code>AngleBisector(A,C,B)</code>, <code>PerpendicularBisector(A,B)</code>.</li><li>Desenează cele 3 unghiuri cu butonul Angle și calculează suma lor în Input bar.</li><li>Mută C și observă: suma rămâne mereu 180°. Când CA = CB, liniile speciale coincid.</li></ol></div>
+<h3>Materiale oficiale (LEHO)</h3>
+<ul class="files"><li><code>LINA-Lab Activity 02_TrigonometryFundamentals26-27.pdf</code></li><li><code>LINA Lab02_...Solution\...Solution.pdf</code>: soluții cu desene, inclusiv Pool, Trump Tower și Height</li><li><code>LINA Lab02_TrigonometryFundamentals26-27(Triangle).ggb</code></li></ul>
+</div></div></section>
+<section class="view lesson" id="l2"><div class="band"><div class="wrap">
+<h2>2 · Trigonometric formulas (cercul unitate)</h2>
+<p class="meta">Week02 · Animation Maths §3.4–3.8 (fără p. 61)</p>
+<ul class="obj" data-l="l2">
+<li>Citesc sin, cos și tan pe cercul unitate pentru orice unghi</li>
+<li>Știu pe de rost valorile pentru 0°, 30°, 45°, 60°, 90° și unghiurile înrudite (120°, 135°, 180°…)</li>
+<li>Stăpânesc complementary angles și opposite angles</li>
+<li>Folosesc arcsin, arccos, arctan</li>
+</ul><p class="btw">Dacă înveți bine un singur lucru în tot cursul, să fie cercul unitate. Aproape orice capitol de după se întoarce la el.</p>
+<h3>Cercul unitate</h3>
+<p>Pe cercul de rază 1, punctul de la unghiul α are coordonatele <strong>(cos α, sin α)</strong>. Așa se extind sin și cos la orice unghi, chiar dacă nu mai există un triunghi. Mișcă slider-ul și urmărește semnele în fiecare cadran.</p>
+<div class="wid"><svg id="uc2" viewBox="0 0 420 330" aria-label="Cercul unitate"></svg>
+<div class="row"><label for="uc2a">α</label><input type="range" id="uc2a" min="-180" max="360" value="210"><b id="uc2d"></b></div><p id="uc2q" style="margin:4px 0 0"></p></div>
+<h3>Tabelul de știut pe de rost (fără calculator!)</h3>
+<div class="scroll"><table><thead><tr><th>α</th><th>0°</th><th>30° = π/6</th><th>45° = π/4</th><th>60° = π/3</th><th>90° = π/2</th></tr></thead><tbody>
+<tr><td>sin</td><td>0</td><td>1/2</td><td>√2/2</td><td>√3/2</td><td>1</td></tr>
+<tr><td>cos</td><td>1</td><td>√3/2</td><td>√2/2</td><td>1/2</td><td>0</td></tr>
+<tr><td>tan</td><td>0</td><td>√3/3</td><td>1</td><td>√3</td><td>nedefinit</td></tr>
+</tbody></table></div>
+<p class="btw"><strong>Trucul pentru unghiurile înrudite:</strong> iei unghiul de referință (distanța până la axa x) și pui semnul cadranului. Semnele sunt: <strong>Q1</strong> toate +, <strong>Q2</strong> doar sin +, <strong>Q3</strong> doar tan +, <strong>Q4</strong> doar cos +. Exemplu: 150° are referința 30° și e în Q2, deci sin 150° = 1/2 și cos 150° = −√3/2.</p>
+<h3>Perechi de unghiuri</h3>
+<div class="f">\[\text{opposite: }\sin(-\alpha)=-\sin\alpha,\quad\cos(-\alpha)=\cos\alpha\qquad\text{complementary: }\sin(90^\circ-\alpha)=\cos\alpha,\quad\cos(90^\circ-\alpha)=\sin\alpha\]
+\[\text{supplementary: }\sin(180^\circ-\alpha)=\sin\alpha,\quad\cos(180^\circ-\alpha)=-\cos\alpha\]</div>
+<h3>Funcțiile inverse</h3>
+<p>arcsin primește un raport și întoarce un unghi. Pentru că mai multe unghiuri au același sinus, calculatorul întoarce mereu unul singur, din intervalul restrâns:</p>
+<div class="f">\[\arcsin:[-1,1]\to\left[-\tfrac{\pi}{2},\tfrac{\pi}{2}\right]\quad\arccos:[-1,1]\to[0,\pi]\quad\arctan:\mathbb R\to\left]-\tfrac{\pi}{2},\tfrac{\pi}{2}\right[\]</div>
+<h3>Rotația unui punct (Lab03)</h3>
+<p>Rotești P(x, y) în jurul originii cu unghiul β:</p>
+<div class="f">\[x'=x\cos\beta-y\sin\beta\qquad y'=x\sin\beta+y\cos\beta\]</div>
+<p>Formula asta revine în lecția 10 ca matrice de rotație.</p>
+<h3>Exercises</h3>
+<p class="hint">Type numbers or expressions (<code>2/3</code>, <code>sqrt(5200)</code>, <code>pi/6</code>, <code>3*sqrt(3)</code>, <code>sind(30)</code>), then press Check. Use the working box for your steps.</p>
+<div class="exs" data-l="l2"></div>
+<div class="gg"><strong>În GeoGebra:</strong> deschide <code>LINA-Lab03_TrigonometricFormulas(UnitCircle).ggb</code> (Menu → Open → Local file), mișcă slider-ul și răspunde la întrebările din Lab03 §1.1.4: unde e tan nedefinit, unde sunt negative cos, sin și tan.<details><summary>Răspunsuri</summary><div>tan e nedefinit la 90° și 270°. cos &lt; 0 pe ]90°, 270°[. sin &lt; 0 pe ]180°, 360°[. tan &lt; 0 pe ]90°, 180°[ ∪ ]270°, 360°[. Valorile max și min sunt 1 și −1. sin = cos la 45° și 225°.</div></details></div>
+<h3>Materiale oficiale (LEHO)</h3>
+<ul class="files"><li><code>LINA-Lab Activity 03_TrigonometricFormulas26-27.pdf</code>: conține și Advanced clock și Belt</li><li><code>LINA-Lab03_..._Solution\</code>: PDF + Advanced_Clock.ggb + Tank_Wars.ggb</li><li><code>LINA-Theo02_TrigonometryFormulas_(UNITCIRCLE).ggb</code> și <code>(ARCSIN).ggb</code></li></ul>
+</div></div></section>
+<section class="view lesson" id="l3"><div class="band"><div class="wrap">
+<h2>3 · Functions: sinusul general și inversele</h2>
+<p class="meta">Week03 · Animation Maths §4.6–4.7 · a picat la mock exam (Q1)</p>
+<ul class="obj" data-l="l3">
+<li>Știu vocabularul: amplitude, angular frequency (pulsation), phase, intercept, period</li>
+<li>Desenez f(x) = r·sin(ωx + θ) + c pornind de la coeficienți</li>
+<li>Din grafic sau din date găsesc r, ω, θ, c</li>
+<li>Găsesc domeniul, imaginea (range) și rădăcinile</li>
+<li>Știu domeniul și imaginea pentru arcsin, arccos, arctan; folosesc atan2</li>
+</ul><p class="btw">A picat la mock exam ca prima întrebare. Rețeta cu max, min, perioadă și punctul unde graficul urcă prin mijloc merge de fiecare dată.</p>
+<div class="f">\[f(x)=r\,\sin(\omega x+\theta)+c\]
+\(r\) = amplitude (jumătate din distanța max–min) · \(c\) = intercept, linia de mijloc · \(\omega=\frac{2\pi}{T}\) = pulsation · \(\theta=-\omega x_0\) = phase, unde \(x_0\) e punctul în care graficul taie linia de mijloc <strong>urcând</strong>.<br>Range \(=[c-r,\;c+r]\), domain \(=\mathbb R\).</div>
+<div class="wid"><svg id="sinsvg" viewBox="0 0 640 300" aria-label="Graficul sinusului general"></svg>
+<div class="two">
+<div class="row"><label for="sr">r</label><input type="range" id="sr" min="0.5" max="4" step="0.5" value="3"><b id="srv"></b></div>
+<div class="row"><label for="sw">ω</label><input type="range" id="sw" min="0.25" max="3" step="0.25" value="1"><b id="swv"></b></div>
+<div class="row"><label for="st">θ</label><input type="range" id="st" min="-6.28" max="6.28" step="0.0873" value="-1.5708"><b id="stv"></b></div>
+<div class="row"><label for="sc">c</label><input type="range" id="sc" min="-3" max="3" step="0.5" value="1"><b id="scv"></b></div>
+</div><p id="sininfo" style="margin:6px 0 0"></p></div>
+<h3>Rețeta pentru „retrieve the sine function” (mock Q1)</h3>
+<ol><li><strong>r</strong> = (max − min) / 2</li><li><strong>c</strong> = (max + min) / 2, adică min + r</li><li><strong>ω</strong> = 2π / T. Perioada T o citești din grafic, de exemplu 12 luni.</li><li><strong>θ</strong> = −ω·x₀. Alegi x₀ acolo unde graficul trece prin c urcând.</li><li>Verifici: pui un x cunoscut în formulă și vezi dacă dă valoarea din grafic.</li></ol>
+<h3>Rădăcinile (roots)</h3>
+<p>Rezolvi \(r\sin(\omega x+\theta)+c=0\Rightarrow\sin(\omega x+\theta)=-\frac{c}{r}\). Există rădăcini doar dacă \(|c/r|\le1\). Atunci \(\omega x+\theta=\arcsin(-c/r)+2k\pi\) sau \(\pi-\arcsin(-c/r)+2k\pi\).</p>
+<h3>atan2: varianta programatorului</h3>
+<p><code>atan2(y, x)</code> întoarce unghiul vectorului (x, y) pe tot cercul, în ]−π, π]. Simplul arctan(y/x) ar confunda Q1 cu Q3. Atenție: <strong>y vine primul</strong>.</p>
+<div class="f">atan2d(1,1) = 45° · atan2d(1,−1) = 135° · atan2d(−1,1) = −45° · atan2d(−1,−1) = −135° · atan2d(0,−1) = 180°</div>
+<h3>Exercises</h3>
+<p class="hint">Type numbers or expressions (<code>2/3</code>, <code>sqrt(5200)</code>, <code>pi/6</code>, <code>3*sqrt(3)</code>, <code>sind(30)</code>), then press Check. Use the working box for your steps.</p>
+<div class="exs" data-l="l3"></div>
+<div class="gg"><strong>În GeoGebra (Ass03 și Lab04):</strong><ol><li>Creează slider-ele <code>r</code>, <code>ω</code>, <code>θ</code>, <code>c</code>, apoi scrie <code>f(x)=r sin(ω x+θ)+c</code>.</li><li>Rădăcinile: <code>Root(f, 0, 10)</code>. Extremele: <code>Extremum(f, 0, 10)</code>.</li><li>Ass03 (de la cercul unitate la sinus): <code>s=Slider(0,2π)</code>, <code>P=(cos(s), sin(s))</code>, <code>Q=(0, y(P))</code>, <code>R=(s, y(P))</code>, apoi click dreapta pe R → <strong>Trace On</strong> și pornești animația. R desenează graficul lui sinus.</li></ol></div>
+<h3>Materiale oficiale (LEHO)</h3>
+<ul class="files"><li><code>LINA-Lab Activity 04_Functions26-27.pdf</code>: Hovering motion, Moving platforms, Platformer puzzle</li><li><code>LINA-Lab04_Functions26-27_Solution\</code>: PDF + 2 .ggb + GIF</li><li><code>LINA-Theo03_Functions(SINE / GENERALSINE / ARCSINE / ATAN2).ggb</code></li></ul>
+</div></div></section>
+<section class="view lesson" id="l4"><div class="band"><div class="wrap">
+<h2>4 · Vectors (2D)</h2>
+<p class="meta">Week04 · Animation Maths §7.1–7.5 (fără Euler) · a picat la mock exam (Q2)</p>
+<ul class="obj" data-l="l4">
+<li>Știu vocabularul: norm (length), direction (orientation + sense), zero vector, unit vector, base vector, location vector, free vector, (anti)parallel</li>
+<li>Adun vectori (head-to-tail și pe componente)</li>
+<li>Înmulțesc cu un scalar (uniform scaling)</li>
+<li>Scad vectori: formula point-to-vector \(\vec{AB}=\vec b-\vec a\), distanța</li>
+<li>Descompun un vector trigonometric: (ℓ cos α, ℓ sin α)</li>
+</ul><p class="btw">Mereu B − A, adică vârful minus coada. Jumătate din bug-urile de gamedev cu vectori sunt un A − B scris greșit.</p>
+<div class="f">\[\vec{AB}=B-A=\begin{bmatrix}x_B-x_A\\y_B-y_A\end{bmatrix}\qquad\|\vec v\|=\sqrt{v_x^2+v_y^2}\qquad\hat v=\frac{\vec v}{\|\vec v\|}\qquad\vec v=\begin{bmatrix}\ell\cos\alpha\\\ell\sin\alpha\end{bmatrix}\]
+Perpendicular (rotit 90° counterclockwise): \((x,y)\to(-y,x)\) · clockwise: \((x,y)\to(y,-x)\) · lerp: \(\vec p=\vec s+f\,(\vec e-\vec s)\)</div>
+<p><strong>Free vector</strong>: contează doar componentele, nu de unde pornește. Doi vectori sunt egali dacă au aceleași componente. <strong>Location vector</strong>: pornește din origine și arată spre un punct. <strong>Parallel</strong> = același sens, <strong>antiparallel</strong> = aceeași direcție, sens opus (unul e multiplu negativ al celuilalt).</p>
+<div class="wid"><svg id="vecsvg" viewBox="0 0 640 340" aria-label="Doi vectori, suma și diferența"></svg>
+<div class="two">
+<div class="row"><label for="vax">aₓ</label><input type="range" id="vax" min="-5" max="5" value="3"><label for="vay">a_y</label><input type="range" id="vay" min="-5" max="5" value="1"></div>
+<div class="row"><label for="vbx">bₓ</label><input type="range" id="vbx" min="-5" max="5" value="-2"><label for="vby">b_y</label><input type="range" id="vby" min="-5" max="5" value="1"></div>
+</div><p id="vecinfo" style="margin:6px 0 0"></p></div>
+<h3>Exercises</h3>
+<p class="hint">Type numbers or expressions (<code>2/3</code>, <code>sqrt(5200)</code>, <code>pi/6</code>, <code>3*sqrt(3)</code>, <code>sind(30)</code>), then press Check. Use the working box for your steps.</p>
+<div class="exs" data-l="l4"></div>
+<div class="gg"><strong>În GeoGebra (Lab05):</strong><ol><li>Creează un slider <code>scale</code>, apoi <code>a=scale*Vector((6,2))</code>, <code>b=scale*Vector((8,4))</code>, <code>c=scale*Vector((2,4))</code>.</li><li>Unește vârfurile cu Polygon și mișcă slider-ul: triunghiul se scalează uniform.</li><li>Pentru mock Q2: <code>A=(-3,12)</code>, <code>B=(13,15)</code>, <code>S=A+1/3*Vector(A,B)</code>, <code>UnitVector(Vector(S))</code>.</li></ol></div>
+<h3>Materiale oficiale (LEHO)</h3>
+<ul class="files"><li><code>LINA-Lab Activity 05_Vectors26-27.pdf</code>: Point in triangle, Lerp, Vertex normal</li><li><code>LINA-Lab Activity 05_Vectors26-27 Solution\</code></li><li><code>AMP(1)-Ass04_Vectors(75%)1of3.png</code> (și 2of3, 3of3)</li></ul>
+</div></div></section>
+<section class="view lesson" id="l5"><div class="band"><div class="wrap">
+<h2>5 · Kinematics</h2>
+<p class="meta">Week05 · Animation Maths §9.1, 9.2, 9.3, 9.6 (fără Euler) · a picat la mock exam (Q3, în GeoGebra)</p>
+<ul class="obj" data-l="l5">
+<li>Disting displacement (vector) de distance (scalar)</li>
+<li>Disting velocity (vector) de speed (normă)</li>
+<li>Aplic mișcarea rectilinie cu viteză constantă</li>
+<li>Aplic accelerația/decelerația în mișcarea cu accelerație constantă</li>
+<li>Folosesc location equation, velocity equation și formula fără timp</li>
+<li>Aplic independența mișcărilor la proiectil (range și înălțime maximă)</li>
+</ul><p class="btw">Vertical și orizontal sunt două probleme separate, legate doar de timp. Când te blochezi, desparte-le.</p>
+<div class="f">\[v=v_0+a\,t\qquad x=x_0+v_0t+\tfrac12at^2\qquad v^2=v_0^2+2a\,(x-x_0)\]
+Proiectil (pornit din origine, \(g\approx9.81\) sau cât cere enunțul):
+\[v_{0x}=v_0\cos\theta,\;v_{0y}=v_0\sin\theta\qquad x(t)=v_{0x}t\qquad y(t)=v_{0y}t-\tfrac12gt^2\]
+\[t_{top}=\frac{v_{0y}}{g}\qquad y_{max}=\frac{v_{0y}^2}{2g}\qquad t_{flight}=2t_{top}\;(\text{pe teren plat})\qquad \text{range}=v_{0x}\cdot t_{flight}\]</div>
+<p><strong>Ideea de bază:</strong> pe orizontală viteza e constantă (a = 0). Pe verticală accelerația e −g. Cele două mișcări sunt independente și au în comun doar timpul t. În vârful traiectoriei viteza verticală e 0, iar cea orizontală rămâne \(v_{0x}\).</p>
+<div class="wid"><svg id="projsvg" viewBox="0 0 640 300" aria-label="Traiectoria proiectilului"></svg>
+<div class="two"><div class="row"><label for="pv">v₀ (m/s)</label><input type="range" id="pv" min="10" max="90" value="70"><b id="pvv"></b></div>
+<div class="row"><label for="pa">θ</label><input type="range" id="pa" min="5" max="85" value="75"><b id="pav"></b></div></div>
+<p id="projinfo" style="margin:6px 0 0"></p></div>
+<h3>Exercises</h3>
+<p class="hint">Type numbers or expressions (<code>2/3</code>, <code>sqrt(5200)</code>, <code>pi/6</code>, <code>3*sqrt(3)</code>, <code>sind(30)</code>), then press Check. Use the working box for your steps.</p>
+<div class="exs" data-l="l5"></div>
+<div class="gg"><strong>În GeoGebra (exact ce se cere la Q3):</strong><ol><li>Options → Rounding → 5 Decimal Places.</li><li>În Input bar: <code>v0=70</code>, <code>α=75°</code>, <code>g=9.80665</code>.</li><li><code>t1=v0 sin(α)/g</code>, <code>ymax=(v0 sin(α))^2/(2g)</code>, <code>dx=v0 cos(α) t1</code>.</li><li>Traiectoria: <code>Curve(v0 cos(α) t, v0 sin(α) t-g t^2/2, t, 0, 2t1)</code>, iar descompunerea: <code>Vector((v0 cos(α),0))</code>, <code>Vector((0,v0 sin(α)))</code>.</li><li>Pe foaie scrii formula, valorile înlocuite și rezultatul cu 5 zecimale.</li></ol></div>
+<h3>Materiale oficiale (LEHO)</h3>
+<ul class="files"><li><code>LINA-Lab Activity 06_Kinematics26-27.pdf</code>: 9 exerciții, toate cu răspunsul dat</li><li><code>LINA-Lab Activity 06_Kinematics26-27_Solutions\</code>: rezolvări + basketball.ggb</li><li><code>...(Q3 by GGB).pdf</code> + Solution</li></ul>
+</div></div></section>
+<section class="view lesson" id="l6"><div class="band"><div class="wrap">
+<h2>6 · Dot product</h2>
+<p class="meta">Week06 · Animation Maths §7.6, Annex A</p>
+<ul class="obj" data-l="l6">
+<li>Calculez dot product-ul a doi vectori (2D și 3D)</li>
+<li>Folosesc proprietățile: comutativitate și \(\vec a\cdot\vec a=\|\vec a\|^2\)</li>
+<li>Aflu unghiul dintre doi vectori cu formula geometrică</li>
+<li>Aplic criteriul de ortogonalitate: dot = 0 ⇔ perpendiculari</li>
+</ul><p class="btw">Dot product-ul e cel mai ieftin „e în fața mea?” din programare. Îl vei folosi în fiecare joc pe care îl faci.</p>
+<div class="f">\[\vec a\cdot\vec b=a_xb_x+a_yb_y+a_zb_z=\|\vec a\|\,\|\vec b\|\cos\theta\qquad\theta=\arccos\frac{\vec a\cdot\vec b}{\|\vec a\|\,\|\vec b\|}\]
+Semnul: \(&gt;0\) unghi ascuțit (în față) · \(=0\) perpendiculari · \(&lt;0\) unghi obtuz (în spate)</div>
+<p>Rezultatul e un <strong>număr</strong> (scalar), nu un vector. În jocuri îl folosești ca să afli dacă ceva e „în fața mea” sau „în spatele meu”, pentru backface culling, pentru lumină (cât de direct cade pe o suprafață) și pentru reflexii.</p>
+<div class="wid"><p style="margin:0 0 6px">Folosește widget-ul de vectori din lecția 4: sub grafic se calculează și dot product-ul și unghiul.</p><a href="#l4">Deschide widget-ul de vectori</a></div>
+<h3>Exercises</h3>
+<p class="hint">Type numbers or expressions (<code>2/3</code>, <code>sqrt(5200)</code>, <code>pi/6</code>, <code>3*sqrt(3)</code>, <code>sind(30)</code>), then press Check. Use the working box for your steps.</p>
+<div class="exs" data-l="l6"></div>
+<div class="gg"><strong>În GeoGebra:</strong> <code>u=Vector((3,0,-3))</code>, <code>v=Vector((0,2,0))</code>, apoi <code>u*v</code> dă dot product-ul. <code>Angle(u,v)</code> dă unghiul (în 3D folosește <code>acos(u*v/(Length(u) Length(v)))</code> dacă vrei să arăți pașii). Fișierul demo: <code>LINA-Theo06_DotProduct_Vectors(3D).ggb</code>.</div>
+<h3>Materiale oficiale (LEHO)</h3>
+<ul class="files"><li><code>LINA-Lab Activity 09_DotProduct26-27.pdf</code> (Lab09 e despre dot product)</li><li><code>LINA-Lab Activity 09_DotProduct26-27_Solutions\</code>: PDF + 5 .ggb (Angle, Backface, Bullet, Race, 3D)</li></ul>
+</div></div></section>
+<section class="view lesson" id="l7"><div class="band"><div class="wrap">
+<h2>7 · Cross product și determinanți</h2>
+<p class="meta">Week09 · Animation Maths §7.7, 11.2, 7.8</p>
+<ul class="obj" data-l="l7">
+<li>Calculez cross product-ul a doi vectori 3D</li>
+<li>Știu că e anticomutativ: a × b = −(b × a)</li>
+<li>Îl folosesc pentru normala la o suprafață (inwards/outwards) și pentru aria triunghiului sau a paralelogramului</li>
+<li>Aplic criteriul de (anti)paralelism: a × b = 0</li>
+<li>Calculez determinantul oricărei matrici pătrate</li>
+<li>Construiesc vectorul normal unitar al unui poligon plan în 3D</li>
+</ul><p class="btw">La cross product ordinea contează: a × b = −(b × a). Dacă iese normala pe dos, ai inversat ordinea.</p>
+<div class="f">\[\vec a\times\vec b=\begin{vmatrix}\vec i&amp;\vec j&amp;\vec k\\a_x&amp;a_y&amp;a_z\\b_x&amp;b_y&amp;b_z\end{vmatrix}=\begin{bmatrix}a_yb_z-a_zb_y\\a_zb_x-a_xb_z\\a_xb_y-a_yb_x\end{bmatrix}\qquad\|\vec a\times\vec b\|=\|\vec a\|\|\vec b\|\sin\theta\]
+Aria paralelogramului \(=\|\vec a\times\vec b\|\) · aria triunghiului \(=\tfrac12\|\vec a\times\vec b\|\) · regula mâinii drepte</div>
+<p class="btw"><strong>Truc de memorare:</strong> pentru componenta x acoperi coloana x și faci „în cruce” cu ce rămâne (y și z). Pentru componenta y faci la fel, dar <strong>schimbi semnul</strong> (sau o scrii direct \(a_zb_x-a_xb_z\)). Rezultatul e un <strong>vector</strong> perpendicular pe amândoi.</p>
+<h3>Determinanți</h3>
+<div class="f">\[\begin{vmatrix}a&amp;b\\c&amp;d\end{vmatrix}=ad-bc\qquad\begin{vmatrix}a&amp;b&amp;c\\d&amp;e&amp;f\\g&amp;h&amp;i\end{vmatrix}=a(ei-fh)-b(di-fg)+c(dh-eg)\]
+Pentru 4×4 și mai mari: dezvolți după un rând, cu semnele în tablă de șah \(+-+-\). Determinantul există doar pentru matrici pătrate.</div>
+<h3>Exercises</h3>
+<p class="hint">Type numbers or expressions (<code>2/3</code>, <code>sqrt(5200)</code>, <code>pi/6</code>, <code>3*sqrt(3)</code>, <code>sind(30)</code>), then press Check. Use the working box for your steps.</p>
+<div class="exs" data-l="l7"></div>
+<div class="gg"><strong>În GeoGebra:</strong> deschide View → 3D Graphics. Scrie <code>A=(-3,0,2)</code>, <code>B=(2,0,3)</code>, <code>C=(2,-4,3)</code>, <code>Polygon(A,B,C)</code>, <code>n=Cross(Vector(A,B),Vector(A,C))</code>, <code>UnitVector(n)</code>, apoi <code>Vector(A, A+UnitVector(n))</code> ca să desenezi normala în A. Determinantul: <code>Determinant({{2,0,1},{1,3,-1},{0,4,2}})</code>.</div>
+<h3>Materiale oficiale (LEHO)</h3>
+<ul class="files"><li><code>LINA-Lab Activity 10_CrossProduct_2026-27.pdf</code></li><li><code>LINA-Lab10_CrossProduct26-27_Solutions\</code>: PDF + 9 .ggb</li></ul>
+</div></div></section>
+<section class="view lesson" id="l8"><div class="band"><div class="wrap">
+<h2>8 · Dynamics (legile lui Newton)</h2>
+<p class="meta">Week10 · Giancoli, Physics 6th ed., pp. 83–96 (PDF-ul RESOURCE din 01 Theory)</p>
+<ul class="obj" data-l="l8">
+<li>Explic și aplic cele 3 legi ale lui Newton</li>
+<li>Disting weight (vector, în N) de mass (scalar, în kg)</li>
+<li>Calculez normal force și apparent weight (lift)</li>
+<li>Înțeleg că normal force „răspunde” (se adaptează) la situație</li>
+<li>Desenez corect free-body diagram</li>
+</ul><p class="btw">Desenează free-body diagram-ul ÎNAINTE de orice formulă. Serios, chiar și când pare evident.</p>
+<div class="f"><strong>1.</strong> Fără forță netă, un corp își păstrează viteza (inerție). · <strong>2.</strong> \(\sum\vec F=m\,\vec a\) · <strong>3.</strong> Acțiune = reacțiune: forțe egale și opuse, pe corpuri <em>diferite</em>.
+\[\vec W=m\vec g\quad(W=mg)\qquad\text{plan înclinat: }F_\parallel=mg\sin\theta,\;F_\perp=mg\cos\theta,\;a=g\sin\theta\]
+\[\text{lift: }N=m(g+a)\text{ urcând accelerat},\quad N=m(g-a)\text{ coborând accelerat};\quad\text{„masa” afișată}=\frac{N}{g}\]</div>
+<p><strong>Metoda (Giancoli):</strong> 1) faci o schiță; 2) desenezi free-body diagram doar cu forțele care acționează <em>pe</em> corp; 3) alegi axele și descompui fiecare forță în componente (cos și sin, ca la vectori); 4) scrii ΣFₓ = maₓ și ΣF_y = ma_y; 5) rezolvi. Exemplu: o cutie de 10 kg e trasă cu 40 N sub 30°. Rezultă aₓ = 40 cos 30°/10 = 3.46 m/s² și N = 98 − 20 = 78 N. Normala e mai mică decât greutatea, pentru că o parte din tragere e în sus.</p>
+<h3>Exercises</h3>
+<p class="hint">Type numbers or expressions (<code>2/3</code>, <code>sqrt(5200)</code>, <code>pi/6</code>, <code>3*sqrt(3)</code>, <code>sind(30)</code>), then press Check. Use the working box for your steps.</p>
+<div class="exs" data-l="l8"></div>
+<h3>Materiale oficiale (LEHO)</h3>
+<ul class="files"><li><code>LINA-Theo10_Dynamics-RESOURCE.pdf</code>: capitolul din Giancoli, plus materialul despre planul înclinat</li><li><code>LINA - Lab Activity 11_Dynamics_2026-27.pdf</code> și <code>LINA-Lab11_Dynamics_2026-27_Solutions.pdf</code></li></ul>
+</div></div></section>
+<section class="view lesson" id="l9"><div class="band"><div class="wrap">
+<h2>9 · Matrices</h2>
+<p class="meta">Week11A · Animation Maths §11.1–11.6 (fără row reduction, matrix inversion prin eliminare, sisteme de ecuații)</p>
+<ul class="obj" data-l="l9">
+<li>Știu vocabularul: row matrix, column matrix, square, zero, identity</li>
+<li>Calculez determinantul oricărei matrici pătrate</li>
+<li>Adun, scad și înmulțesc cu un scalar (când dimensiunile permit)</li>
+<li>Fac transpose și recunosc matricile simetrice</li>
+<li>Înmulțesc matrici (dot product of matrices) și calculez puteri naturale</li>
+<li>Înțeleg și folosesc inversa unei matrici regulate</li>
+<li>Aplic regula „Socks ’n Boots” pentru transpusa și inversa unui produs</li>
+</ul><p class="btw">AB ≠ BA. Scrie-ți-o pe mână dacă trebuie.</p>
+<div class="f">Dimensiune m×n = m rânduri × n coloane. Adunarea merge doar la aceeași dimensiune. Produsul \((m\times n)(n\times p)=m\times p\): elementul \((i,j)\) = rândul i al primei matrici · coloana j a celei de-a doua.
+\[A^T:\;(A^T)_{ij}=A_{ji}\qquad\text{symmetric: }A^T=A\qquad AA^{-1}=A^{-1}A=I\]
+\[\begin{bmatrix}a&amp;b\\c&amp;d\end{bmatrix}^{-1}=\frac{1}{ad-bc}\begin{bmatrix}d&amp;-b\\-c&amp;a\end{bmatrix}\qquad\det A\neq0\Leftrightarrow\text{regular (invertible)},\;\det A=0\Leftrightarrow\text{singular}\]
+\[\text{Socks ’n Boots: }(AB)^{-1}=B^{-1}A^{-1}\qquad(AB)^T=B^TA^T\]</div>
+<p class="btw">De ce „socks ’n boots”: dimineața pui întâi șosetele, apoi bocancii. Seara îi scoți în ordine inversă: întâi bocancii, apoi șosetele. Atenție: în general <strong>AB ≠ BA</strong>, înmulțirea de matrici nu e comutativă.</p>
+<h3>Exercises</h3>
+<p class="hint">Type numbers or expressions (<code>2/3</code>, <code>sqrt(5200)</code>, <code>pi/6</code>, <code>3*sqrt(3)</code>, <code>sind(30)</code>), then press Check. Use the working box for your steps.</p>
+<div class="exs" data-l="l9"></div>
+<div class="gg"><strong>În GeoGebra:</strong> o matrice o scrii ca listă de rânduri, <code>P={{1,2},{8,6}}</code>. Ai apoi <code>P*Q</code>, <code>P^3</code>, <code>Transpose(P)</code>, <code>Determinant(P)</code>, <code>Invert(P)</code>, <code>Identity(2)</code>. Altă variantă: scrii numerele în Spreadsheet, le selectezi și alegi <strong>Create → Matrix</strong> (Lab12 §1.1).</div>
+</div></div></section>
+<section class="view lesson" id="l10"><div class="band"><div class="wrap">
+<h2>10 · 2D transformations (TRS)</h2>
+<p class="meta">Week11B · Animation Maths pp. 278–281, §14.1–14.6 (fără look-at)</p>
+<ul class="obj" data-l="l10">
+<li>Aplic matricea de translație 2D (operator matrix)</li>
+<li>Aplic matricile standard de scaling (uniform și non-uniform) și de rotation</li>
+<li>Știu convenția TRS și de ce scaling-ul vine primul</li>
+<li>Construiesc transformări compuse cu TRS</li>
+<li>Analizez o matrice TRS dată: scot translația, rotația și scaling-ul</li>
+<li>Aplic pivot transformation (rotație în jurul unui punct oarecare)</li>
+<li>Aplic orbit transformation (care încalcă TRS)</li>
+<li>Trec o expresie între column- și row-formalism</li>
+<li>Scalez în 3D în jurul unui centru oarecare</li>
+</ul><p class="btw">TRS se citește de la dreapta la stânga: întâi S, apoi R, apoi T. Dacă obiectul îți apare deformat, ai scalat după ce ai rotit.</p>
+<p><strong>Coordonate omogene:</strong> punctul (x, y) devine coloana (x, y, 1). Așa și translația poate fi scrisă ca înmulțire cu o matrice. Cursul folosește <strong>column formalism</strong>: punctul e o coloană și matricea stă în stânga, \(P'=M\,P\).</p>
+<div class="f">\[T(t_x,t_y)=\begin{bmatrix}1&amp;0&amp;t_x\\0&amp;1&amp;t_y\\0&amp;0&amp;1\end{bmatrix}\quad S(s_x,s_y)=\begin{bmatrix}s_x&amp;0&amp;0\\0&amp;s_y&amp;0\\0&amp;0&amp;1\end{bmatrix}\quad R(\theta)=\begin{bmatrix}\cos\theta&amp;-\sin\theta&amp;0\\\sin\theta&amp;\cos\theta&amp;0\\0&amp;0&amp;1\end{bmatrix}\]
+\[M=T\,R\,S\;\Rightarrow\;M=\begin{bmatrix}s_x\cos\theta&amp;-s_y\sin\theta&amp;t_x\\s_x\sin\theta&amp;s_y\cos\theta&amp;t_y\\0&amp;0&amp;1\end{bmatrix}\]</div>
+<p class="btw"><strong>De ce TRS:</strong> M·P se aplică <em>de la dreapta la stânga</em>. Întâi S, apoi R, apoi T. Dacă scalezi non-uniform după ce ai rotit, forma se deformează (skew). Dacă translatezi primul, translația e și ea rotită și scalată.</p>
+<p><strong>Analiză (invers):</strong> translația e ultima coloană. \(s_x\) = lungimea primei coloane, \(s_y\) = lungimea celei de-a doua. \(\theta=\operatorname{atan2}(m_{21},m_{11})\).</p>
+<div class="f">Pivot în jurul lui P: \(\;T(P)\,R(\theta)\,T(-P)\qquad\) Orbit (rotit în jurul originii, după ce a fost mutat în P): \(\;R(\theta)\,T(P)\)
+\[\text{Scale 3D în jurul lui }C:\;T(C)\,S\,T(-C)\qquad\text{Row formalism: }P'^T=P^T\,S^T R^T T^T\;(\text{ordine inversă, matrici transpuse})\]</div>
+<div class="wid"><svg id="trssvg" viewBox="0 0 640 360" aria-label="Forma Arrow transformată cu TRS"></svg>
+<div class="two">
+<div class="row"><label for="tsx">sₓ</label><input type="range" id="tsx" min="0.5" max="3" step="0.5" value="2"><label for="tsy">s_y</label><input type="range" id="tsy" min="0.5" max="3" step="0.5" value="1"></div>
+<div class="row"><label for="tth">θ</label><input type="range" id="tth" min="-180" max="180" step="5" value="40"><b id="tthv"></b></div>
+<div class="row"><label for="ttx">tₓ</label><input type="range" id="ttx" min="-6" max="6" value="3"><label for="tty">t_y</label><input type="range" id="tty" min="-4" max="6" value="2"></div>
+<div class="row"><label for="tord">Ordine</label><select id="tord" style="min-height:44px"><option value="trs">T·R·S (corect)</option><option value="rts">R·T·S (orbit)</option><option value="tsr">T·S·R (skew)</option></select></div>
+</div><div id="trsmat" class="f" style="margin-bottom:0"></div></div>
+<h3>Exercises</h3>
+<p class="hint">Type numbers or expressions (<code>2/3</code>, <code>sqrt(5200)</code>, <code>pi/6</code>, <code>3*sqrt(3)</code>, <code>sind(30)</code>), then press Check. Use the working box for your steps.</p>
+<div class="exs" data-l="l10"></div>
+<div class="gg"><strong>În GeoGebra:</strong> <code>poly1=Polygon((-2,1),(0,1),(1,0),(0,-1),(-2,-1),(-1,0))</code>, <code>S={{2,0,0},{0,4,0},{0,0,1}}</code>, <code>R={{cos(40°),-sin(40°),0},{sin(40°),cos(40°),0},{0,0,1}}</code>, <code>T={{1,0,3},{0,1,7},{0,0,1}}</code>, apoi <code>ApplyMatrix(T*R*S, poly1)</code>. Pune un slider pe unghi și vezi transformarea la runtime. Fișierul demo: <code>LINA-Theo11B_Transformations_DEMO.ggb</code>.</div>
+<h3>Materiale oficiale (LEHO)</h3>
+<ul class="files"><li><code>LINA-Lab Activity 12_Matrices + Transformations-2026-27.pdf</code>: lab-ul cel mai nou, încă fără soluții pe LEHO</li><li><code>AMP(1)-Ass09_TransformationAnalysis(1of1)-1.png</code></li></ul>
+</div></div></section>
+<section class="view lesson" id="l11"><div class="band"><div class="wrap">
+<h2>11 · Scene graphs</h2>
+<p class="meta">Week12 · Animation Maths §15.1–15.3</p>
+<ul class="obj" data-l="l11">
+<li>Știu definițiile: scene graph, object tree, embedding transformation</li>
+<li>Desenez object tree-ul unei scene, cu rădăcina în 2D World Space</li>
+<li>Construiesc matricea de embedding între un părinte și un copil</li>
+<li>Obțin expresia în world a unui nod, înmulțind embedding-urile până la rădăcină</li>
+<li>Bone structures: blueprint body, pivoting, embedding între oase</li>
+<li>Solar systems: orbiting, embedding între planete</li>
+</ul><p class="btw">E exact ierarhia din Unity. Dacă ai făcut vreodată un GameObject copilul altuia, deja știi intuitiv capitolul ăsta.</p>
+<p><strong>Ideea:</strong> fiecare obiect e desenat în propriul lui sistem de coordonate (local space), de obicei pornind din origine: acesta e <em>blueprint</em>-ul. <strong>Embedding transformation-ul</strong> E duce un copil din spațiul lui în spațiul părintelui. Ca să afli unde e un nod în lume, înmulțești embedding-urile de la rădăcină până la nod:</p>
+<div class="f">\[W_{\text{nod}}=E_1\,E_2\cdots E_n\qquad\text{(rădăcina în stânga, nodul în dreapta)}\]
+Bone (os): \(E=T(\text{punct de montare})\,R(\text{unghi})\,S(\ldots)\), iar copilul se montează la capătul părintelui: \(E_{\text{forearm}}=T(\ell_{\text{upper}},0)\,R(\beta)\).<br>
+Planetă: \(E_{\text{planet}}=R(\alpha)\,T(d,0)\) (orbiting). Lună: \(E_{\text{moon}}=R(\beta)\,T(d_2,0)\) relativ la planetă.</div>
+<p>Exact așa funcționează ierarhia din Unity: un GameObject copil are transform-ul relativ la părinte. Unity calculează <code>localToWorldMatrix</code> înmulțind pe lanț, adică exact W de mai sus.</p>
+<h3>Exercises</h3>
+<p class="hint">Type numbers or expressions (<code>2/3</code>, <code>sqrt(5200)</code>, <code>pi/6</code>, <code>3*sqrt(3)</code>, <code>sind(30)</code>), then press Check. Use the working box for your steps.</p>
+<div class="exs" data-l="l11"></div>
+<div class="gg"><strong>În GeoGebra:</strong> deschide demo-urile <code>LINA-Theo12-Scenegraphs-(bone structure) / (jet) / (solar system).ggb</code> și uită-te în Algebra view cum sunt definite matricile E și T, apoi refă-le. Fă slider-e pentru unghiuri (α, β): asta se cere explicit („organize angular sliders”).</div>
+</div></div></section>
+<section class="view lesson" id="mock"><div class="band"><div class="wrap">
+<h2>Mock exams</h2>
+<p>Fă-le cronometrat și fără notițe, exact ca la examen: 80 de minute pe hârtie, apoi 40 de minute în GeoGebra. Scrie toți pașii, pentru că rezultatul singur nu ia puncte.</p>
+<ul class="obj" data-l="mock"><li>Am făcut mock exam-ul oficial (Lab08) cronometrat</li><li>Am făcut Practice exam 2 (cel de mai jos) cronometrat</li><li>Am refăcut tot ce am greșit</li></ul><p class="btw">Fă mock-ul pe hârtie, cu cronometru, înainte să te uiți la soluții. Altfel îți minți creierul că știi.</p>
+<h3>Mock oficial (Lab08)</h3>
+<p>Fișierele sunt pe LEHO, în modulul <strong>Week08 Mock Lab Exam</strong>: Q1 Baltimore’s meteo (sinus, 6 puncte), Q2 Gun unit vector (vectori, 7 puncte), Q3 City fireworks (proiectil în GeoGebra, 7 puncte). Rezolvările complete le găsești în lecțiile <a href="#l3">3</a>, <a href="#l4">4</a> și <a href="#l5">5</a>. Atenție: mock-ul acoperă doar săptămânile 1–6. Examenul real din ianuarie include și cross product, dinamică, matrici, transformări și scene graphs.</p>
+<h3>Practice exam 2 (scris pentru hub, acoperă tot cursul)</h3>
+<p class="hint">Type numbers or expressions (<code>2/3</code>, <code>sqrt(7)*2</code>, <code>pi/2</code>), then press Check. Use the working box for your steps.</p>
+<div class="exs" data-l="mock"></div>
+</div></div></section>
+<section class="view lesson" id="formule"><div class="band"><div class="wrap">
+<h2>Toate formulele, pe o pagină</h2>
+<p>La examen nu ai voie cu foaia asta (books closed), deci trebuie să o știi pe de rost. Ca test: acoperă formula și încearcă să o scrii singur.</p>
+<div class="fs">
+<div class="f"><h4>Trigonometrie</h4>\(\theta=\ell/r\) · rad = deg·π/180 · SOH CAH TOA · \(\sin^2+\cos^2=1\) · \(\tan=\sin/\cos\)<br>\(\frac{a}{\sin\alpha}=\frac{b}{\sin\beta}=\frac{c}{\sin\gamma}\) · \(c^2=a^2+b^2-2ab\cos\gamma\) · \(A=\frac12ab\sin\gamma\)</div>
+<div class="f"><h4>Cercul unitate</h4>P = (cos α, sin α) · semne pe cadrane: toate / sin / tan / cos<br>sin(−α) = −sin α · sin(90°−α) = cos α · sin(180°−α) = sin α · cos(180°−α) = −cos α<br>Rotație: x′ = x cos β − y sin β, y′ = x sin β + y cos β</div>
+<div class="f"><h4>Sinus general</h4>\(f(x)=r\sin(\omega x+\theta)+c\) · \(r=\frac{\max-\min}{2}\) · \(c=\frac{\max+\min}{2}\) · \(\omega=\frac{2\pi}{T}\) · \(\theta=-\omega x_0\) · range \([c-r,c+r]\)<br>arcsin: [−1,1] → [−π/2, π/2] · arccos: [−1,1] → [0, π] · arctan: ℝ → ]−π/2, π/2[</div>
+<div class="f"><h4>Vectori</h4>\(\vec{AB}=B-A\) · \(\|\vec v\|=\sqrt{x^2+y^2}\) · \(\hat v=\vec v/\|\vec v\|\) · \((\ell\cos\alpha,\ell\sin\alpha)\) · ⟂ (−y, x) · lerp \(\vec s+f(\vec e-\vec s)\)</div>
+<div class="f"><h4>Cinematică</h4>\(v=v_0+at\) · \(x=x_0+v_0t+\frac12at^2\) · \(v^2=v_0^2+2a\Delta x\)<br>Proiectil: \(v_{0x}=v_0\cos\theta\), \(v_{0y}=v_0\sin\theta\), \(t_{top}=v_{0y}/g\), \(y_{max}=v_{0y}^2/2g\)</div>
+<div class="f"><h4>Dot și cross</h4>\(\vec a\cdot\vec b=\sum a_ib_i=\|a\|\|b\|\cos\theta\) · = 0 ⟺ perpendiculari<br>\(\vec a\times\vec b=(a_yb_z-a_zb_y,\;a_zb_x-a_xb_z,\;a_xb_y-a_yb_x)\) · \(\|a\times b\|\) = aria paralelogramului · = 0 ⟺ (anti)paraleli · a × b = −b × a</div>
+<div class="f"><h4>Dinamică</h4>ΣF = m·a · W = m·g · plan înclinat: F∥ = mg sin θ, N = mg cos θ · lift: N = m(g ± a) · acțiune = reacțiune</div>
+<div class="f"><h4>Matrici</h4>(m×n)(n×p) = m×p · (AB)ᵀ = BᵀAᵀ · (AB)⁻¹ = B⁻¹A⁻¹ · 2×2⁻¹ = (1/det)[[d, −b], [−c, a]] · det = 0 ⟺ singulară</div>
+<div class="f"><h4>Transformări și scene graphs</h4>M = T·R·S (S se aplică primul) · analiză: t = coloana 3, sₓ = ‖col1‖, s_y = ‖col2‖, θ = atan2(m₂₁, m₁₁) · pivot T(P)R T(−P) · orbit R T(P) · world = E₁E₂…Eₙ</div>
+</div>
+</div></div></section>
+
+<footer class="band"><div class="wrap"><p><b>contact</b> · Ocean · <a href="mailto:ocean.nadir@gmail.com">ocean.nadir@gmail.com</a> · <a href="tel:+32451015393">+32 451 01 53 93</a></p><p>Ai găsit o greșeală sau o formulă explicată prost? Scrie-mi. Hub neoficial de studiu, construit pe baza materialelor LINA 2026-27 de pe LEHO; Practice exam 2 și Studio sunt scrise pentru hub, nu sunt materiale oficiale. Răspunsurile numerice au fost verificate prin calcul.</p></div></footer>
+<div class="lang" role="group" aria-label="Language"><a href="index.html" data-lang="en" class="" hreflang="en">EN</a><a href="ro.html" data-lang="ro" class="on" hreflang="ro">RO</a><span class="sep">|</span><a href="#" id="themebtn"></a></div>
+<script src="katex.min.js"></script>
+<script src="auto-render.min.js"></script>
+<script src="app.js"></script>
+<script>try{const n=+(localStorage.getItem('lina-hits')||0)+1;localStorage.setItem('lina-hits',n);document.getElementById('hits').textContent=String(n).padStart(4,'0')}catch(e){}</script>
+<script>(()=>{const tb=document.getElementById('themebtn'),D=document.documentElement,lab=()=>tb.textContent=(D.dataset.theme==='dark'?'☀ light':'☾ dark');lab();tb.addEventListener('click',e=>{e.preventDefault();D.dataset.theme=D.dataset.theme==='dark'?'light':'dark';try{localStorage.setItem('lina-theme',D.dataset.theme)}catch(_){}lab()})})()</script>
+<script>document.querySelectorAll('.lang a[data-lang]').forEach(a=>a.addEventListener('click',e=>{e.preventDefault();try{localStorage.setItem('lina-lang',a.dataset.lang)}catch(_){}location.href=a.getAttribute('href')+location.hash}))</script>
+</body>
+</html>

@@ -1,0 +1,521 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>dontfailinmaths · LINA study hub</title>
+<meta name="claude:search" content="A study hub for a first-year Linear Algebra course for game developers: trigonometry, the unit circle, sine functions, vectors, kinematics, dot and cross product, dynamics, matrices, 2D transformations and scene graphs. Each lesson has exam objectives, drawn explanations, exercises you solve in the page and GeoGebra steps, plus mock exams, a formula sheet and a game-dev studio where math tickets drive a tank game. Deliberately indie look: Comic Sans for what matters, Arial for reading, loud colours on transition screens, calm pages for study; English and Romanian.">
+<script>try{if(!localStorage.getItem('lina-lang')&&/^ro/i.test(navigator.language||''))location.replace('ro.html'+location.hash)}catch(e){}</script>
+<script>try{const t=localStorage.getItem('lina-theme')||(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light');document.documentElement.dataset.theme=t}catch(e){}</script>
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="katex.min.css">
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+<nav class="top" aria-label="Sections"><div class="scroll" id="nav"><a class="brand" href="#start">dontfail<i>inmaths</i></a><a href="#studio">Studio</a><a href="#setup">GeoGebra</a><a href="#plan">Plan</a><a href="#l0">0 Arithmetic</a><a href="#l1">1 Triangles</a><a href="#l2">2 Unit circle</a><a href="#l3">3 Functions</a><a href="#l4">4 Vectors</a><a href="#l5">5 Kinematics</a><a href="#l6">6 Dot product</a><a href="#l7">7 Cross product</a><a href="#l8">8 Dynamics</a><a href="#l9">9 Matrices</a><a href="#l10">10 Transformations</a><a href="#l11">11 Scene graphs</a><a href="#mock">Mock exams</a><a href="#formule">Formulas</a></div></nav>
+<section class="view" id="start">
+<div class="marq" aria-hidden="true"><span>★ welcome to dontfailinmaths ★ the exam is on 15 january ★ new: the whole Studio is done, 31 tickets ★ solve stuff, tick stuff, ship stuff ★ no calculator on the paper part!!! ★ ★ welcome to dontfailinmaths ★ the exam is on 15 january ★ new: the whole Studio is done, 31 tickets ★ solve stuff, tick stuff, ship stuff ★ no calculator on the paper part!!! ★ </span></div>
+<div class="band hero"><div class="wrap herogrid">
+<div>
+<p class="eyebrow">a second brain · linear algebra</p>
+<h1>Linear Algebra, <span>from zero</span> to the exam.</h1>
+<p class="lead">The whole LINA course from Howest DAE, explained step by step. Every lesson has the official exam objectives, drawn theory, worked examples, exercises you solve right here and the GeoGebra steps. And in the Studio you build a game out of the formulas.</p>
+<p class="cta"><a href="#studio" class="bigcta">►► CLICK HERE TO PLAY &amp; LEARN ◄◄<small>a tank game that teaches you the whole course, one formula at a time</small></a></p><p class="cta2">or read the theory first: <a href="#l0">lesson 0 →</a> · <a href="#setup">install GeoGebra →</a> · <a href="#plan">study plan →</a></p><div class="count"><svg class="burst" viewBox="0 0 200 200" style="transform:rotate(-6deg)" aria-label="days left"><polygon points="100,0 112,20 130,4 136,26 158,14 156,38 180,34 170,56 194,60 178,78 200,92 180,104 198,122 176,128 188,150 164,150 168,176 146,166 138,190 122,174 106,198 94,178 76,194 70,172 48,184 48,160 24,166 32,142 6,136 24,118 2,102 22,90 4,70 28,64 16,40 42,42 40,16 62,28 70,4 86,22" fill="#FFFF00"/><text id="days" x="100" y="104" text-anchor="middle" font-size="58" fill="#000">–</text><text x="100" y="134" text-anchor="middle" font-size="17" fill="#000">days left</text></svg><svg class="burst" viewBox="0 0 200 200" style="transform:rotate(5deg)" aria-label="done"><polygon points="100,0 112,20 130,4 136,26 158,14 156,38 180,34 170,56 194,60 178,78 200,92 180,104 198,122 176,128 188,150 164,150 168,176 146,166 138,190 122,174 106,198 94,178 76,194 70,172 48,184 48,160 24,166 32,142 6,136 24,118 2,102 22,90 4,70 28,64 16,40 42,42 40,16 62,28 70,4 86,22" fill="#FF00FF"/><text id="pct" x="100" y="104" text-anchor="middle" font-size="58" fill="#FFFF00">0%</text><text x="100" y="134" text-anchor="middle" font-size="17" fill="#FFFF00">done</text></svg><span class="examd">exam: 15 January</span></div>
+<div class="fmt">
+<div><h4>Part 1 · pen &amp; paper</h4><p>80 minutes, books closed, <strong>no calculator</strong>. Steps are graded, not just the result.</p></div>
+<div><h4>Part 2 · GeoGebra</h4><p>40 minutes in <strong>Exam Mode</strong>. Results go to <strong>5 decimals</strong>.</p></div>
+</div>
+</div>
+<div class="uc" aria-label="Unit circle"><span class="tag">★ play with me ★</span>
+<svg id="ucsvg" viewBox="0 0 420 330" role="img" aria-label="Unit circle with sin and cos"></svg>
+<div class="row"><label for="ucang">Angle α</label><input type="range" id="ucang" min="0" max="360" value="150"><b id="ucdeg">150°</b></div>
+<div class="vals"><div>rad<b id="ucrad"></b></div><div>cos α<b id="uccos"></b></div><div>sin α<b id="ucsin"></b></div><div>tan α<b id="uctan"></b></div></div>
+</div>
+</div></div>
+<div class="band"><div class="wrap">
+<h2>Your progress</h2>
+<p>Tick objectives and solve exercises; your progress is saved on this device, in this browser.</p>
+<div class="prog" id="prog"></div>
+<h3>Move your progress to another device</h3>
+<p>Progress never leaves the device. To move it (say from laptop to phone): press <strong>Copy progress</strong> here, send yourself the text, paste it on the other device and press <strong>Load progress</strong>.</p>
+<div class="row"><button class="chk" id="expbtn" type="button">Copy progress</button><button class="btn2" id="impbtn" type="button">Load progress</button><span id="expmsg" class="res"></span></div>
+<textarea id="exptxt" aria-label="Progress" placeholder="Your progress text appears here, or paste one you want to load"></textarea>
+<p class="hint">You solve everything here, but the real exam is on paper without a calculator. Now and then, write the steps by hand.</p>
+<h3>Official materials</h3>
+<p>Everything the hub refers to is on LEHO, in the MTS1 · Linear Algebra course:</p>
+<ul><li><strong>Theo00–Theo12</strong>: the exam objectives for each week</li><li><strong>Lab Activity 01–12</strong>: the lab exercises, exactly the kind of problems on the exam</li><li><strong>Lab Solutions</strong>: official solutions (PDF + .ggb)</li><li><strong>Lab08 Mock Lab Exam</strong>: the official mock exam with solutions</li><li>module <strong>GEOGEBRA CLASSIC 6 only!</strong>: installer and manual</li><li><strong>BOOK Animation Maths</strong>: the book’s answers and errata</li></ul>
+</div></div>
+</section>
+<section class="view lesson" id="studio">
+<div class="sbar"><h1>Studio: <span>Tank Outpost</span></h1><span class="stag">you are the gameplay programmer · learn a formula → solve missions → ship the mechanic</span><span class="sgo"><a href="#studio" data-go="board">all tickets ↓</a> · <a href="#studio" data-go="how">how does this work?</a></span></div>
+<div class="ws">
+<div class="stage"><svg id="stsvg" viewBox="0 0 640 400" aria-label="Game map"></svg><div class="hud" id="sthud" aria-live="polite"></div></div>
+<div id="stpanel"></div>
+</div>
+<div class="band board" id="board"><div class="wrap">
+<h2>All tickets</h2>
+<details id="how"><summary>how does this work?</summary><p>Every ticket is a mechanic to implement, and the math is the implementation. The loop is always the same: read the brief, learn the concept step by step, then solve missions over 2–3 difficulty levels. Your answer really drives the tank, so the map shows whether you hit. When all levels are cleared the mechanic joins the build: try it under <strong>Playtest</strong>.</p></details>
+<div id="tklist"></div>
+</div></div>
+</section>
+
+<section class="view lesson" id="setup"><div class="band"><div class="wrap">
+<h2>GeoGebra Classic 6: install and first steps</h2>
+<p>On the exam you must work in <strong>GeoGebra Classic 6 standalone</strong> (the installed app, not the website) and without a calculator. The GeoGebra part is roughly a third of the exam, so practise it until it is second nature.</p>
+<ol class="steps">
+<li><h4>Install the app</h4><p>Download the installer and run it. If Windows warns you, press “Run anyway”. You don’t need an account.</p><div class="dls"><a class="dl main" href="https://leho-howest.instructure.com/courses/33406/files/6487110/download?download_frd=1" rel="noopener">⬇ GeoGebra Classic 6 · Windows<small>the teacher’s version (6.0.857), from LEHO · you need to be logged in</small></a><a class="dl alt" href="https://download.geogebra.org/package/win-autoupdate" rel="noopener">⬇ Classic 6 · Windows<small>latest version, straight from geogebra.org</small></a><a class="dl alt" href="https://download.geogebra.org/package/mac-port" rel="noopener">⬇ Classic 6 · Mac<small>portable .zip, from geogebra.org</small></a></div><p class="btw">If you can, take the LEHO one: it is exactly the version used on the exam. The file sits in the module <strong>GEOGEBRA CLASSIC 6 only!</strong>, next to the manual.</p></li>
+<li><h4>Open files the right way</h4>Start GeoGebra Classic 6 first, then open .ggb files <em>from inside</em> the app: <strong>Menu ☰ → Open → Local file</strong>. Double-clicking a .ggb can open a different version.</li>
+<li><h4>Set 5 decimals</h4><strong>Options → Rounding → 5 Decimal Places</strong>. The exam wants exactly 5 decimals (π = 3.14159, 2/3 = 0.66667). Integers stay integers (write 3, not 3.00000).</li>
+<li><h4>Open the views you need</h4>From <strong>View</strong>: <strong>Algebra</strong> (object list), <strong>Graphics</strong> (2D drawing), <strong>CAS</strong> (symbolic algebra, Ctrl+Shift+K), <strong>3D Graphics</strong> (Ctrl+Shift+3) and <strong>Spreadsheet</strong> (for matrices).</li>
+<li><h4>Degrees vs radians</h4>GeoGebra works in radians by default: <code>sin(30)</code> is the sine of 30 radians. For degrees add the ° symbol with <strong>Alt+O</strong>: <code>sin(30°)</code>. The inverses <code>asin</code>, <code>acos</code>, <code>atan</code> return radians; <code>asind</code>, <code>acosd</code>, <code>atand</code> return degrees.</li>
+<li><h4>Practise in Exam Mode</h4>On the exam GeoGebra runs in <strong>Exam Mode</strong> (from Menu ☰), with the laptop in flight mode. Try it at least once beforehand so nothing surprises you. If the menu looks different on your machine, ask the lab assistant.</li>
+</ol>
+<h3>The commands you need, by topic</h3>
+<div class="scroll"><table class="stack">
+<thead><tr><th>Topic</th><th>Commands (Input bar or CAS)</th></tr></thead>
+<tbody>
+<tr><td>Algebra</td><td><code>Solve(x^2-5x-6=0)</code>, <code>NSolve(...)</code>, the ≈ button in CAS for decimals, <code>Substitute(expr, x=2)</code>, <code>Simplify(...)</code></td></tr>
+<tr><td>Triangles</td><td><code>A=(0,0)</code>, <code>Polygon(A,B,C)</code>, <code>Angle(B,A,C)</code>, <code>Distance(A,B)</code>, <code>Midpoint(A,B)</code>, <code>Segment(C,M)</code>, <code>PerpendicularLine(C, Line(A,B))</code>, <code>AngleBisector(B,A,C)</code>, <code>PerpendicularBisector(A,B)</code>, <code>Intersect(f,g)</code>, <code>Circle(A,5)</code></td></tr>
+<tr><td>Functions</td><td><code>f(x)=3 sin(2x-π/2)+1</code>, <code>Root(f, 0, 7)</code>, <code>Extremum(f,0,7)</code>, slider <code>r=Slider(0,5)</code>, <code>atan2(y,x)</code>, <code>atan2d(y,x)</code></td></tr>
+<tr><td>Vectors</td><td><code>u=Vector((3,1))</code>, <code>Vector(A,B)</code>, <code>Length(u)</code>, <code>UnitVector(u)</code>, <code>u+v</code>, <code>2u</code>, <code>u*v</code> (dot product), <code>Cross(u,v)</code>, <code>Angle(u,v)</code></td></tr>
+<tr><td>Kinematics</td><td><code>t=Slider(0,10,0.01)</code>, <code>P=(v0 cos(α) t, v0 sin(α) t - 0.5 g t^2)</code> + <strong>Trace On</strong> (right-click the point)</td></tr>
+<tr><td>Matrices</td><td><code>M={{1,2},{8,6}}</code>, <code>M*N</code>, <code>Transpose(M)</code>, <code>Determinant(M)</code>, <code>Invert(M)</code>, <code>M^3</code>, <code>Identity(3)</code></td></tr>
+<tr><td>Transformations</td><td><code>T={{1,0,3},{0,1,7},{0,0,1}}</code>, <code>ApplyMatrix(T*R*S, poly1)</code>. A 3×3 matrix applied to a 2D polygon is treated in homogeneous coordinates.</td></tr>
+</tbody></table></div>
+<div class="note warn"><strong>Common traps:</strong> in GeoGebra <code>xy</code> is a variable called “xy”, not a product, so write <code>x y</code> or <code>x*y</code>. Division is <code>/</code>, never <code>:</code>. And if you forget the ° in a sine you get a wrong result without any error.</div>
+</div></div></section>
+<section class="view lesson" id="plan"><div class="band"><div class="wrap">
+<h2>The plan up to 15 January</h2>
+<p>Finish the new lessons in December; in January only review and do mocks, because that is when the other exams pile up. A lesson takes about 2–3 hours: the theory, the exercises, the same exercises in GeoGebra, and finally that chapter’s Studio tickets.</p>
+<div class="plan" id="plangrid"></div>
+<div class="note">The golden rule from the labs: solve on paper first, then check in GeoGebra. The paper part of the exam has no calculator, so know the exact values by heart (√2/2, √3/2, 1/2) and be fluent with fractions and roots.</div>
+</div></div></section>
+<section class="view lesson" id="l0"><div class="band"><div class="wrap">
+<h2>0 · Arithmetic refresher</h2>
+<p class="meta">Week00 · Animation Maths §1.1–1.2, §3.1–3.3 · MathsRefresher-EN p. 49–56</p>
+<p>This lesson is mostly calibration: the notation and vocabulary the course uses from day one.</p>
+<ul class="obj" data-l="l0">
+<li>I calculate with powers and fractions and apply distributivity</li>
+<li>I operate on polynomials (add, multiply, divide by a monomial, raise to a power)</li>
+<li>I solve linear equations and quadratic equations with the discriminant</li>
+<li>I convert between radians and degrees</li>
+<li>I know the powers-of-ten prefixes and the common Greek letters</li>
+</ul><p class="btw">Fractions and powers look trivial, but on the paper part (no calculator!) this is where most points get lost. Do them slowly once, then fast ten times.</p>
+<h3>The quadratic equation</h3>
+<div class="f">\[ax^2+bx+c=0 \;\Rightarrow\; D=b^2-4ac,\qquad x_{1,2}=\frac{-b\pm\sqrt D}{2a}\]
+\(D&gt;0\): two solutions · \(D=0\): one double solution · \(D&lt;0\): no real solution</div>
+<h3>Degrees ↔ radians</h3>
+<div class="f">\[\text{rad}=\text{deg}\cdot\frac{\pi}{180}\qquad \text{deg}=\text{rad}\cdot\frac{180}{\pi}\qquad 1\text{ rad}\approx 57.2958^\circ\]</div>
+<h3>Useful vocabulary</h3>
+<div class="scroll"><table><thead><tr><th>Prefix</th><th>Value</th><th>Greek</th><th>Used for</th></tr></thead><tbody>
+<tr><td>kilo k</td><td>10³</td><td>α β γ θ</td><td>angles</td></tr>
+<tr><td>mega M</td><td>10⁶</td><td>ω (omega)</td><td>angular frequency</td></tr>
+<tr><td>milli m</td><td>10⁻³</td><td>Δ (delta)</td><td>a difference, e.g. Δx</td></tr>
+<tr><td>micro µ</td><td>10⁻⁶</td><td>Σ (sigma)</td><td>a sum, e.g. ΣF</td></tr>
+<tr><td>nano n</td><td>10⁻⁹</td><td>π, λ, μ</td><td>pi, wavelength, coefficient</td></tr>
+</tbody></table></div>
+<h3>Exercises</h3>
+<p class="hint">Type numbers or expressions (<code>2/3</code>, <code>sqrt(5200)</code>, <code>pi/6</code>, <code>3*sqrt(3)</code>, <code>sind(30)</code>), then press Check. Use the working box for your steps.</p>
+<div class="exs" data-l="l0"></div>
+<div class="gg"><strong>In GeoGebra (CAS):</strong><ol><li>View → CAS.</li><li>Type <code>Solve(2x^2-3x-5=0)</code> and press Enter.</li><li>Press ≈ for decimals. For degrees use Alt+O, e.g. <code>150° / 1</code>.</li></ol></div>
+<h3>Official materials (LEHO)</h3>
+<ul class="files"><li><code>LINA-Lab Activity 01_ArithmeticRefresher26-27.pdf</code>: 13 exercises; ex. 13 has 3D Pythagoras problems</li><li><code>LINA-Lab Solution 01_...</code>: one solution .ggb per exercise</li><li><code>MathsRefresher-EN(2021).pdf</code></li></ul>
+</div></div></section>
+<section class="view lesson" id="l1"><div class="band"><div class="wrap">
+<h2>1 · Trigonometry fundamentals (triangles)</h2>
+<p class="meta">Week01 · Animation Maths §3.1–3.3, p. 75 (scalene triangles)</p>
+<ul class="obj" data-l="l1">
+<li>I master the primitives: (oriented) angle, radian, degree, sin, cos, tan, the Pythagorean theorem</li>
+<li>I know the vocabulary: scalene/isosceles/equilateral; median, altitude, angular bisector, perpendicular bisector; apex, foot, midpoint</li>
+<li>I apply the Pythagorean Identity sin²+cos²=1 and tan = sin/cos</li>
+<li>I apply the Law of Sines, the Law of Cosines and the area formula to any triangle</li>
+<li>In GeoGebra: I draw triangles, angles, circles and the special lines, and solve the formulas for one unknown</li>
+</ul><p class="btw">Don’t learn the Law of Sines and the Law of Cosines like two poems. Always ask: what do I know, two angles, or two sides and the angle between them? The answer picks the formula for you.</p>
+<h3>Angle and radian</h3>
+<p>The official definition of an angle in radians: <strong>angle = arc length / radius</strong>. A full circle is 2π rad = 360°. An oriented angle is positive counterclockwise.</p>
+<div class="f">\[\theta=\frac{\ell}{r}\qquad\text{(arc }\ell\text{, radius }r)\]</div>
+<h3>The right triangle: SOH CAH TOA</h3>
+<div class="two"><div class="f">\[\sin\alpha=\frac{\text{opposite}}{\text{hypotenuse}}\quad\cos\alpha=\frac{\text{adjacent}}{\text{hypotenuse}}\quad\tan\alpha=\frac{\text{opposite}}{\text{adjacent}}\]
+\[a^2+b^2=c^2\qquad \sin^2\alpha+\cos^2\alpha=1\qquad \tan\alpha=\frac{\sin\alpha}{\cos\alpha}\]</div>
+<svg viewBox="0 0 300 170" aria-label="Right triangle with the sides named relative to α"><polygon points="30,145 260,145 260,35" fill="none" stroke="currentColor" stroke-width="2"/><rect x="246" y="131" width="14" height="14" fill="none" stroke="currentColor"/><path d="M70,145 A40,40 0 0,0 66,128" fill="none" stroke="var(--red)" stroke-width="2"/><text x="76" y="138" fill="var(--red)" font-size="15">α</text><text x="120" y="162" font-size="14" fill="currentColor">adjacent</text><text x="266" y="95" font-size="14" fill="currentColor">opposite</text><text x="100" y="80" font-size="14" fill="var(--blue)" transform="rotate(-25 130 90)">hypotenuse</text></svg></div>
+<h3>Exam vocabulary</h3>
+<div class="scroll"><table class="stack"><thead><tr><th>Term</th><th>Meaning</th></tr></thead><tbody>
+<tr><td>scalene / isosceles / equilateral</td><td>all sides different / 2 equal sides / 3 equal sides (all angles 60°)</td></tr>
+<tr><td>median</td><td>the segment from a vertex to the <em>midpoint</em> of the opposite side</td></tr>
+<tr><td>altitude</td><td>the perpendicular from a vertex onto the opposite side; where it lands is the <em>foot</em></td></tr>
+<tr><td>angular bisector</td><td>the line that splits the angle into two equal angles</td></tr>
+<tr><td>perpendicular bisector</td><td>the line perpendicular to a side through its midpoint (it need not pass through a vertex)</td></tr>
+<tr><td>apex</td><td>the vertex where the two equal sides of an isosceles triangle meet</td></tr>
+</tbody></table></div>
+<div class="two"><svg class="tri" data-tri='{"P":{"A":[0,0],"B":[8,0],"C":[2,4.5]},"lines":1}' aria-label="Median, altitude, angular bisector and perpendicular bisector in a scalene triangle"></svg>
+<div><p>All four, drawn from C (for side AB) in a scalene triangle:</p><ul><li><strong style="color:var(--green)">median</strong>: from C to the midpoint M</li><li><strong style="color:var(--red)">altitude</strong>: from C perpendicular onto AB, with its foot at F</li><li><strong style="color:var(--blue)">angular bisector</strong>: splits γ into two equal angles</li><li><strong>perpendicular bisector</strong>: through M, perpendicular to AB, not through C</li></ul><p>In an isosceles triangle (CA = CB) all four coincide. In an equilateral one they coincide from every vertex.</p></div></div>
+<h3>Any triangle: the notation</h3>
+<div class="two"><div>
+<p>From here on the triangle is not necessarily right-angled, so SOH CAH TOA no longer works directly. You need two new laws. First the notation, which the exam uses everywhere:</p>
+<ul><li>the vertices are <strong>A, B, C</strong> and their angles are <strong>α, β, γ</strong></li>
+<li>side <strong>a</strong> is <em>opposite</em> A (that is BC), <strong>b</strong> is opposite B (CA), <strong>c</strong> is opposite C (AB)</li></ul>
+<p>The rule to remember: <strong>the small letter sits across from the capital letter</strong>. (a, α) is an “opposite pair”, and so are (b, β) and (c, γ).</p></div>
+<svg class="tri" data-tri='{"P":{"A":[0,0],"B":[7,0],"C":[2.2,3.6]},"s":{"a":"a","b":"b","c":"c"},"g":{"A":"α","B":"β","C":"γ"},"pair":"A"}' aria-label="Triangle with sides a, b, c opposite A, B, C"></svg></div>
+
+<h3>The Law of Sines: where it comes from</h3>
+<div class="two"><svg class="tri" data-tri='{"P":{"A":[0,0],"B":[7,0],"C":[2.2,3.6]},"s":{"a":"a","b":"b"},"g":{"A":"α","B":"β"},"h":"C","t":[[0.0,-0.75,"h = b·sin α","blue"],[3.9,-0.75,"h = a·sin β","blue"]]}' aria-label="The height h from C splits the triangle into two right triangles"></svg>
+<div><p>Drop the height <strong>h</strong> from C onto AB, with its foot at F. You get <strong>two right triangles</strong>, and in each one SOH works:</p>
+<ul><li>in triangle AFC: \(\sin\alpha=\frac{h}{b}\Rightarrow h=b\sin\alpha\)</li>
+<li>in triangle BFC: \(\sin\beta=\frac{h}{a}\Rightarrow h=a\sin\beta\)</li></ul>
+<p>Both expressions are the same height h, so \(b\sin\alpha=a\sin\beta\). Divide by \(\sin\alpha\sin\beta\) and you get \(\frac{a}{\sin\alpha}=\frac{b}{\sin\beta}\). A height from another vertex gives the pair (c, γ) the same way.</p></div></div>
+<div class="f">\[\frac{a}{\sin\alpha}=\frac{b}{\sin\beta}=\frac{c}{\sin\gamma}\;(=2R)\]
+<strong>What it means:</strong> side / sine of the opposite angle is the <em>same</em> for all three pairs. Consequence: the largest angle faces the longest side. The common ratio is the diameter of the circumscribed circle (2R), which you can see in the Triangle lab below.<br><strong>When to use it:</strong> when you know a complete pair (a side and its opposite angle) plus one more value.</div>
+
+<h3>The Law of Cosines: Pythagoras “with a correction”</h3>
+<div class="two"><div><p>Pythagoras only works when the angle is 90°. The Law of Cosines is Pythagoras plus a correction term for every other angle. The derivation starts from the same height h from C:</p>
+<ol><li>In AFC: \(AF=b\cos\alpha\) and \(h=b\sin\alpha\)</li>
+<li>The rest of the base: \(FB=c-b\cos\alpha\)</li>
+<li>Pythagoras in BFC: \(a^2=h^2+FB^2=b^2\sin^2\alpha+(c-b\cos\alpha)^2\)</li>
+<li>Expand: \(a^2=b^2(\sin^2\alpha+\cos^2\alpha)+c^2-2bc\cos\alpha\)</li>
+<li>And since \(\sin^2+\cos^2=1\): \(\boxed{a^2=b^2+c^2-2bc\cos\alpha}\)</li></ol></div>
+<svg class="tri" data-tri='{"P":{"A":[0,0],"B":[7,0],"C":[2.2,3.6]},"s":{"a":"a","b":"b"},"g":{"A":"α"},"h":"C","t":[[0.15,-0.75,"b·cos α","blue"],[3.3,-0.75,"c − b·cos α","red"]]}' aria-label="The base AB split by the foot of the height into b cos α and c minus b cos α"></svg></div>
+<div class="f">\[a^2=b^2+c^2-2bc\cos\alpha\qquad b^2=a^2+c^2-2ac\cos\beta\qquad c^2=a^2+b^2-2ab\cos\gamma\]
+The pattern is the same in all three: <strong>the side on the left</strong> is the one opposite the angle in the cosine, and <strong>the other two</strong> sides appear on the right. For an unknown angle, turn the formula around: \(\cos\gamma=\frac{a^2+b^2-c^2}{2ab}\).<br>
+<strong>The correction makes sense:</strong> at γ = 90°, cos γ = 0 and Pythagoras is left. At γ &lt; 90° the cosine is positive, so c comes out <em>shorter</em> than with Pythagoras. At γ &gt; 90° the cosine is negative, so c comes out <em>longer</em>.</div>
+
+<h3>The area of any triangle</h3>
+<div class="two"><svg class="tri" data-tri='{"P":{"B":[0,0],"C":[7,0],"A":[2.2,3.6]},"s":{"a":"a (base)","b":"b"},"g":{"C":"γ"},"h":"A","t":[[2.45,1.3,"h = b·sin γ","blue"]]}' aria-label="The height from A onto side a"></svg>
+<div><p>The area is ½ · base · height. Take base <strong>a</strong> (BC) and drop the height from A. In the right triangle with hypotenuse b you get \(h=b\sin\gamma\). So:</p>
+<div class="f">\[\text{Area}=\tfrac12\,a\,b\,\sin\gamma\]
+In words: half the product of two sides times the sine of the angle between them.</div></div></div>
+
+<h3>Which formula? Look at what you are given</h3>
+<div class="scroll"><table class="stack"><thead><tr><th>You know</th><th>Code</th><th>Formula</th><th>First step</th></tr></thead><tbody>
+<tr><td>3 sides</td><td>SSS</td><td>Law of Cosines</td><td>\(\cos\gamma=\frac{a^2+b^2-c^2}{2ab}\), then the other angles</td></tr>
+<tr><td>2 sides + the angle <em>between</em> them</td><td>SAS</td><td>Law of Cosines</td><td>compute the third side, then switch to the Law of Sines</td></tr>
+<tr><td>2 angles + a side</td><td>ASA / AAS</td><td>Law of Sines</td><td>third angle = 180° − the other two</td></tr>
+<tr><td>2 sides + an angle <em>not between them</em></td><td>SSA</td><td>Law of Sines</td><td>careful, there can be <strong>two</strong> triangles (see below)</td></tr>
+</tbody></table></div>
+
+<h3>Triangle lab: drag the vertices</h3>
+<p>Move A, B or C with the mouse (or your finger) and watch the numbers: the three Law of Sines ratios always stay equal to each other and to the circle’s diameter. And the correction bar of the Law of Cosines flips sign exactly when γ passes 90°.</p>
+<div class="wid"><svg id="tlab" viewBox="0 0 640 400" style="touch-action:none" aria-label="Interactive triangle with draggable vertices"></svg>
+<div class="row"><label><input type="checkbox" id="tlcirc" checked> circumscribed circle (2R)</label><label><input type="checkbox" id="tlalt"> height from C</label></div>
+<div id="tlinfo"></div></div>
+
+<h3>Worked examples, each with its own drawing</h3>
+<p class="hint">Blue = what you know. Red = what you’re looking for.</p>
+<div class="ex"><h4>Example 1 · AAS → Law of Sines</h4><div class="two">
+<svg class="tri" data-tri='{"P":{"A":[0,0],"B":[19.319,0],"C":[12.247,7.071]},"s":{"a":"a = 10","b":"b = ?","c":"c = ?"},"g":{"A":"30°","B":"45°","C":"γ"},"k":["a","A","B"],"u":["b","c"]}'></svg>
+<div><p>Given a = 10, α = 30°, β = 45°. Find b and c.</p><ol><li>The complete pair is (a, α), so the ratio is \(\frac{10}{\sin30^\circ}=\frac{10}{1/2}=20\).</li><li>\(b=20\sin45^\circ=20\cdot\frac{\sqrt2}{2}=10\sqrt2\approx14.14\)</li><li>\(\gamma=180^\circ-30^\circ-45^\circ=105^\circ\)</li><li>\(c=20\sin105^\circ\approx19.32\)</li></ol></div></div></div>
+<div class="ex"><h4>Example 2 · SAS → Law of Cosines</h4><div class="two">
+<svg class="tri" data-tri='{"P":{"C":[0,0],"B":[5,0],"A":[3.5,6.062]},"s":{"a":"a = 5","b":"b = 7","c":"c = ?"},"g":{"C":"60°"},"k":["a","b","C"],"u":["c"]}'></svg>
+<div><p>Given a = 5, b = 7 and the angle between them γ = 60°. Find c and the area.</p><ol><li>γ is between a and b, so \(c^2=a^2+b^2-2ab\cos\gamma\).</li><li>\(c^2=25+49-2\cdot5\cdot7\cdot\frac12=74-35=39\)</li><li>\(c=\sqrt{39}\approx6.24\)</li><li>Area \(=\frac12\cdot5\cdot7\cdot\sin60^\circ=\frac{35\sqrt3}{4}\approx15.16\)</li></ol></div></div></div>
+<div class="ex"><h4>Example 3 · SSS → the Law of Cosines turned around</h4><div class="two">
+<svg class="tri" data-tri='{"P":{"A":[0,0],"B":[8,0],"C":[4.6875,3.745]},"s":{"a":"a = 5","b":"b = 6","c":"c = 8"},"g":{"C":"γ = ?"},"k":["a","b","c"],"u":["C"]}'></svg>
+<div><p>The sides are 5, 6 and 8. What is the angle opposite the longest side?</p><ol><li>The longest side is c = 8, so you are looking for γ.</li><li>\(\cos\gamma=\frac{5^2+6^2-8^2}{2\cdot5\cdot6}=\frac{-3}{60}=-0.05\)</li><li>The cosine is negative, so the angle is obtuse: \(\gamma=\arccos(-0.05)\approx92.87^\circ\).</li><li>Check: 8² = 64 &gt; 5² + 6² = 61, so c is longer than “Pythagoras”, which means γ &gt; 90°. ✓</li></ol></div></div></div>
+<div class="ex"><h4>Example 4 · SSA → the ambiguous case (two triangles!)</h4><div class="two">
+<svg id="ssafig" viewBox="0 0 360 240" aria-label="Two possible positions for B on the same circle"></svg>
+<div><p>Given a = 6, b = 8, α = 40°. Find β.</p><ol><li>The complete pair is (a, α): \(\sin\beta=\frac{b\sin\alpha}{a}=\frac{8\sin40^\circ}{6}\approx0.857\).</li><li>arcsin gives \(\beta_1\approx59.0^\circ\). But \(\beta_2=180^\circ-59.0^\circ=121.0^\circ\) has the same sine!</li><li>In the drawing: side a (length 6) starts at C and can reach the base at <strong>two points</strong>, B₁ and B₂. Both triangles are valid.</li><li>Triangle 1: γ = 81.0°, c ≈ 9.22. Triangle 2: γ = 19.0°, c ≈ 3.04.</li></ol></div></div></div>
+<h3>Exercises</h3>
+<p class="hint">Type numbers or expressions (<code>2/3</code>, <code>sqrt(5200)</code>, <code>pi/6</code>, <code>3*sqrt(3)</code>, <code>sind(30)</code>), then press Check. Use the working box for your steps.</p>
+<div class="exs" data-l="l1"></div>
+<div class="gg"><strong>In GeoGebra (Lab02 §1.1.3):</strong><ol><li>Draw the triangle with the Polygon tool. GeoGebra automatically names the side opposite A as <em>a</em>.</li><li>Build the special lines: <code>M=Midpoint(A,B)</code> and <code>Segment(C,M)</code> (median), <code>PerpendicularLine(C,Line(A,B))</code> (altitude), <code>AngleBisector(A,C,B)</code>, <code>PerpendicularBisector(A,B)</code>.</li><li>Draw the 3 angles with the Angle tool and add them up in the Input bar.</li><li>Move C: the sum always stays 180°. When CA = CB, the special lines coincide.</li></ol></div>
+<h3>Official materials (LEHO)</h3>
+<ul class="files"><li><code>LINA-Lab Activity 02_TrigonometryFundamentals26-27.pdf</code></li><li><code>LINA Lab02_...Solution</code>: solutions with drawings, including Pool, Trump Tower and Height</li><li><code>LINA Lab02_TrigonometryFundamentals26-27(Triangle).ggb</code></li></ul>
+</div></div></section>
+<section class="view lesson" id="l2"><div class="band"><div class="wrap">
+<h2>2 · Trigonometric formulas (the unit circle)</h2>
+<p class="meta">Week02 · Animation Maths §3.4–3.8 (not p. 61)</p>
+<ul class="obj" data-l="l2">
+<li>I read sin, cos and tan on the unit circle for any angle</li>
+<li>I know by heart the values for 0°, 30°, 45°, 60°, 90° and the related angles (120°, 135°, 180°…)</li>
+<li>I master complementary and opposite angles</li>
+<li>I use arcsin, arccos and arctan</li>
+</ul><p class="btw">If you learn one thing really well in the whole course, make it the unit circle. Almost every later chapter comes back to it.</p>
+<h3>The unit circle</h3>
+<p>On the circle of radius 1, the point at angle α has coordinates <strong>(cos α, sin α)</strong>. That is how sin and cos extend to any angle, even when there is no triangle any more. Move the slider and watch the signs in each quadrant.</p>
+<div class="wid"><svg id="uc2" viewBox="0 0 420 330" aria-label="Unit circle"></svg>
+<div class="row"><label for="uc2a">α</label><input type="range" id="uc2a" min="-180" max="360" value="210"><b id="uc2d"></b></div><p id="uc2q" style="margin:4px 0 0"></p></div>
+<h3>The table to know by heart (no calculator!)</h3>
+<div class="scroll"><table><thead><tr><th>α</th><th>0°</th><th>30° = π/6</th><th>45° = π/4</th><th>60° = π/3</th><th>90° = π/2</th></tr></thead><tbody>
+<tr><td>sin</td><td>0</td><td>1/2</td><td>√2/2</td><td>√3/2</td><td>1</td></tr>
+<tr><td>cos</td><td>1</td><td>√3/2</td><td>√2/2</td><td>1/2</td><td>0</td></tr>
+<tr><td>tan</td><td>0</td><td>√3/3</td><td>1</td><td>√3</td><td>undefined</td></tr>
+</tbody></table></div>
+<p><strong>The trick for related angles:</strong> take the reference angle (the distance to the x-axis) and add the sign of the quadrant. The signs are: <strong>Q1</strong> all +, <strong>Q2</strong> only sin +, <strong>Q3</strong> only tan +, <strong>Q4</strong> only cos +. Example: 150° has reference angle 30° and lies in Q2, so sin 150° = 1/2 and cos 150° = −√3/2.</p>
+<h3>Angle pairs</h3>
+<div class="f">\[\text{opposite: }\sin(-\alpha)=-\sin\alpha,\quad\cos(-\alpha)=\cos\alpha\qquad\text{complementary: }\sin(90^\circ-\alpha)=\cos\alpha,\quad\cos(90^\circ-\alpha)=\sin\alpha\]
+\[\text{supplementary: }\sin(180^\circ-\alpha)=\sin\alpha,\quad\cos(180^\circ-\alpha)=-\cos\alpha\]</div>
+<h3>The inverse functions</h3>
+<p>arcsin takes a ratio and returns an angle. Since many angles share the same sine, it always returns one, from the restricted range:</p>
+<div class="f">\[\arcsin:[-1,1]\to\left[-\tfrac{\pi}{2},\tfrac{\pi}{2}\right]\quad\arccos:[-1,1]\to[0,\pi]\quad\arctan:\mathbb R\to\left]-\tfrac{\pi}{2},\tfrac{\pi}{2}\right[\]</div>
+<h3>Rotating a point (Lab03)</h3>
+<p>Rotate P(x, y) about the origin by the angle β:</p>
+<div class="f">\[x'=x\cos\beta-y\sin\beta\qquad y'=x\sin\beta+y\cos\beta\]</div>
+<p>This formula comes back in lesson 10 as the rotation matrix.</p>
+<h3>Exercises</h3>
+<p class="hint">Type numbers or expressions (<code>2/3</code>, <code>sqrt(5200)</code>, <code>pi/6</code>, <code>3*sqrt(3)</code>, <code>sind(30)</code>), then press Check. Use the working box for your steps.</p>
+<div class="exs" data-l="l2"></div>
+<div class="gg"><strong>In GeoGebra:</strong> open <code>LINA-Lab03_TrigonometricFormulas(UnitCircle).ggb</code> (Menu → Open → Local file), move the slider and answer the questions of Lab03 §1.1.4: where is tan undefined, where are cos, sin and tan negative?<details><summary>Answers</summary><div>tan is undefined at 90° and 270°. cos &lt; 0 on ]90°, 270°[. sin &lt; 0 on ]180°, 360°[. tan &lt; 0 on ]90°, 180°[ ∪ ]270°, 360°[. Max and min are 1 and −1. sin = cos at 45° and 225°.</div></details></div>
+<h3>Official materials (LEHO)</h3>
+<ul class="files"><li><code>LINA-Lab Activity 03_TrigonometricFormulas26-27.pdf</code>: also has Advanced clock and Belt</li><li><code>LINA-Lab03_..._Solution</code>: PDF + Advanced_Clock.ggb + Tank_Wars.ggb</li><li><code>LINA-Theo02_TrigonometryFormulas_(UNITCIRCLE).ggb</code> and <code>(ARCSIN).ggb</code></li></ul>
+</div></div></section>
+<section class="view lesson" id="l3"><div class="band"><div class="wrap">
+<h2>3 · Functions: the general sine and the inverses</h2>
+<p class="meta">Week03 · Animation Maths §4.6–4.7 · was on the mock exam (Q1)</p>
+<ul class="obj" data-l="l3">
+<li>I know the vocabulary: amplitude, angular frequency (pulsation), phase, intercept, period</li>
+<li>I sketch f(x) = r·sin(ωx + θ) + c from its coefficients</li>
+<li>I find r, ω, θ, c from a graph or from data</li>
+<li>I find the domain, the range and the roots</li>
+<li>I know the domain and range of arcsin, arccos, arctan, and I use atan2</li>
+</ul><p class="btw">This was question one on the mock exam. The recipe with max, min, period and the point where the graph goes up through the midline works every single time.</p>
+<div class="f">\[f(x)=r\,\sin(\omega x+\theta)+c\]
+\(r\) = amplitude (half the max–min distance) · \(c\) = intercept, the midline · \(\omega=\frac{2\pi}{T}\) = pulsation · \(\theta=-\omega x_0\) = phase, where \(x_0\) is where the graph crosses the midline <strong>going up</strong>.<br>Range \(=[c-r,\;c+r]\), domain \(=\mathbb R\).</div>
+<div class="wid"><svg id="sinsvg" viewBox="0 0 640 300" aria-label="Graph of the general sine"></svg>
+<div class="two">
+<div class="row"><label for="sr">r</label><input type="range" id="sr" min="0.5" max="4" step="0.5" value="3"><b id="srv"></b></div>
+<div class="row"><label for="sw">ω</label><input type="range" id="sw" min="0.25" max="3" step="0.25" value="1"><b id="swv"></b></div>
+<div class="row"><label for="st">θ</label><input type="range" id="st" min="-6.28" max="6.28" step="0.0873" value="-1.5708"><b id="stv"></b></div>
+<div class="row"><label for="sc">c</label><input type="range" id="sc" min="-3" max="3" step="0.5" value="1"><b id="scv"></b></div>
+</div><p id="sininfo" style="margin:6px 0 0"></p></div>
+<h3>The recipe for “retrieve the sine function” (mock Q1)</h3>
+<ol><li><strong>r</strong> = (max − min) / 2</li><li><strong>c</strong> = (max + min) / 2, i.e. min + r</li><li><strong>ω</strong> = 2π / T. Read the period T from the graph, e.g. 12 months.</li><li><strong>θ</strong> = −ω·x₀. Pick x₀ where the graph passes c going up.</li><li>Check: plug a known x into the formula and see if it gives the value on the graph.</li></ol>
+<h3>The roots</h3>
+<p>Solve \(r\sin(\omega x+\theta)+c=0\Rightarrow\sin(\omega x+\theta)=-\frac{c}{r}\) There are roots only if \(|c/r|\le1\). Then \(\omega x+\theta=\arcsin(-c/r)+2k\pi\) or \(\pi-\arcsin(-c/r)+2k\pi\).</p>
+<h3>atan2: the programmer’s version</h3>
+<p><code>atan2(y, x)</code> returns the angle of the vector (x, y) on the whole circle, in ]−π, π]. A plain arctan(y/x) would confuse Q1 with Q3. Careful: <strong>y comes first</strong>.</p>
+<div class="f">atan2d(1,1) = 45° · atan2d(1,−1) = 135° · atan2d(−1,1) = −45° · atan2d(−1,−1) = −135° · atan2d(0,−1) = 180°</div>
+<h3>Exercises</h3>
+<p class="hint">Type numbers or expressions (<code>2/3</code>, <code>sqrt(5200)</code>, <code>pi/6</code>, <code>3*sqrt(3)</code>, <code>sind(30)</code>), then press Check. Use the working box for your steps.</p>
+<div class="exs" data-l="l3"></div>
+<div class="gg"><strong>In GeoGebra (Ass03 and Lab04):</strong><ol><li>Create the sliders <code>r</code>, <code>ω</code>, <code>θ</code>, <code>c</code>, then type <code>f(x)=r sin(ω x+θ)+c</code>.</li><li>Roots: <code>Root(f, 0, 10)</code>. Extremes: <code>Extremum(f, 0, 10)</code>.</li><li>Ass03 (from the unit circle to the sine): <code>s=Slider(0,2π)</code>, <code>P=(cos(s), sin(s))</code>, <code>Q=(0, y(P))</code>, <code>R=(s, y(P))</code>, then right-click R → <strong>Trace On</strong> and start the animation. R draws the sine graph.</li></ol></div>
+<h3>Official materials (LEHO)</h3>
+<ul class="files"><li><code>LINA-Lab Activity 04_Functions26-27.pdf</code>: Hovering motion, Moving platforms, Platformer puzzle</li><li><code>LINA-Lab04_Functions26-27_Solution\</code>: PDF + 2 .ggb + GIF</li><li><code>LINA-Theo03_Functions(SINE / GENERALSINE / ARCSINE / ATAN2).ggb</code></li></ul>
+</div></div></section>
+<section class="view lesson" id="l4"><div class="band"><div class="wrap">
+<h2>4 · Vectors (2D)</h2>
+<p class="meta">Week04 · Animation Maths §7.1–7.5 (not Euler) · was on the mock exam (Q2)</p>
+<ul class="obj" data-l="l4">
+<li>I know the vocabulary: norm (length), direction (orientation + sense), zero vector, unit vector, base vector, location vector, free vector, (anti)parallel</li>
+<li>I add vectors (head-to-tail and by components)</li>
+<li>I multiply by a scalar (uniform scaling)</li>
+<li>I subtract vectors: the point-to-vector formula \(\vec{AB}=\vec b-\vec a\), the distance</li>
+<li>I decompose a vector trigonometrically: (ℓ cos α, ℓ sin α)</li>
+</ul><p class="btw">Always B − A, head minus tail. Half of all gamedev vector bugs are an A − B written the wrong way round.</p>
+<div class="f">\[\vec{AB}=B-A=\begin{bmatrix}x_B-x_A\\y_B-y_A\end{bmatrix}\qquad\|\vec v\|=\sqrt{v_x^2+v_y^2}\qquad\hat v=\frac{\vec v}{\|\vec v\|}\qquad\vec v=\begin{bmatrix}\ell\cos\alpha\\\ell\sin\alpha\end{bmatrix}\]
+Perpendicular (rotated 90° counterclockwise): \((x,y)\to(-y,x)\) · clockwise: \((x,y)\to(y,-x)\) · lerp: \(\vec p=\vec s+f\,(\vec e-\vec s)\)</div>
+<p><strong>Free vector</strong>: only the components matter, not where it starts; two vectors are equal when their components are. <strong>Location vector</strong>: starts at the origin and points at a point. <strong>Parallel</strong> = same sense, <strong>antiparallel</strong> = same direction, opposite sense (one is a negative multiple of the other).</p>
+<div class="wid"><svg id="vecsvg" viewBox="0 0 640 340" aria-label="Two vectors, their sum and difference"></svg>
+<div class="two">
+<div class="row"><label for="vax">aₓ</label><input type="range" id="vax" min="-5" max="5" value="3"><label for="vay">a_y</label><input type="range" id="vay" min="-5" max="5" value="1"></div>
+<div class="row"><label for="vbx">bₓ</label><input type="range" id="vbx" min="-5" max="5" value="-2"><label for="vby">b_y</label><input type="range" id="vby" min="-5" max="5" value="1"></div>
+</div><p id="vecinfo" style="margin:6px 0 0"></p></div>
+<h3>Exercises</h3>
+<p class="hint">Type numbers or expressions (<code>2/3</code>, <code>sqrt(5200)</code>, <code>pi/6</code>, <code>3*sqrt(3)</code>, <code>sind(30)</code>), then press Check. Use the working box for your steps.</p>
+<div class="exs" data-l="l4"></div>
+<div class="gg"><strong>In GeoGebra (Lab05):</strong><ol><li>Create a slider <code>scale</code>, then <code>a=scale*Vector((6,2))</code>, <code>b=scale*Vector((8,4))</code>, <code>c=scale*Vector((2,4))</code>.</li><li>Join the tips with Polygon and move the slider: the triangle scales uniformly.</li><li>For mock Q2: <code>A=(-3,12)</code>, <code>B=(13,15)</code>, <code>S=A+1/3*Vector(A,B)</code>, <code>UnitVector(Vector(S))</code>.</li></ol></div>
+<h3>Official materials (LEHO)</h3>
+<ul class="files"><li><code>LINA-Lab Activity 05_Vectors26-27.pdf</code>: Point in triangle, Lerp, Vertex normal</li><li><code>LINA-Lab Activity 05_Vectors26-27 Solution\</code></li><li><code>AMP(1)-Ass04_Vectors(75%)1of3.png</code> (and 2of3, 3of3)</li></ul>
+</div></div></section>
+<section class="view lesson" id="l5"><div class="band"><div class="wrap">
+<h2>5 · Kinematics</h2>
+<p class="meta">Week05 · Animation Maths §9.1, 9.2, 9.3, 9.6 (not Euler) · was on the mock exam (Q3, in GeoGebra)</p>
+<ul class="obj" data-l="l5">
+<li>I distinguish displacement (vector) from distance (scalar)</li>
+<li>I distinguish velocity (vector) from speed (norm)</li>
+<li>I apply straight-line motion at constant velocity</li>
+<li>I apply acceleration/deceleration in uniformly accelerated motion</li>
+<li>I use the location equation, the velocity equation and the time-free formula</li>
+<li>I apply the independence of motions to a projectile (range and maximum height)</li>
+</ul><p class="btw">Vertical and horizontal are two separate problems, tied together only by time. When you get stuck, split them.</p>
+<div class="f">\[v=v_0+a\,t\qquad x=x_0+v_0t+\tfrac12at^2\qquad v^2=v_0^2+2a\,(x-x_0)\]
+Projectile (launched from the origin, \(g\approx9.81\) or whatever the task says):
+\[v_{0x}=v_0\cos\theta,\;v_{0y}=v_0\sin\theta\qquad x(t)=v_{0x}t\qquad y(t)=v_{0y}t-\tfrac12gt^2\]
+\[t_{top}=\frac{v_{0y}}{g}\qquad y_{max}=\frac{v_{0y}^2}{2g}\qquad t_{flight}=2t_{top}\;(\text{on flat ground})\qquad \text{range}=v_{0x}\cdot t_{flight}\]</div>
+<p><strong>The key idea:</strong> horizontally the velocity is constant (a = 0); vertically the acceleration is −g. The two motions are independent and only share the time t. At the top of the path the vertical velocity is 0 and the horizontal one is still \(v_{0x}\).</p>
+<div class="wid"><svg id="projsvg" viewBox="0 0 640 300" aria-label="Projectile trajectory"></svg>
+<div class="two"><div class="row"><label for="pv">v₀ (m/s)</label><input type="range" id="pv" min="10" max="90" value="70"><b id="pvv"></b></div>
+<div class="row"><label for="pa">θ</label><input type="range" id="pa" min="5" max="85" value="75"><b id="pav"></b></div></div>
+<p id="projinfo" style="margin:6px 0 0"></p></div>
+<h3>Exercises</h3>
+<p class="hint">Type numbers or expressions (<code>2/3</code>, <code>sqrt(5200)</code>, <code>pi/6</code>, <code>3*sqrt(3)</code>, <code>sind(30)</code>), then press Check. Use the working box for your steps.</p>
+<div class="exs" data-l="l5"></div>
+<div class="gg"><strong>In GeoGebra (exactly what Q3 asks):</strong><ol><li>Options → Rounding → 5 Decimal Places.</li><li>In the Input bar: <code>v0=70</code>, <code>α=75°</code>, <code>g=9.80665</code>.</li><li><code>t1=v0 sin(α)/g</code>, <code>ymax=(v0 sin(α))^2/(2g)</code>, <code>dx=v0 cos(α) t1</code>.</li><li>The trajectory: <code>Curve(v0 cos(α) t, v0 sin(α) t-g t^2/2, t, 0, 2t1)</code>, and the decomposition: <code>Vector((v0 cos(α),0))</code>, <code>Vector((0,v0 sin(α)))</code>.</li><li>On the answer sheet write the formula, the substituted values and the result with 5 decimals.</li></ol></div>
+<h3>Official materials (LEHO)</h3>
+<ul class="files"><li><code>LINA-Lab Activity 06_Kinematics26-27.pdf</code>: 9 exercises, all with the answer given</li><li><code>LINA-Lab Activity 06_Kinematics26-27_Solutions\</code>: worked solutions + basketball.ggb</li><li><code>...(Q3 by GGB).pdf</code> + Solution</li></ul>
+</div></div></section>
+<section class="view lesson" id="l6"><div class="band"><div class="wrap">
+<h2>6 · Dot product</h2>
+<p class="meta">Week06 · Animation Maths §7.6, Annex A</p>
+<ul class="obj" data-l="l6">
+<li>I compute the dot product of two vectors (2D and 3D)</li>
+<li>I use the properties: commutativity and \(\vec a\cdot\vec a=\|\vec a\|^2\)</li>
+<li>I find the angle between two vectors with the geometric formula</li>
+<li>I apply the orthogonality test: dot = 0 ⇔ perpendicular</li>
+</ul><p class="btw">The dot product is the cheapest “is it in front of me?” in programming. You will use it in every game you make.</p>
+<div class="f">\[\vec a\cdot\vec b=a_xb_x+a_yb_y+a_zb_z=\|\vec a\|\,\|\vec b\|\cos\theta\qquad\theta=\arccos\frac{\vec a\cdot\vec b}{\|\vec a\|\,\|\vec b\|}\]
+The sign: \(&gt;0\) acute angle (in front) · \(=0\) perpendicular · \(&lt;0\) obtuse angle (behind)</div>
+<p>The result is a <strong>number</strong> (scalar), not a vector. In games you use it to tell whether something is “in front of me” or “behind me”, for backface culling, for lighting (how directly light hits a surface) and for reflections.</p>
+<div class="wid"><p style="margin:0 0 6px">Use the vector widget from lesson 4: below the graph it also computes the dot product and the angle.</p><a href="#l4">Open the vector widget</a></div>
+<h3>Exercises</h3>
+<p class="hint">Type numbers or expressions (<code>2/3</code>, <code>sqrt(5200)</code>, <code>pi/6</code>, <code>3*sqrt(3)</code>, <code>sind(30)</code>), then press Check. Use the working box for your steps.</p>
+<div class="exs" data-l="l6"></div>
+<div class="gg"><strong>In GeoGebra:</strong> <code>u=Vector((3,0,-3))</code>, <code>v=Vector((0,2,0))</code>, then <code>u*v</code> gives the dot product. <code>Angle(u,v)</code> gives the angle (in 3D use <code>acos(u*v/(Length(u) Length(v)))</code> if you want to show the steps). Demo file: <code>LINA-Theo06_DotProduct_Vectors(3D).ggb</code>.</div>
+<h3>Official materials (LEHO)</h3>
+<ul class="files"><li><code>LINA-Lab Activity 09_DotProduct26-27.pdf</code> (Lab09 is about the dot product)</li><li><code>LINA-Lab Activity 09_DotProduct26-27_Solutions\</code>: PDF + 5 .ggb (Angle, Backface, Bullet, Race, 3D)</li></ul>
+</div></div></section>
+<section class="view lesson" id="l7"><div class="band"><div class="wrap">
+<h2>7 · Cross product and determinants</h2>
+<p class="meta">Week09 · Animation Maths §7.7, 11.2, 7.8</p>
+<ul class="obj" data-l="l7">
+<li>I compute the cross product of two 3D vectors</li>
+<li>I know it is anticommutative: a × b = −(b × a)</li>
+<li>I use it for a surface normal (inwards/outwards) and for the area of a triangle or parallelogram</li>
+<li>I apply the (anti)parallel test: a × b = 0</li>
+<li>I compute the determinant of any square matrix</li>
+<li>I build the unit normal of a planar polygon in 3D</li>
+</ul><p class="btw">Order matters in the cross product: a × b = −(b × a). If your normal points the wrong way, you swapped them.</p>
+<div class="f">\[\vec a\times\vec b=\begin{vmatrix}\vec i&amp;\vec j&amp;\vec k\\a_x&amp;a_y&amp;a_z\\b_x&amp;b_y&amp;b_z\end{vmatrix}=\begin{bmatrix}a_yb_z-a_zb_y\\a_zb_x-a_xb_z\\a_xb_y-a_yb_x\end{bmatrix}\qquad\|\vec a\times\vec b\|=\|\vec a\|\|\vec b\|\sin\theta\]
+Parallelogram area \(=\|\vec a\times\vec b\|\) · triangle area \(=\tfrac12\|\vec a\times\vec b\|\) · right-hand rule</div>
+<p class="btw"><strong>Memory trick:</strong> for the x component cover the x column and cross-multiply what is left (y and z). Do the same for y but <strong>flip the sign</strong> (or write it directly as \(a_zb_x-a_xb_z\)). The result is a <strong>vector</strong> perpendicular to both.</p>
+<h3>Determinants</h3>
+<div class="f">\[\begin{vmatrix}a&amp;b\\c&amp;d\end{vmatrix}=ad-bc\qquad\begin{vmatrix}a&amp;b&amp;c\\d&amp;e&amp;f\\g&amp;h&amp;i\end{vmatrix}=a(ei-fh)-b(di-fg)+c(dh-eg)\]
+For 4×4 and larger: expand along a row with the chessboard signs \(+-+-\). Only square matrices have a determinant.</div>
+<h3>Exercises</h3>
+<p class="hint">Type numbers or expressions (<code>2/3</code>, <code>sqrt(5200)</code>, <code>pi/6</code>, <code>3*sqrt(3)</code>, <code>sind(30)</code>), then press Check. Use the working box for your steps.</p>
+<div class="exs" data-l="l7"></div>
+<div class="gg"><strong>In GeoGebra:</strong> open View → 3D Graphics. Type <code>A=(-3,0,2)</code>, <code>B=(2,0,3)</code>, <code>C=(2,-4,3)</code>, <code>Polygon(A,B,C)</code>, <code>n=Cross(Vector(A,B),Vector(A,C))</code>, <code>UnitVector(n)</code>, then <code>Vector(A, A+UnitVector(n))</code> to draw the normal at A. Determinant: <code>Determinant({{2,0,1},{1,3,-1},{0,4,2}})</code>.</div>
+<h3>Official materials (LEHO)</h3>
+<ul class="files"><li><code>LINA-Lab Activity 10_CrossProduct_2026-27.pdf</code></li><li><code>LINA-Lab10_CrossProduct26-27_Solutions\</code>: PDF + 9 .ggb</li></ul>
+</div></div></section>
+<section class="view lesson" id="l8"><div class="band"><div class="wrap">
+<h2>8 · Dynamics (Newton’s laws)</h2>
+<p class="meta">Week10 · Giancoli, Physics 6th ed., pp. 83–96 (the RESOURCE PDF on LEHO)</p>
+<ul class="obj" data-l="l8">
+<li>I explain and apply Newton’s 3 laws</li>
+<li>I distinguish weight (vector, in N) from mass (scalar, in kg)</li>
+<li>I compute the normal force and apparent weight (elevator)</li>
+<li>I understand that the normal force “responds” (adapts) to the situation</li>
+<li>I draw a correct free-body diagram</li>
+</ul><p class="btw">Draw the free-body diagram BEFORE any formula. Seriously, even when it looks obvious.</p>
+<div class="f"><strong>1.</strong> Without a net force a body keeps its velocity (inertia). · <strong>2.</strong> \(\sum\vec F=m\,\vec a\) · <strong>3.</strong> Action = reaction: equal and opposite forces, on <em>different</em> bodies.
+\[\vec W=m\vec g\quad(W=mg)\qquad\text{incline: }F_\parallel=mg\sin\theta,\;F_\perp=mg\cos\theta,\;a=g\sin\theta\]
+\[\text{elevator: }N=m(g+a)\text{ accelerating up},\quad N=m(g-a)\text{ accelerating down};\quad\text{shown “mass”}=\frac{N}{g}\]</div>
+<p><strong>The method (Giancoli):</strong> 1) sketch; 2) draw the free-body diagram with only the forces acting <em>on</em> the body; 3) choose axes and split each force into components (cos and sin, as with vectors); 4) write ΣFₓ = maₓ and ΣF_y = ma_y; 5) solve. Example: a 10 kg box pulled with 40 N at 30° gives aₓ = 40 cos 30°/10 = 3.46 m/s² and N = 98 − 20 = 78 N. The normal force is smaller than the weight because part of the pull is upward.</p>
+<h3>Exercises</h3>
+<p class="hint">Type numbers or expressions (<code>2/3</code>, <code>sqrt(5200)</code>, <code>pi/6</code>, <code>3*sqrt(3)</code>, <code>sind(30)</code>), then press Check. Use the working box for your steps.</p>
+<div class="exs" data-l="l8"></div>
+<h3>Official materials (LEHO)</h3>
+<ul class="files"><li><code>LINA-Theo10_Dynamics-RESOURCE.pdf</code>: the Giancoli chapter, plus the incline material</li><li><code>LINA - Lab Activity 11_Dynamics_2026-27.pdf</code> and <code>LINA-Lab11_Dynamics_2026-27_Solutions.pdf</code></li></ul>
+</div></div></section>
+<section class="view lesson" id="l9"><div class="band"><div class="wrap">
+<h2>9 · Matrices</h2>
+<p class="meta">Week11A · Animation Maths §11.1–11.6 (not row reduction, inversion by elimination or systems of equations)</p>
+<ul class="obj" data-l="l9">
+<li>I know the vocabulary: row matrix, column matrix, square, zero, identity</li>
+<li>I compute the determinant of any square matrix</li>
+<li>I add, subtract and multiply by a scalar (when the sizes allow it)</li>
+<li>I transpose and recognise symmetric matrices</li>
+<li>I multiply matrices (dot product of matrices) and compute natural powers</li>
+<li>I understand and use the inverse of a regular matrix</li>
+<li>I apply the “Socks ’n Boots” rule for the transpose and inverse of a product</li>
+</ul><p class="btw">AB ≠ BA. Write it on your hand if you have to.</p>
+<div class="f">Size m×n = m rows × n columns. Addition only works for equal sizes. The product \((m\times n)(n\times p)=m\times p\): entry \((i,j)\) = row i of the first matrix · column j of the second.
+\[A^T:\;(A^T)_{ij}=A_{ji}\qquad\text{symmetric: }A^T=A\qquad AA^{-1}=A^{-1}A=I\]
+\[\begin{bmatrix}a&amp;b\\c&amp;d\end{bmatrix}^{-1}=\frac{1}{ad-bc}\begin{bmatrix}d&amp;-b\\-c&amp;a\end{bmatrix}\qquad\det A\neq0\Leftrightarrow\text{regular (invertible)},\;\det A=0\Leftrightarrow\text{singular}\]
+\[\text{Socks ’n Boots: }(AB)^{-1}=B^{-1}A^{-1}\qquad(AB)^T=B^TA^T\]</div>
+<p>Why “socks ’n boots”: in the morning you put on socks, then boots; in the evening you take them off in reverse order, boots first. Careful: in general <strong>AB ≠ BA</strong>, matrix multiplication is not commutative.</p>
+<h3>Exercises</h3>
+<p class="hint">Type numbers or expressions (<code>2/3</code>, <code>sqrt(5200)</code>, <code>pi/6</code>, <code>3*sqrt(3)</code>, <code>sind(30)</code>), then press Check. Use the working box for your steps.</p>
+<div class="exs" data-l="l9"></div>
+<div class="gg"><strong>In GeoGebra:</strong> a matrix is a list of rows, <code>P={{1,2},{8,6}}</code>. Then you have <code>P*Q</code>, <code>P^3</code>, <code>Transpose(P)</code>, <code>Determinant(P)</code>, <code>Invert(P)</code>, <code>Identity(2)</code>. Alternatively type the numbers in the Spreadsheet, select them and choose <strong>Create → Matrix</strong> (Lab12 §1.1).</div>
+</div></div></section>
+<section class="view lesson" id="l10"><div class="band"><div class="wrap">
+<h2>10 · 2D transformations (TRS)</h2>
+<p class="meta">Week11B · Animation Maths pp. 278–281, §14.1–14.6 (not look-at)</p>
+<ul class="obj" data-l="l10">
+<li>I apply the 2D translation matrix (operator matrix)</li>
+<li>I apply the standard scaling (uniform and non-uniform) and rotation matrices</li>
+<li>I know the TRS convention and why scaling comes first</li>
+<li>I build composite transformations with TRS</li>
+<li>I analyse a given TRS matrix: extract translation, rotation and scaling</li>
+<li>I apply the pivot transformation (rotation about any point)</li>
+<li>I apply the orbit transformation (which breaks TRS)</li>
+<li>I convert an expression between column and row formalism</li>
+<li>I scale in 3D about any centre</li>
+</ul><p class="btw">TRS reads right to left: first S, then R, then T. If your object comes out skewed, you scaled after rotating.</p>
+<p><strong>Homogeneous coordinates:</strong> the point (x, y) becomes the column (x, y, 1), so a translation can also be written as a matrix product. The course uses <strong>column formalism</strong>: the point is a column and the matrix sits on the left, \(P'=M\,P\).</p>
+<div class="f">\[T(t_x,t_y)=\begin{bmatrix}1&amp;0&amp;t_x\\0&amp;1&amp;t_y\\0&amp;0&amp;1\end{bmatrix}\quad S(s_x,s_y)=\begin{bmatrix}s_x&amp;0&amp;0\\0&amp;s_y&amp;0\\0&amp;0&amp;1\end{bmatrix}\quad R(\theta)=\begin{bmatrix}\cos\theta&amp;-\sin\theta&amp;0\\\sin\theta&amp;\cos\theta&amp;0\\0&amp;0&amp;1\end{bmatrix}\]
+\[M=T\,R\,S\;\Rightarrow\;M=\begin{bmatrix}s_x\cos\theta&amp;-s_y\sin\theta&amp;t_x\\s_x\sin\theta&amp;s_y\cos\theta&amp;t_y\\0&amp;0&amp;1\end{bmatrix}\]</div>
+<p class="btw"><strong>Why TRS:</strong> M·P is applied <em>right to left</em>: first S, then R, then T. Scale non-uniformly after rotating and the shape shears (skew). Translate first and the translation gets rotated and scaled too.</p>
+<p><strong>Analysis (the reverse):</strong> the translation is the last column. \(s_x\) = length of the first column, \(s_y\) = length of the second. \(\theta=\operatorname{atan2}(m_{21},m_{11})\).</p>
+<div class="f">Pivot about P: \(\;T(P)\,R(\theta)\,T(-P)\qquad\) Orbit (rotated about the origin after being moved to P): \(\;R(\theta)\,T(P)\)
+\[\text{3D scale about }C:\;T(C)\,S\,T(-C)\qquad\text{Row formalism: }P'^T=P^T\,S^T R^T T^T\;(\text{reverse order, transposed matrices})\]</div>
+<div class="wid"><svg id="trssvg" viewBox="0 0 640 360" aria-label="The Arrow shape transformed with TRS"></svg>
+<div class="two">
+<div class="row"><label for="tsx">sₓ</label><input type="range" id="tsx" min="0.5" max="3" step="0.5" value="2"><label for="tsy">s_y</label><input type="range" id="tsy" min="0.5" max="3" step="0.5" value="1"></div>
+<div class="row"><label for="tth">θ</label><input type="range" id="tth" min="-180" max="180" step="5" value="40"><b id="tthv"></b></div>
+<div class="row"><label for="ttx">tₓ</label><input type="range" id="ttx" min="-6" max="6" value="3"><label for="tty">t_y</label><input type="range" id="tty" min="-4" max="6" value="2"></div>
+<div class="row"><label for="tord">Order</label><select id="tord" style="min-height:44px"><option value="trs">T·R·S (correct)</option><option value="rts">R·T·S (orbit)</option><option value="tsr">T·S·R (skew)</option></select></div>
+</div><div id="trsmat" class="f" style="margin-bottom:0"></div></div>
+<h3>Exercises</h3>
+<p class="hint">Type numbers or expressions (<code>2/3</code>, <code>sqrt(5200)</code>, <code>pi/6</code>, <code>3*sqrt(3)</code>, <code>sind(30)</code>), then press Check. Use the working box for your steps.</p>
+<div class="exs" data-l="l10"></div>
+<div class="gg"><strong>In GeoGebra:</strong> <code>poly1=Polygon((-2,1),(0,1),(1,0),(0,-1),(-2,-1),(-1,0))</code>, <code>S={{2,0,0},{0,4,0},{0,0,1}}</code>, <code>R={{cos(40°),-sin(40°),0},{sin(40°),cos(40°),0},{0,0,1}}</code>, <code>T={{1,0,3},{0,1,7},{0,0,1}}</code>, then <code>ApplyMatrix(T*R*S, poly1)</code>. Put a slider on the angle and watch the transformation at runtime. Demo file: <code>LINA-Theo11B_Transformations_DEMO.ggb</code>.</div>
+<h3>Official materials (LEHO)</h3>
+<ul class="files"><li><code>LINA-Lab Activity 12_Matrices + Transformations-2026-27.pdf</code>: the newest lab, no solutions on LEHO yet</li><li><code>AMP(1)-Ass09_TransformationAnalysis(1of1)-1.png</code></li></ul>
+</div></div></section>
+<section class="view lesson" id="l11"><div class="band"><div class="wrap">
+<h2>11 · Scene graphs</h2>
+<p class="meta">Week12 · Animation Maths §15.1–15.3</p>
+<ul class="obj" data-l="l11">
+<li>I know the definitions: scene graph, object tree, embedding transformation</li>
+<li>I draw the object tree of a scene, rooted in 2D World Space</li>
+<li>I build the embedding matrix between a parent and a child</li>
+<li>I get a node’s world expression by multiplying the embeddings up to the root</li>
+<li>Bone structures: blueprint body, pivoting, embedding between bones</li>
+<li>Solar systems: orbiting, embedding between planets</li>
+</ul><p class="btw">This is exactly the Unity hierarchy. If you have ever parented one GameObject to another, you already know this chapter intuitively.</p>
+<p><strong>The idea:</strong> every object is drawn in its own coordinate system (local space), usually starting at the origin: that is its <em>blueprint</em>. The <strong>embedding transformation</strong> E carries a child from its own space into its parent’s space. To find where a node is in the world, multiply the embeddings from the root down to the node:</p>
+<div class="f">\[W_{\text{node}}=E_1\,E_2\cdots E_n\qquad\text{(root on the left, node on the right)}\]
+Bone: \(E=T(\text{mount point})\,R(\text{angle})\,S(\ldots)\), and the child is mounted at the parent’s tip: \(E_{\text{forearm}}=T(\ell_{\text{upper}},0)\,R(\beta)\).<br>
+Planet: \(E_{\text{planet}}=R(\alpha)\,T(d,0)\) (orbiting). Moon: \(E_{\text{moon}}=R(\beta)\,T(d_2,0)\) relative to the planet.</div>
+<p>This is exactly how the Unity hierarchy works: a child GameObject’s transform is relative to its parent, and Unity computes <code>localToWorldMatrix</code> by multiplying along the chain, i.e. the W above.</p>
+<h3>Exercises</h3>
+<p class="hint">Type numbers or expressions (<code>2/3</code>, <code>sqrt(5200)</code>, <code>pi/6</code>, <code>3*sqrt(3)</code>, <code>sind(30)</code>), then press Check. Use the working box for your steps.</p>
+<div class="exs" data-l="l11"></div>
+<div class="gg"><strong>In GeoGebra:</strong> open the demos <code>LINA-Theo12-Scenegraphs-(bone structure) / (jet) / (solar system).ggb</code> and look in the Algebra view at how the E and T matrices are defined, then rebuild them. Make sliders for the angles (α, β): that is asked explicitly (“organize angular sliders”).</div>
+</div></div></section>
+<section class="view lesson" id="mock"><div class="band"><div class="wrap">
+<h2>Mock exams</h2>
+<p>Do them timed and without notes, exactly like the exam: 80 minutes on paper, then 40 minutes in GeoGebra. Write every step, since a bare result earns no points.</p>
+<ul class="obj" data-l="mock"><li>I did the official mock exam (Lab08), timed</li><li>I did Practice exam 2 (below), timed</li><li>I redid everything I got wrong</li></ul><p class="btw">Do the mock on paper, with a timer, before you look at the solutions. Otherwise you are lying to your brain that you know it.</p>
+<h3>The official mock (Lab08)</h3>
+<p>The files are on LEHO, in the module <strong>Week08 Mock Lab Exam</strong>: Q1 Baltimore’s meteo (sine, 6 points), Q2 Gun unit vector (vectors, 7 points), Q3 City fireworks (projectile in GeoGebra, 7 points). Full solutions are in lessons <a href="#l3">3</a>, <a href="#l4">4</a> and <a href="#l5">5</a>. Careful: the mock only covers weeks 1–6. The real January exam also includes the cross product, dynamics, matrices, transformations and scene graphs.</p>
+<h3>Practice exam 2 (written for this hub, covers the whole course)</h3>
+<p class="hint">Type numbers or expressions (<code>2/3</code>, <code>sqrt(7)*2</code>, <code>pi/2</code>), then press Check. Use the working box for your steps.</p>
+<div class="exs" data-l="mock"></div>
+</div></div></section>
+<section class="view lesson" id="formule"><div class="band"><div class="wrap">
+<h2>Every formula on one page</h2>
+<p>You can’t bring this sheet to the exam (books closed), so know it by heart. Test yourself: cover a formula and try to write it down.</p>
+<div class="fs">
+<div class="f"><h4>Trigonometry</h4>\(\theta=\ell/r\) · rad = deg·π/180 · SOH CAH TOA · \(\sin^2+\cos^2=1\) · \(\tan=\sin/\cos\)<br>\(\frac{a}{\sin\alpha}=\frac{b}{\sin\beta}=\frac{c}{\sin\gamma}\) · \(c^2=a^2+b^2-2ab\cos\gamma\) · \(A=\frac12ab\sin\gamma\)</div>
+<div class="f"><h4>Unit circle</h4>P = (cos α, sin α) · quadrant signs: all / sin / tan / cos<br>sin(−α) = −sin α · sin(90°−α) = cos α · sin(180°−α) = sin α · cos(180°−α) = −cos α<br>Rotation: x′ = x cos β − y sin β, y′ = x sin β + y cos β</div>
+<div class="f"><h4>General sine</h4>\(f(x)=r\sin(\omega x+\theta)+c\) · \(r=\frac{\max-\min}{2}\) · \(c=\frac{\max+\min}{2}\) · \(\omega=\frac{2\pi}{T}\) · \(\theta=-\omega x_0\) · range \([c-r,c+r]\)<br>arcsin: [−1,1] → [−π/2, π/2] · arccos: [−1,1] → [0, π] · arctan: ℝ → ]−π/2, π/2[</div>
+<div class="f"><h4>Vectors</h4>\(\vec{AB}=B-A\) · \(\|\vec v\|=\sqrt{x^2+y^2}\) · \(\hat v=\vec v/\|\vec v\|\) · \((\ell\cos\alpha,\ell\sin\alpha)\) · ⟂ (−y, x) · lerp \(\vec s+f(\vec e-\vec s)\)</div>
+<div class="f"><h4>Kinematics</h4>\(v=v_0+at\) · \(x=x_0+v_0t+\frac12at^2\) · \(v^2=v_0^2+2a\Delta x\)<br>Projectile: \(v_{0x}=v_0\cos\theta\), \(v_{0y}=v_0\sin\theta\), \(t_{top}=v_{0y}/g\), \(y_{max}=v_{0y}^2/2g\)</div>
+<div class="f"><h4>Dot and cross</h4>\(\vec a\cdot\vec b=\sum a_ib_i=\|a\|\|b\|\cos\theta\) · = 0 ⟺ perpendicular<br>\(\vec a\times\vec b=(a_yb_z-a_zb_y,\;a_zb_x-a_xb_z,\;a_xb_y-a_yb_x)\) · \(\|a\times b\|\) = parallelogram area · = 0 ⟺ (anti)parallel · a × b = −b × a</div>
+<div class="f"><h4>Dynamics</h4>ΣF = m·a · W = m·g · incline: F∥ = mg sin θ, N = mg cos θ · elevator: N = m(g ± a) · action = reaction</div>
+<div class="f"><h4>Matrices</h4>(m×n)(n×p) = m×p · (AB)ᵀ = BᵀAᵀ · (AB)⁻¹ = B⁻¹A⁻¹ · 2×2⁻¹ = (1/det)[[d, −b], [−c, a]] · det = 0 ⟺ singular</div>
+<div class="f"><h4>Transformations and scene graphs</h4>M = T·R·S (S is applied first) · analysis: t = column 3, sₓ = ‖col1‖, s_y = ‖col2‖, θ = atan2(m₂₁, m₁₁) · pivot T(P)R T(−P) · orbit R T(P) · world = E₁E₂…Eₙ</div>
+</div>
+</div></div></section>
+
+<footer class="band"><div class="wrap"><p><b>contact</b> · Ocean · <a href="mailto:ocean.nadir@gmail.com">ocean.nadir@gmail.com</a> · <a href="tel:+32451015393">+32 451 01 53 93</a></p><p>Found a mistake, or a formula that is explained badly? Write to me. Unofficial study hub built on the LINA 2026-27 materials from LEHO; Practice exam 2 and the Studio are written for this hub and are not official material. All numeric answers were checked by computation.</p></div></footer>
+<div class="lang" role="group" aria-label="Language"><a href="index.html" data-lang="en" class="on" hreflang="en">EN</a><a href="ro.html" data-lang="ro" class="" hreflang="ro">RO</a><span class="sep">|</span><a href="#" id="themebtn"></a></div>
+<script src="katex.min.js"></script>
+<script src="auto-render.min.js"></script>
+<script src="app.js"></script>
+<script>try{const n=+(localStorage.getItem('lina-hits')||0)+1;localStorage.setItem('lina-hits',n);document.getElementById('hits').textContent=String(n).padStart(4,'0')}catch(e){}</script>
+<script>(()=>{const tb=document.getElementById('themebtn'),D=document.documentElement,lab=()=>tb.textContent=(D.dataset.theme==='dark'?'☀ light':'☾ dark');lab();tb.addEventListener('click',e=>{e.preventDefault();D.dataset.theme=D.dataset.theme==='dark'?'light':'dark';try{localStorage.setItem('lina-theme',D.dataset.theme)}catch(_){}lab()})})()</script>
+<script>document.querySelectorAll('.lang a[data-lang]').forEach(a=>a.addEventListener('click',e=>{e.preventDefault();try{localStorage.setItem('lina-lang',a.dataset.lang)}catch(_){}location.href=a.getAttribute('href')+location.hash}))</script>
+</body>
+</html>
