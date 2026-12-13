@@ -267,3 +267,5 @@ nav.top a[aria-current],nav.top a[href="#studio"][aria-current]{color:#000}
 .stage svg{flex:none;height:auto;aspect-ratio:16/10}
 #stpanel{max-height:calc(100vh - 80px)}
 @media(max-width:1000px){.ws{grid-template-columns:minmax(0,1fr)}#stpanel{max-height:none}}
+
+svg.trifig text{paint-order:stroke;stroke:var(--pg);stroke-width:4px;stroke-linejoin:round}

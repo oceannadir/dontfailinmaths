@@ -4,7 +4,7 @@ const EX=[
 {l:'l0',id:'inter',t:'B. Intersection problem (Lab01, ex. 12)',q:String.raw`The falling line \(h=-2t+100\) and the curve \(h=-t^2+3t+106\) intersect for a positive \(t\). Find that \(t\) and the common height.`,p:[['t',6],['h',88]],s:String.raw`Set them equal: \(-2t+100=-t^2+3t+106\Rightarrow t^2-5t-6=0\). \(D=49\), \(t=\frac{5\pm7}{2}\): \(t=6\) or \(t=-1\). Keep \(t=6\); then \(h=-12+100=88\).`},
 {l:'l0',id:'conv',t:'C. Angle conversion',q:String.raw`Convert 150° to radians, \(\frac{3\pi}{4}\) to degrees and 2 rad to degrees.`,p:[['150° in rad',2.61799,0.001],['3π/4 in degrees',135],['2 rad in degrees',114.59156]],s:String.raw`\(150\cdot\frac{\pi}{180}=\frac{5\pi}{6}\approx2.61799\) · \(\frac{3\pi}{4}\cdot\frac{180}{\pi}=135^\circ\) · \(2\cdot\frac{180}{\pi}\approx114.59156^\circ\)`},
 /* ---------- L1 ---------- */
-{l:'l1',id:'ass01',fig:{P:{A:[0,0],B:[60,0],C:[60,40]},n:{A:'',B:'',C:''},s:{c:'60',a:'40',b:'?'},g:{A:'α ?',C:'β ?'},r:'B',k:['a','c'],u:['b','A','C']},t:'Ass01 · Right triangle with legs 60 (horizontal) and 40 (vertical)',q:String.raw`Angle \(\alpha\) sits at the left end of the leg of 60, \(\beta\) at the top. Find the hypotenuse, \(\tan\alpha\), \(\tan\beta\), and both angles in degrees and radians.`,p:[['hypotenuse',72.11103],['tan α',0.66667,0.001],['tan β',1.5],['α (degrees)',33.69007],['α (rad)',0.588,0.002],['β (degrees)',56.30993],['β (rad)',0.98279,0.002]],s:String.raw`Hypotenuse \(=\sqrt{60^2+40^2}=\sqrt{5200}\approx72.11103\). \(\tan\alpha=\frac{40}{60}=\frac23\), \(\tan\beta=\frac{60}{40}=1.5\).<br>\(\alpha=\arctan\frac23\approx33.69007^\circ\approx0.58800\) rad; \(\beta=90^\circ-\alpha\approx56.30993^\circ\approx0.98279\) rad.`},
+{l:'l1',id:'ass01',fig:{P:{A:[0,0],C:[60,0],B:[60,40]},s:{b:'60',a:'40',c:'?'},g:{A:'α ?',B:'β ?'},r:'C',k:['a','b'],u:['c','A','B']},t:'Ass01 · Right triangle with legs 60 (horizontal) and 40 (vertical)',q:String.raw`The right angle is at C. Angle \(\alpha\) is at A (left end of the leg of 60), \(\beta\) is at B (the top). Find the hypotenuse, \(\tan\alpha\), \(\tan\beta\), and both angles in degrees and radians.`,p:[['hypotenuse',72.11103],['tan α',0.66667,0.001],['tan β',1.5],['α (degrees)',33.69007],['α (rad)',0.588,0.002],['β (degrees)',56.30993],['β (rad)',0.98279,0.002]],s:String.raw`Hypotenuse \(=\sqrt{60^2+40^2}=\sqrt{5200}\approx72.11103\). \(\tan\alpha=\frac{40}{60}=\frac23\), \(\tan\beta=\frac{60}{40}=1.5\).<br>\(\alpha=\arctan\frac23\approx33.69007^\circ\approx0.58800\) rad; \(\beta=90^\circ-\alpha\approx56.30993^\circ\approx0.98279\) rad.`},
 {l:'l1',id:'arc',fig:{P:{A:[0,0],B:[50,0],C:[18.12,46.6]},s:{b:'50',c:'50',a:'|BC| ?'},g:{A:'α',B:'β',C:'γ'},k:['b','c'],u:['a','A','B'],arc:1},t:'Lab02 ex. 2 · Circular arc',q:String.raw`B and C lie on a circle with centre A and radius 50. The arc BC has length 60. Find \(\alpha\) (at A), \(\beta\) (at B, equal to \(\gamma\)) in radians, and \(|BC|\).`,p:[['α (rad)',1.2],['β = γ (rad)',0.9708,0.002],['|BC|',56.46425]],s:String.raw`\(\alpha=\frac{\ell}{r}=\frac{60}{50}=1.2\) rad. ABC is isosceles (AB = AC = radius), so \(\beta=\gamma=\frac{\pi-1.2}{2}\approx0.97080\). Law of Cosines: \(|BC|^2=50^2+50^2-2\cdot50\cdot50\cos1.2\Rightarrow|BC|\approx56.46425\).`},
 {l:'l1',id:'sonic',t:'Lab02 · Sonic loop',q:String.raw`The loop has radius 100. Sonic starts at A, the lowest point (straight below the centre C). After travelling 52.36 along the loop he is at B. Find angle ACB in radians and degrees, and the horizontal and vertical distance between A and B.`,p:[['angle (rad)',0.5236,0.001],['angle (degrees)',30,0.1],['horizontal distance',50,0.05],['vertical distance',13.39746,0.02]],s:String.raw`Angle \(=\frac{52.36}{100}=0.5236\) rad \(=30^\circ\). Horizontal: \(100\sin30^\circ=50\). Vertical: \(100-100\cos30^\circ=100(1-\frac{\sqrt3}{2})\approx13.40\).`},
 {l:'l1',id:'frog',fig:{P:{A:[0,0],B:[240,0],C:[240,80]},n:{A:'frog',B:'',C:'block'},s:{c:'240',a:'80',b:'jump ?'},g:{A:'angle ?'},r:'B',k:['a','c'],u:['b','A']},t:'Lab02 · Frog',q:String.raw`The frog jumps in a straight line onto a block of height 80; the horizontal distance between the centres is 240. Find the jump length and the jump angle.`,p:[['jump length',252.98221],['angle (rad)',0.32175,0.001],['angle (degrees)',18.43495]],s:String.raw`\(\sqrt{240^2+80^2}\approx252.98221\). Angle \(=\arctan\frac{80}{240}\approx0.32175\) rad \(\approx18.43495^\circ\).`},
@@ -189,8 +189,8 @@ EX.forEach(e=>{
 
 
 /* ---------- triangle drawings ---------- */
-function drawTri(svg,sp){
-  const W=360,H=240,pad=42;svg.setAttribute('viewBox','0 0 '+W+' '+H);svg.innerHTML='';
+function drawTri(svg,sp){svg.classList.add('trifig');
+  const W=360,H=240,pad=42;svg.setAttribute('viewBox','-24 -4 '+(W+48)+' '+(H+24));svg.innerHTML='';
   const P=sp.P,V=['A','B','C'],xs=V.map(v=>P[v][0]),ys=V.map(v=>P[v][1]);
   const mnx=Math.min(...xs),mny=Math.min(...ys),dx=Math.max(...xs)-mnx||1,dy=Math.max(...ys)-mny||1;
   const k=Math.min((W-2*pad)/dx,(H-2*pad)/dy),ox=(W-dx*k)/2,oy=(H-dy*k)/2;
@@ -222,14 +222,15 @@ function drawTri(svg,sp){
     const c=col(v);
     if(isR){const s=12;el('path',{d:'M'+(p[0]+e1[0]*s)+','+(p[1]+e1[1]*s)+' l'+e2[0]*s+','+e2[1]*s+' l'+(-e1[0]*s)+','+(-e1[1]*s),fill:'none',stroke:'currentColor','stroke-width':1.5},g)}
     else{const r=24,a1=[p[0]+e1[0]*r,p[1]+e1[1]*r],a2=[p[0]+e2[0]*r,p[1]+e2[1]*r],cr=e1[0]*e2[1]-e1[1]*e2[0];el('path',{d:'M'+a1+' A'+r+','+r+' 0 0,'+(cr>0?1:0)+' '+a2,fill:'none',stroke:c,'stroke-width':2.5},g)}
-    if(lab){const b=nrm(e1[0]+e2[0],e1[1]+e2[1]);const t=txt(g,p[0]+b[0]*44,p[1]+b[1]*44+5,lab,{fill:c,'font-weight':700,'font-size':15,'text-anchor':'middle'});}
+    if(lab){const gr={A:'α',B:'β',C:'γ'}[v];let L2=String(lab).trim();if(/^[αβγ] (?!=)/.test(L2))L2=L2.replace(/^([αβγ]) /,'$1 = ');if(!/[αβγ]/.test(L2))L2=(/\?$/.test(L2)?gr+' = ?':gr+' = '+L2);const b=nrm(e1[0]+e2[0],e1[1]+e2[1]),ang=Math.acos(Math.max(-1,Math.min(1,e1[0]*e2[0]+e1[1]*e2[1])))*180/Math.PI,dd=44+Math.max(0,55-ang)*1.1+L2.length*1.5;const t=txt(g,p[0]+b[0]*dd,p[1]+b[1]*dd+5,L2,{fill:c,'font-weight':700,'font-size':15,'text-anchor':'middle'});}
   });
   // sides
   if(sp.s)Object.keys(sp.s).forEach(sd=>{const[p1,p2]=opp[sd],a=Q[p1],b=Q[p2],mid=[(a[0]+b[0])/2,(a[1]+b[1])/2],o=nrm(mid[0]-G[0],mid[1]-G[1]);
-    txt(g,mid[0]+o[0]*18,mid[1]+o[1]*18+5,sp.s[sd],{fill:col(sd),'font-weight':700,'font-size':15,'text-anchor':'middle'})});
+    let sl=String(sp.s[sd]).trim();if(!sl.startsWith(sd)){const rest=sl.replace(/\s*\?$/,'');sl=sl==='?'?sd+' = ?':/\?$/.test(sl)?(/^[a-zA-Z ]+$/.test(rest)?sd+' ('+rest+') = ?':sd+' = '+rest+' = ?'):sd+' = '+sl}const off=14+Math.abs(o[0])*sl.length*4+Math.abs(o[1])*6;txt(g,mid[0]+o[0]*off,mid[1]+o[1]*off+5,sl,{fill:col(sd),'font-weight':700,'font-size':15,'text-anchor':'middle'})});
   // vertex names
-  V.forEach(v=>{const nm=sp.n&&sp.n[v]!==undefined?sp.n[v]:v;if(!nm)return;const p=Q[v],o=nrm(p[0]-G[0],p[1]-G[1]);txt(g,p[0]+o[0]*16,p[1]+o[1]*16+5,nm,{'font-weight':700,'text-anchor':'middle','font-size':15})});
+  V.forEach(v=>{const nm=sp.n&&sp.n[v]?v+' ('+sp.n[v]+')':v;const p=Q[v],o=nrm(p[0]-G[0],p[1]-G[1]);txt(g,p[0]+o[0]*16,p[1]+o[1]*16+5,nm,{'font-weight':700,'text-anchor':'middle','font-size':15})});
   (sp.t||[]).forEach(([x,y,t,c])=>{const p=m([x,y]);txt(g,p[0],p[1],t,{fill:'var(--'+c+')','font-weight':700,'font-size':14})});
+  if(sp.g||sp.s)txt(svg,W+20,H+16,L('α în A · β în B · γ în C · latura a e opusă lui A','α at A · β at B · γ at C · side a is opposite A'),{fill:'var(--mute)','font-size':11,'text-anchor':'end'});
 }
 document.querySelectorAll('svg.tri').forEach(sv=>{try{drawTri(sv,JSON.parse(sv.dataset.tri))}catch(e){}});
 
@@ -256,7 +257,7 @@ document.querySelectorAll('svg.tri').forEach(sv=>{try{drawTri(sv,JSON.parse(sv.d
     const D=2*(A[0]*(B[1]-C[1])+B[0]*(C[1]-A[1])+C[0]*(A[1]-B[1]));
     const s2=p=>p[0]**2+p[1]**2,U=[(s2(A)*(B[1]-C[1])+s2(B)*(C[1]-A[1])+s2(C)*(A[1]-B[1]))/D,(s2(A)*(C[0]-B[0])+s2(B)*(A[0]-C[0])+s2(C)*(B[0]-A[0]))/D],R=L(U,A);
     if($('tlcirc').checked){const c0=m(U);el('circle',{cx:c0[0],cy:c0[1],r:R*u,fill:'none',stroke:'var(--blue)','stroke-dasharray':'6 6','stroke-width':1.5},g);el('circle',{cx:c0[0],cy:c0[1],r:3,fill:'var(--blue)'},g);}
-    const sp={P:{A,B,C},s:{a:'a = '+f2(a),b:'b = '+f2(b),c:'c = '+f2(c)},g:{A:'α '+f2(al*180/Math.PI,1)+'°',B:'β '+f2(be*180/Math.PI,1)+'°',C:'γ '+f2(ga*180/Math.PI,1)+'°'}};
+    const sp={P:{A,B,C},s:{a:'a = '+f2(a),b:'b = '+f2(b),c:'c = '+f2(c)},g:{A:'α = '+f2(al*180/Math.PI,1)+'°',B:'β = '+f2(be*180/Math.PI,1)+'°',C:'γ = '+f2(ga*180/Math.PI,1)+'°'}};
     const P=[A,B,C].map(m),G=[(P[0][0]+P[1][0]+P[2][0])/3,(P[0][1]+P[1][1]+P[2][1])/3];
     el('polygon',{points:P.map(p=>p.join(',')).join(' '),fill:'var(--soft)','fill-opacity':0.7,stroke:'currentColor','stroke-width':3},g);
     if($('tlalt').checked){const d=[P[1][0]-P[0][0],P[1][1]-P[0][1]],t=((P[2][0]-P[0][0])*d[0]+(P[2][1]-P[0][1])*d[1])/(d[0]**2+d[1]**2),F=[P[0][0]+t*d[0],P[0][1]+t*d[1]];
