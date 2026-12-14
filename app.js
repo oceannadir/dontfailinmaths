@@ -1113,11 +1113,57 @@ function fire(){
 }
 
 /* ---------- playtest ---------- */
-let pE=[11,7];
+function inTri(p,A,B,Cc){const c=(u,v,w)=>(v[0]-u[0])*(w[1]-u[1])-(v[1]-u[1])*(w[0]-u[0]);const s1=c(A,B,p),s2=c(B,Cc,p),s3=c(Cc,A,p);return(s1>=0&&s2>=0&&s3>=0)||(s1<=0&&s2<=0&&s3<=0)}
+function playExtras(has,T,a,d){let x='';const MF=[[6,4],[10,3.6],[8.4,6.6]];
+  if(has('1.5')){el('polygon',{points:MF.map(P).join(' '),fill:'rgba(255,85,85,0.08)',stroke:C.en,'stroke-dasharray':'4 4','stroke-width':1.5},LY);[[7.2,4.3],[8.4,4.9],[9.2,4.1],[8.2,5.8],[7.6,4.9]].forEach(q=>asc(q,['x'],C.en,12));lb([8.1,4.4],'MINES',C.en,0,30,'middle',11);
+    const ar=Math.abs((MF[1][0]-MF[0][0])*(MF[2][1]-MF[0][1])-(MF[1][1]-MF[0][1])*(MF[2][0]-MF[0][0]))/2;if(inTri(pE,...MF))x+=L(' · inamic în câmpul minat! (aria '+fmt(ar)+')',' · enemy in the minefield! (area '+fmt(ar)+')')}
+  if(has('1.4')){asc([1.3,8.9],['[DEPOT]'],C.ally,11);ln([1.3,8.6],[1.3,5],C.mute,1,'3 5');ln([1.3,5],T,C.mute,1,'3 5');x+=L(' · drum aprovizionare ',' · supply route ')+fmt(3.6+len(sub(T,[1.3,5])))}
+  if(has('4.1')){const W=[T,[5,4.2],[4.2,6.2],[2.2,6.8]];for(let i=1;i<W.length;i++){arrow(W[i-1],W[i],'rgba(0,255,255,0.45)',1.5)}W.slice(1).forEach((q,i)=>lb(q,'wp'+(i+1),C.ally,8,-6,'start',10))}
+  if(has('4.3')){const c=add(T,mul(sub(pE,T),0.5));el('rect',{x:X(c[0]-3.2),y:Y(c[1]+2),width:6.4*U,height:4*U,fill:'none',stroke:C.you,'stroke-dasharray':'10 6','stroke-width':1.5},LY);lb([c[0]-3.1,c[1]+2],'cam',C.you,2,12,'start',10)}
+  if(has('5.1')){ring(T,7,'rgba(255,176,0,0.35)','2 6');x+=d<=7?L(' · în bătaia mortierului',' · in mortar range'):L(' · în afara bătăii mortierului',' · out of mortar range')}
+  if(has('5.2')){const q=[T[0]+2*Math.cos(a*D),T[1]+2*Math.sin(a*D)];asc(q,['STOP'],C.en,10)}
+  if(has('6.2')){const sun=[15.2,9.4];asc(sun,['\\|/','-O-','/|\\'],C.you,11);const l=mul(sub(sun,[8,8.6]),1/len(sub(sun,[8,8.6])));const br=(n)=>Math.max(0.15,dt(n,l));const sh=b=>'rgb('+Math.round(60+190*b)+','+Math.round(60+190*b)+','+Math.round(40+120*b)+')';
+    asc([7.5,8.6],['###','###'],sh(br([-1,0])),13);asc([8.5,8.6],['###','###'],sh(br([1,0])),13)}
+  if(has('6.3')){ln([4,9.6],[10,9.6],'#AAAA55',4).setAttribute('stroke-dasharray','6 2');const M=[pE[0],2*9.6-pE[1]],t=(9.6-T[1])/(M[1]-T[1]),R=[T[0]+(M[0]-T[0])*t,9.6];if(t>0&&t<1&&R[0]>=4&&R[0]<=10&&pE[1]<9.6){ln(T,R,C.mute,1,'2 4');ln(R,pE,C.mute,1,'2 4');asc(R,['*'],C.you,12);x+=L(' · ricoșeu posibil',' · bank shot possible')}}
+  if(has('7.2')){asc([13.8,8.7],[' /\\ ','/__\\'],'#33AA33',12);arrow([13.8,9.1],[13.3,10],C.you,1.5)}
+  if(has('8.3')){const c=[T[0]-1.7,T[1]-0.1];ln(T,c,C.mute,1);crate(c,0,'#FFB000',0.55)}
+  if(has('9.1'))shape(mm(mT(10.5,8.7),mm(mR(30),mS(0.6))),SHIP,C.ally);
+  if(has('9.2')&&pPrev)asc(pPrev,['[undo]'],'rgba(255,85,85,0.4)',10);
+  if(has('10.1')){ring([5.6,8.2],0.9,'rgba(0,255,255,0.4)','3 4');[0,120,240].forEach(b=>asc(mp(mm(mT(5.6,8.2),mm(mR(b+90),mS(0.7))),[1,0]),['+'],C.ally,12))}
+  if(has('10.2'))x+=' · save: t=('+fmt(T[0])+', '+fmt(T[1])+') θ='+fmt(a)+'°';
+  if(has('11.1')){const tp=[T[0]+1.1*Math.cos(a*D),T[1]+1.1*Math.sin(a*D)];x+=' · tip ('+fmt(tp[0])+', '+fmt(tp[1])+')'}
+  if(has('8.1'))ln([11,2.2],[13.8,3.8],'#33AA33',2);
+  if(has('8.2'))ln([0.6,3],[0.6,7.6],C.mute,1,'2 3');
+  if(has('3.1'))ln([15.3,2.4],[15.3,7.6],C.mute,1,'1 6');
+  if(has('3.2'))asc([14.5,5.5],['|=='],'#33AA33',11);
+  return x}
+function dynDraw(){if(!DY)return;DY.innerHTML='';const has=id=>shipped(TK.find(t=>t.id===id)),t=performance.now()/1000,T=[3,2.5],g=DY,o=LY;LY=g;
+  try{
+  if(has('2.2')){const sw=(t*90)%360,ea=(Math.atan2(pE[1]-T[1],pE[0]-T[0])/D+360)%360;ln(T,[T[0]+2.6*Math.cos(sw*D),T[1]+2.6*Math.sin(sw*D)],'rgba(51,255,51,0.6)',1.5);const df=((sw-ea)%360+360)%360;if(df<40)asc(pE,['( o )'],'rgba(51,255,51,'+(1-df/40)+')',16)}
+  if(has('2.3')){const c=[13.5,6.4],p=[c[0]+1.1*Math.cos(t*1.3),c[1]+1.1*Math.sin(t*1.3)];ring(c,1.1,'rgba(255,176,0,0.25)','2 5');droneAt(p,C.you)}
+  if(has('11.2')){droneAt([T[0]+1.8*Math.cos(t*1.8),T[1]+1.8*Math.sin(t*1.8)],C.ally)}
+  if(has('3.1')){const y=5+1.6*Math.sin(t*1.4),ok=has('3.2')&&Math.abs(y-5.5)<0.2;asc([15.3,y],['[===]'],ok?C.ok:C.ally,12)}
+  if(has('4.2')){const k=(t%2.2)/2.2,tp=add(T,mul(sub(pE,T),k));missile(tp,Math.atan2(pE[1]-T[1],pE[0]-T[0])/D,C.you)}
+  if(has('8.1')){const k=(t%3)/3;crate([13.8-2.8*k,3.8-1.6*k],-30,'#FFB000',0.5)}
+  if(has('8.2')){const y=5.3+2.1*Math.sin(t*0.9);asc([0.6,y],['[=]'],C.ally,11)}
+  if(has('9.3'))shape(mm(mT(12.2,8.7),mm(mR(t*60),mS(0.45+0.2*Math.sin(t*2)))),SHIP,C.you);
+  }finally{LY=o}}
+setInterval(()=>{if(play&&motion&&document.querySelector('#studio.on'))dynDraw()},90);
+let pE=[11,7],pPrev=null,DY=null,PH={};
 function playPanel(){
   const has=id=>shipped(TK.find(t=>t.id===id));
-  const feats=[['1.1',L('Range finder: inel de distanță','Range finder: distance ring')],['1.2',L('Aim: turela se rotește (doar cu arctan)','Aim: the turret rotates (plain arctan only)')],['2.4',L('Auto-aim fix: atan2, merge în toate cadranele','Auto-aim fix: atan2, works in every quadrant')],['2.1',L('Barrel tip: proiectilul pleacă din vârful țevii','Barrel tip: the shell spawns at the barrel tip')],['1.3',L('Triangulation: turnurile localizează inamicul','Triangulation: the towers locate the enemy')],['6.1',L('Vision cone: inamicul te vede doar din față','Vision cone: the enemy only sees you from the front')],['7.1',L('Turn left/right: inamicul știe încotro să se întoarcă','Turn left/right: the enemy knows which way to turn')],['11.2',L('Escort drone: drona orbitează tancul','Escort drone: the drone orbits the tank')]];
-  $('stpanel').innerHTML=L('<div class="card"><h4>Playtest your build</h4><p>Click (sau tap) pe hartă ca să muți inamicul. Tancul folosește doar mecanicile pe care le-ai livrat. Cele care lipsesc se văd: de exemplu, fără ticket-ul 2.4 turela ratează inamicii din stânga.</p><ul style="padding-left:20px">','<div class=\"card\"><h4>Playtest your build</h4><p>Click (or tap) the map to move the enemy. The tank only uses the mechanics you have shipped, and the missing ones show: without ticket 2.4, for example, the turret misses enemies on the left.</p><ul style=\"padding-left:20px\">')+feats.map(([id,t])=>'<li style="color:'+(has(id)?'var(--green)':'var(--mute)')+'">'+(has(id)?'✓ ':'✗ ')+t+'</li>').join('')+'</ul></div>';
+  const feats=[['1.1',L('distanță până la inamic','range to the enemy')],['1.2',L('turela se rotește (doar arctan)','turret rotates (plain arctan)')],['1.3',L('turnurile localizează inamicul','towers locate the enemy')],['1.4',L('camionul de aprovizionare vine de la depozit','supply truck drives in from the depot')],['1.5',L('câmp minat: vezi când inamicul intră în el','minefield: shows when the enemy walks in')],
+   ['2.1',L('proiectilul pleacă din vârful țevii','shell spawns at the barrel tip')],['2.2',L('radarul mătură și prinde inamicul','radar sweeps and pings the enemy')],['2.3',L('drona patrulează în cerc','drone patrols in a circle')],['2.4',L('auto-aim cu atan2, în toate cadranele','auto-aim with atan2, every quadrant')],
+   ['3.1',L('platforma plutitoare urcă și coboară','hover platform bobs up and down')],['3.2',L('platforma se face verde când e la pervaz','platform turns green at ledge height')],
+   ['4.1',L('traseul de waypoints al tancului','the tank’s waypoint route')],['4.2',L('racheta homing zboară spre inamic','homing missile flies at the enemy')],['4.3',L('camera alunecă între tine și inamic','camera frame lerps between you and the enemy')],
+   ['5.1',L('raza mortierului: în bătaie sau nu','mortar range: in reach or not')],['5.2',L('distanța de frânare în fața tancului','braking distance ahead of the tank')],
+   ['6.1',L('conul de vedere al inamicului','enemy vision cone')],['6.2',L('clădirea e luminată de soare','sun-shaded building')],['6.3',L('ricoșeu din zid spre inamic','ricochet off the wall at the enemy')],
+   ['7.1',L('inamicul știe încotro să vireze','enemy knows which way to turn')],['7.2',L('normala dealului','hill normal')],
+   ['8.1',L('lada alunecă pe rampă','crate slides down the ramp')],['8.2',L('liftul de marfă','cargo lift')],['8.3',L('tancul tractează o ladă','tank tows a crate')],
+   ['9.1',L('sprite transformat cu o matrice','sprite transformed by a matrix')],['9.2',L('undo: fantoma poziției anterioare','undo: ghost of the previous position')],['9.3',L('combo: rotație + scalare într-o matrice','combo: rotate + scale in one matrix')],
+   ['10.1',L('punctele de spawn din TRS','TRS spawn points')],['10.2',L('save-ul tancului (t, θ) în HUD','tank save data (t, θ) in the HUD')],
+   ['11.1',L('poziția vârfului țevii în lume','barrel tip world position')],['11.2',L('drona de escortă orbitează tancul','escort drone orbits the tank')]];
+  $('stpanel').innerHTML=L('<div class="card"><h4>Playtest your build</h4><p>Click (sau tap) pe hartă ca să muți inamicul. Fiecare ticket livrat adaugă ceva pe hartă; cele nelivrate lipsesc (de exemplu, fără 2.4 turela ratează inamicii din stânga). Livrate: '+TK.filter(shipped).length+' / '+TK.length+'.</p><ul style="padding-left:20px">','<div class=\"card\"><h4>Playtest your build</h4><p>Click (or tap) the map to move the enemy. Every shipped ticket adds something to the map; unshipped ones are missing (without 2.4, for example, the turret misses enemies on the left). Shipped: '+TK.filter(shipped).length+' / '+TK.length+'.</p><ul style=\"padding-left:20px\">')+feats.map(([id,t])=>'<li style="color:'+(has(id)?'var(--green)':'var(--mute)')+'">'+(has(id)?'✓ ':'✗ ')+t+'</li>').join('')+'</ul></div>';
   playDraw();
 }
 function playDraw(){
@@ -1129,13 +1175,14 @@ function playDraw(){
   let extra='';const ef=[-1,0];
   if(has('6.1')){const g=sub(T,pE),ph=Math.acos(dt(ef,g)/len(g))/D;guard(pE,ef,40);extra+=ph<40?L(' · TE VEDE',' · SPOTTED'):L(' · ascuns',' · hidden')}
   if(has('7.1')){const z=ef[0]*(T[1]-pE[1])-ef[1]*(T[0]-pE[0]);extra+=z>0?L(' · inamicul virează stânga',' · enemy turns left'):z<0?L(' · inamicul virează dreapta',' · enemy turns right'):''}
+  extra+=playExtras(has,T,a,d);
   tank(T,a,'YOU',1.1);if(!has('6.1'))enemy(pE);
-  if(has('11.2')){const t0=(performance.now()/40)%360;droneAt([T[0]+1.8*Math.cos(t0*D),T[1]+1.8*Math.sin(t0*D)])}
+  DY=el('g',{},LY);dynDraw();
   const tip=has('2.1')?[T[0]+1.1*Math.cos(a*D),T[1]+1.1*Math.sin(a*D)]:T;
   if(has('1.2')){const hit=Math.abs(((a-Math.atan2(dy,dx)/D)%360+540)%360-180)<1;shot(tip,hit?pE:[tip[0]+d*Math.cos(a*D),tip[1]+d*Math.sin(a*D)],hit?C.ok:C.en);hud((has('1.1')?'range '+fmt(d)+' · ':'')+'heading '+fmt(a,1)+'° · '+(hit?'HIT':L('MISS: turela folosește arctan simplu (ship 2.4)','MISS: the turret uses plain arctan (ship 2.4)'))+extra,hit?'hit':'miss')}
   else hud((has('1.1')?'range '+fmt(d)+L(' · turela nu se poate roti încă (ship 1.2)',' · the turret cannot rotate yet (ship 1.2)'):L('Nicio mecanică livrată încă. Începe cu ticket-ul 1.1.','No mechanics shipped yet. Start with ticket 1.1.'))+extra);
 }
-sv.addEventListener('click',ev=>{if(!play)return;const p=sv.createSVGPoint();p.x=ev.clientX;p.y=ev.clientY;const q=p.matrixTransform(sv.getScreenCTM().inverse());pE=[Math.max(0.5,Math.min(15.5,q.x/U)),Math.max(0.5,Math.min(9.5,(H-q.y)/U))];playDraw()});
+sv.addEventListener('click',ev=>{if(!play)return;const p=sv.createSVGPoint();p.x=ev.clientX;p.y=ev.clientY;const q=p.matrixTransform(sv.getScreenCTM().inverse());pPrev=pE;pE=[Math.max(0.5,Math.min(15.5,q.x/U)),Math.max(0.5,Math.min(9.5,(H-q.y)/U))];playDraw()});
 
 document.querySelectorAll('#studio [data-go]').forEach(a=>a.addEventListener('click',e=>{e.preventDefault();const d=$(a.dataset.go);if(a.dataset.go==='how')d.open=true;d.scrollIntoView({block:'start'})}));
 list();panel();
