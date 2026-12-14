@@ -269,3 +269,7 @@ nav.top a[aria-current],nav.top a[href="#studio"][aria-current]{color:#000}
 @media(max-width:1000px){.ws{grid-template-columns:minmax(0,1fr)}#stpanel{max-height:none}}
 
 svg.trifig text{paint-order:stroke;stroke:var(--pg);stroke-width:4px;stroke-linejoin:round}
+.opsrow{display:flex;flex-wrap:wrap;gap:4px}
+.opsrow button{font-size:14px}
+.opslog{font:13.5px/1.45 var(--fm);max-height:220px;overflow:auto}
+.opslog div{border-bottom:1px dotted #999;padding:3px 0}
