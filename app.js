@@ -1291,6 +1291,142 @@ window.__studio={TK,st,M:()=>M};
 
 prog();
 route();
+/* ================= QUICK CHECK: fast questions + mini mock, generated fresh every time ================= */
+{const QB=$('quizbox');if(QB){
+const qR=(a,b)=>a+Math.floor(Math.random()*(b-a+1)),qP=a=>a[Math.floor(Math.random()*a.length)],Dg=Math.PI/180;
+const fm=(v,d=4)=>{const x=+(+v).toFixed(d);return(Object.is(x,-0)?0:x).toString()};
+const sq=x=>x*x;
+const TOP={l0:L('Aritmetică','Arithmetic'),l1:L('Triunghiuri','Triangles'),l2:L('Cercul unitate','Unit circle'),l3:L('Funcții','Functions'),l4:L('Vectori','Vectors'),l5:L('Cinematică','Kinematics'),l6:'Dot product',l7:'Cross product',l8:L('Dinamică','Dynamics'),l9:L('Matrici','Matrices'),l10:'TRS',l11:'Scene graphs'};
+const TK2={l1:'1.1–1.5',l2:'2.1–2.4',l3:'3.1–3.2',l4:'4.1–4.3',l5:'5.1–5.2',l6:'6.1–6.3',l7:'7.1–7.2',l8:'8.1–8.3',l9:'9.1–9.3',l10:'10.1–10.2',l11:'11.1–11.2'};
+const EX={30:['\\frac{\\sqrt3}{2}','\\frac12'],45:['\\frac{\\sqrt2}{2}','\\frac{\\sqrt2}{2}'],60:['\\frac12','\\frac{\\sqrt3}{2}'],120:['-\\frac12','\\frac{\\sqrt3}{2}'],135:['-\\frac{\\sqrt2}{2}','\\frac{\\sqrt2}{2}'],150:['-\\frac{\\sqrt3}{2}','\\frac12'],210:['-\\frac{\\sqrt3}{2}','-\\frac12'],225:['-\\frac{\\sqrt2}{2}','-\\frac{\\sqrt2}{2}'],240:['-\\frac12','-\\frac{\\sqrt3}{2}'],300:['\\frac12','-\\frac{\\sqrt3}{2}'],315:['\\frac{\\sqrt2}{2}','-\\frac{\\sqrt2}{2}'],330:['\\frac{\\sqrt3}{2}','-\\frac12']};
+const ALLEX=['\\frac12','-\\frac12','\\frac{\\sqrt2}{2}','-\\frac{\\sqrt2}{2}','\\frac{\\sqrt3}{2}','-\\frac{\\sqrt3}{2}'];
+const gcd=(a,b)=>b?gcd(b,a%b):Math.abs(a);
+const G9q=9.81;
+/* each generator: () => {q, a (number) | mc:[options], ai (index), tol, sol} */
+const GEN={
+l0:[
+()=>{const b=qP([3,4,5,6,8]),d=qP([2,3,4,6,10]),a=qR(1,b-1),c=qR(1,d-1),n=a*d+c*b,m=b*d,g=gcd(n,m);return{q:`\\(\\dfrac{${a}}{${b}}+\\dfrac{${c}}{${d}}=\\,?\\) ${L('(fracție sau zecimal)','(fraction or decimal)')}`,a:n/m,tol:0.001,sol:`\\(\\dfrac{${a}\\cdot${d}+${c}\\cdot${b}}{${b}\\cdot${d}}=\\dfrac{${n}}{${m}}=\\dfrac{${n/g}}{${m/g}}\\approx${fm(n/m)}\\)`}},
+()=>{const b=qP([2,3,5]),m=qR(2,6),n=qR(-3,-1),p=qR(0,3),e=m+n-p;return{q:`\\(\\dfrac{${b}^{${m}}\\cdot ${b}^{${n}}}{${b}^{${p}}}=\\,?\\)`,a:Math.pow(b,e),tol:0.0001,sol:`${L('Exponenții se adună/scad','Add/subtract the exponents')}: \\(${b}^{${m}+(${n})-${p}}=${b}^{${e}}=${fm(Math.pow(b,e),6)}\\)`}},
+()=>{const a=qR(2,9),e1=qR(2,6),b=qR(2,5),e2=-qR(3,8),v=a*b*Math.pow(10,e1+e2);return{q:`\\((${a}\\times10^{${e1}})\\cdot(${b}\\times10^{${e2}})=\\,?\\)`,a:v,tol:Math.abs(v)*1e-6,sol:`\\(${a*b}\\times10^{${e1+e2}}=${fm(v,10)}\\)`}},
+()=>{const p=qP([5,12,15,20,35,40,75]),y=qP([40,60,80,120,250,360]),v=p*y/100;return{q:`${p}% ${L('din','of')} ${y} = ?`,a:v,tol:0.001,sol:`\\(\\frac{${p}}{100}\\cdot${y}=${fm(v)}\\)`}},
+()=>{const a=qR(2,9),b=qR(2,9);return{q:`\\(\\sqrt{${a*a*b}}\\) ${L('simplificat: dacă e','simplified: if it is')} \\(k\\sqrt{${b}}\\), k = ?`,a:a,tol:0,sol:`\\(\\sqrt{${a*a}\\cdot${b}}=${a}\\sqrt{${b}}\\)`}}
+],
+l1:[
+()=>{const t=qP([[3,4],[5,12],[8,15],[6,8],[7,24],[2,5],[4,7]]),c=Math.hypot(...t);return{q:`${L('Catete','Legs')} ${t[0]} ${L('și','and')} ${t[1]}. ${L('Ipotenuza','Hypotenuse')} c = ?`,a:c,tol:0.01,sol:`\\(c=\\sqrt{${t[0]}^2+${t[1]}^2}=\\sqrt{${t[0]**2+t[1]**2}}\\approx${fm(c)}\\)`}},
+()=>{const h=qR(8,20),o=qR(2,h-1),a=Math.asin(o/h)/Dg;return{q:`${L('Triunghi dreptunghic: cateta opusă lui α e','Right triangle: the side opposite α is')} ${o}, ${L('ipotenuza','the hypotenuse')} ${h}. α = ? (°)`,a,tol:0.05,sol:`\\(\\sin\\alpha=\\frac{${o}}{${h}}\\Rightarrow\\alpha=\\arcsin(${fm(o/h)})\\approx${fm(a,2)}^\\circ\\)`}},
+()=>{const al=qR(25,70),be=qR(30,80),a=qR(5,20),b=a*Math.sin(be*Dg)/Math.sin(al*Dg);return{q:`α = ${al}°, β = ${be}°, a = ${a}. b = ? (Law of Sines)`,a:b,tol:0.01,sol:`\\(b=\\dfrac{a\\sin\\beta}{\\sin\\alpha}=\\dfrac{${a}\\sin${be}^\\circ}{\\sin${al}^\\circ}\\approx${fm(b)}\\)`}},
+()=>{const a=qR(4,15),b=qR(4,15),g=qR(30,140),c=Math.sqrt(a*a+b*b-2*a*b*Math.cos(g*Dg));return{q:`a = ${a}, b = ${b}, γ = ${g}°. c = ? (Law of Cosines)`,a:c,tol:0.01,sol:`\\(c=\\sqrt{${a}^2+${b}^2-2\\cdot${a}\\cdot${b}\\cos${g}^\\circ}\\approx${fm(c)}\\)`}},
+()=>{const a=qR(3,12),b=qR(3,12),g=qR(20,150),A=a*b*Math.sin(g*Dg)/2;return{q:`a = ${a}, b = ${b}, ${L('unghiul dintre ele','the angle between them')} γ = ${g}°. ${L('Aria','Area')} = ?`,a:A,tol:0.01,sol:`\\(A=\\tfrac12ab\\sin\\gamma=\\tfrac12\\cdot${a}\\cdot${b}\\sin${g}^\\circ\\approx${fm(A)}\\)`}},
+()=>{const d=qP([15,36,72,105,135,150,210,270,330]);return{q:`${d}° ${L('în radiani','in radians')} = ? (${L('poți scrie','you can type')} 3pi/4)`,a:d*Dg,tol:0.001,sol:`\\(${d}\\cdot\\frac{\\pi}{180}\\approx${fm(d*Dg)}\\)`}}
+],
+l2:[
+()=>{const k=+qP(Object.keys(EX)),f=qR(0,1),fn=f?'\\sin':'\\cos',r=EX[k][f],ops=[...new Set([r,...ALLEX.sort(()=>Math.random()-0.5)])].slice(0,4).sort(()=>Math.random()-0.5);return{q:`\\(${fn}\\,${k}^\\circ=\\,?\\) ${L('(valoare exactă)','(exact value)')}`,mc:ops.map(o=>`\\(${o}\\)`),ai:ops.indexOf(r),sol:`${L('Unghi de referință + semnul din cadran','Reference angle + the sign from the quadrant')} → \\(${fn}\\,${k}^\\circ=${r}\\)`}},
+()=>{const p=qP([[5,6],[3,4],[7,4],[2,3],[4,3],[11,6],[5,4]]),d=p[0]*180/p[1];return{q:`\\(\\dfrac{${p[0]}\\pi}{${p[1]}}\\) ${L('în grade','in degrees')} = ?`,a:d,tol:0.01,sol:`\\(\\dfrac{${p[0]}\\cdot180^\\circ}{${p[1]}}=${fm(d)}^\\circ\\)`}},
+()=>{let x,y;do{x=qR(-6,6);y=qR(-6,6)}while(!x||!y);let a=Math.atan2(y,x)/Dg;if(a<0)a+=360;return{q:`${L('Unghiul vectorului','The angle of the vector')} (${x}, ${y}) ${L('față de +x, în [0°, 360°)','from +x, in [0°, 360°)')} = ?`,a,tol:0.05,sol:`atan2(${y}, ${x}) ${L('ține cont de cadran','respects the quadrant')}: \\(\\arctan\\frac{${y}}{${x}}=${fm(Math.atan(y/x)/Dg,2)}^\\circ\\) → ${fm(a,2)}°`}},
+()=>{const qd=qR(1,4),s=[[1,1],[-1,1],[-1,-1],[1,-1]][qd-1],ops=['Q1','Q2','Q3','Q4'];return{q:`cos θ ${s[0]>0?'> 0':'< 0'} ${L('și','and')} sin θ ${s[1]>0?'> 0':'< 0'}. ${L('În ce cadran e θ?','Which quadrant is θ in?')}`,mc:ops,ai:qd-1,sol:`cos = x, sin = y → x ${s[0]>0?'>':'<'} 0, y ${s[1]>0?'>':'<'} 0 → Q${qd}`}},
+()=>{const r=qR(2,6),t=qP([30,45,60,120,150,210,240,300,330]),x=r*Math.cos(t*Dg);return{q:`${L('Vârful țevii','Barrel tip')}: r = ${r}, θ = ${t}°, ${L('centrul în origine','centre at the origin')}. x = ?`,a:x,tol:0.01,sol:`\\(x=r\\cos\\theta=${r}\\cos${t}^\\circ\\approx${fm(x)}\\)`}}
+],
+l3:[
+()=>{const c=qR(1,6),r=qP([1,1.5,2,3]),w=qR(0,1);return{q:`${L('Sinusoida are max','The sine wave has max')} ${c+r} ${L('și min','and min')} ${c-r}. ${w?L('Amplitudinea r','The amplitude r'):L('Linia de mijloc c','The midline c')} = ?`,a:w?r:c,tol:0.001,sol:w?`\\(r=\\frac{${c+r}-(${c-r})}{2}=${r}\\)`:`\\(c=\\frac{${c+r}+(${c-r})}{2}=${c}\\)`}},
+()=>{const T=qP([2,3,4,5,8,10]);return{q:`${L('Perioada','Period')} T = ${T} s. ω = ? (rad/s)`,a:2*Math.PI/T,tol:0.001,sol:`\\(\\omega=\\frac{2\\pi}{T}=\\frac{2\\pi}{${T}}\\approx${fm(2*Math.PI/T)}\\)`}},
+()=>{const r=qR(1,4),w=qP([1,2,0.5,1.5]),th=qP([0,0.5,-1,1]),c=qR(0,5),t=qR(1,4),y=r*Math.sin(w*t+th)+c;return{q:`\\(y(t)=${r}\\sin(${w}t${th<0?th:'+'+th})+${c}\\) ${L('(radiani)','(radians)')}. y(${t}) = ?`,a:y,tol:0.01,sol:`\\(${r}\\sin(${fm(w*t+th)})+${c}\\approx${fm(y)}\\)`}},
+()=>{const w=qP([1,2,0.5,Math.PI/2]),t0=qP([0.5,1,1.5,2]);return{q:`ω = ${fm(w)}; ${L('graficul taie linia de mijloc urcând la','the graph crosses the midline going up at')} t₀ = ${t0}. θ = ? (rad)`,a:-w*t0,tol:0.005,sol:`\\(\\theta=-\\omega t_0=-${fm(w)}\\cdot${t0}\\approx${fm(-w*t0)}\\)`}},
+()=>{const r=qP([2,3]),c=qR(2,4),h=c+qP([1,-1]),k=(h-c)/r,u=Math.asin(k),t=u>=0?u:u+2*Math.PI;return{q:`\\(y(t)=${r}\\sin t+${c}\\). ${L('Primul t > 0 cu y = ','First t > 0 with y = ')}${h}?`,a:t,tol:0.005,sol:`\\(\\sin t=\\frac{${h}-${c}}{${r}}\\Rightarrow t=\\arcsin(${fm(k)})\\approx${fm(u)}\\)`+(u<0?` → +2π = ${fm(t)}`:'')}}
+],
+l4:[
+()=>{const x=qR(-9,9),y=qR(-9,9),m=Math.hypot(x,y);return{q:`‖(${x}, ${y})‖ = ?`,a:m,tol:0.01,sol:`\\(\\sqrt{${x}^2+${y}^2}=\\sqrt{${x*x+y*y}}\\approx${fm(m)}\\)`}},
+()=>{const a=[qR(-5,5),qR(-5,5)],b=[qR(-5,5),qR(-5,5)],k=qP([2,3,-1,-2]);return{q:`a = (${a}), b = (${b}). ${L('Componenta x a lui','The x-component of')} ${k}a + b = ?`,a:k*a[0]+b[0],tol:0,sol:`\\(${k}\\cdot${a[0]}+${b[0]}=${k*a[0]+b[0]}\\)`}},
+()=>{let x,y;do{x=qR(-8,8);y=qR(-8,8)}while(!x&&!y);const m=Math.hypot(x,y);return{q:`${L('Vectorul unitate al lui','The unit vector of')} (${x}, ${y}): ${L('componenta y','its y-component')} = ?`,a:y/m,tol:0.002,sol:`\\(\\frac{${y}}{\\sqrt{${x*x+y*y}}}\\approx${fm(y/m)}\\)`}},
+()=>{const A=[qR(0,5),qR(0,5)],B=[qR(6,14),qR(0,8)],t=qP([0.25,0.4,0.5,0.75,0.2]),x=A[0]+t*(B[0]-A[0]);return{q:`Lerp(A, B, t), A = (${A}), B = (${B}), t = ${t}: x = ?`,a:x,tol:0.001,sol:`\\(x=${A[0]}+${t}(${B[0]}-${A[0]})=${fm(x)}\\)`}},
+()=>{const M=[qR(0,5),qR(0,5)],T=[qR(6,12),qR(4,10)],s=qR(2,6),d=[T[0]-M[0],T[1]-M[1]],v=s*d[0]/Math.hypot(...d);return{q:`${L('Racheta în','Missile at')} (${M}) → ${L('ținta','target')} (${T}), speed ${s}. vₓ = ?`,a:v,tol:0.01,sol:`\\(\\hat d=\\frac{(${d})}{${fm(Math.hypot(...d))}},\\;v_x=${s}\\cdot${fm(d[0]/Math.hypot(...d))}\\approx${fm(v)}\\)`}}
+],
+l5:[
+()=>{const v=qR(10,40),a=qR(20,70),t=v*Math.sin(a*Dg)/G9q;return{q:`v₀ = ${v} m/s, α = ${a}°, g = 9.81. t_top = ? (s)`,a:t,tol:0.01,sol:`\\(t_{top}=\\frac{v_0\\sin\\alpha}{g}=\\frac{${v}\\sin${a}^\\circ}{9.81}\\approx${fm(t)}\\)`}},
+()=>{const v=qR(10,40),a=qR(20,70),y=sq(v*Math.sin(a*Dg))/(2*G9q);return{q:`v₀ = ${v} m/s, α = ${a}°, g = 9.81. y_max = ? (m)`,a:y,tol:0.02,sol:`\\(y_{max}=\\frac{(v_0\\sin\\alpha)^2}{2g}\\approx${fm(y)}\\)`}},
+()=>{const v=qR(10,40),a=qR(20,70),R=v*v*Math.sin(2*a*Dg)/G9q;return{q:`v₀ = ${v} m/s, α = ${a}°, ${L('teren plat','flat ground')}, g = 9.81. ${L('Bătaia','Range')} = ? (m)`,a:R,tol:0.05,sol:`\\(R=v_0\\cos\\alpha\\cdot\\frac{2v_0\\sin\\alpha}{g}\\approx${fm(R)}\\)`}},
+()=>{const v=qR(10,30),a=-qP([2,3,4,5,6]),d=-v*v/(2*a);return{q:`v₀ = ${v} m/s, a = ${a} m/s². ${L('Distanța de oprire','Stopping distance')} = ? (m)`,a:d,tol:0.01,sol:`\\(0=v_0^2+2a\\Delta x\\Rightarrow\\Delta x=-\\frac{${v}^2}{2(${a})}=${fm(d)}\\)`}},
+()=>{const v=qR(0,15),a=qP([2,-2,3,-3,1.5]),t=qR(1,5),x=v*t+a*t*t/2;return{q:`v₀ = ${v} m/s, a = ${a} m/s², t = ${t} s. ${L('Deplasarea','Displacement')} x = ?`,a:x,tol:0.01,sol:`\\(x=v_0t+\\tfrac12at^2=${v}\\cdot${t}+\\tfrac12(${a})${t}^2=${fm(x)}\\)`}}
+],
+l6:[
+()=>{const a=[qR(-6,6),qR(-6,6)],b=[qR(-6,6),qR(-6,6)];return{q:`(${a}) · (${b}) = ?`,a:a[0]*b[0]+a[1]*b[1],tol:0,sol:`\\(${a[0]}\\cdot${b[0]}+${a[1]}\\cdot${b[1]}=${a[0]*b[0]+a[1]*b[1]}\\)`}},
+()=>{let a,b;do{a=[qR(-6,6),qR(-6,6)];b=[qR(-6,6),qR(-6,6)]}while(!Math.hypot(...a)||!Math.hypot(...b));const d=a[0]*b[0]+a[1]*b[1],ph=Math.acos(d/Math.hypot(...a)/Math.hypot(...b))/Dg;return{q:`${L('Unghiul dintre','The angle between')} (${a}) ${L('și','and')} (${b}) = ? (°)`,a:ph,tol:0.05,sol:`\\(\\varphi=\\arccos\\frac{${d}}{${fm(Math.hypot(...a))}\\cdot${fm(Math.hypot(...b))}}\\approx${fm(ph,2)}^\\circ\\)`}},
+()=>{const f=qP([[1,0],[0,1],[-1,0],[1,1],[2,-1]]),d=[qR(-6,6),qR(-6,6)],v=f[0]*d[0]+f[1]*d[1];if(!v)return GEN.l6[2]();return{q:`${L('Garda privește spre','The guard faces')} f = (${f}); ${L('tu ești la','you are at')} d = (${d}) ${L('față de ea. Ești în fața sau în spatele ei?','relative to it. Are you in front of it or behind it?')}`,mc:[L('în față','in front'),L('în spate','behind')],ai:v>0?0:1,sol:`f · d = ${v} ${v>0?'> 0 → '+L('în față','in front'):'< 0 → '+L('în spate','behind')}`}},
+()=>{const n=qP([[0,1],[1,0],[0.6,0.8],[0.8,0.6]]),l=[qR(-4,4),qR(1,5)],m=Math.hypot(...l),b=Math.max(0,(n[0]*l[0]+n[1]*l[1])/m);return{q:`n̂ = (${n}), l = (${l}). ${L('Luminozitatea','Brightness')} max(0, n̂·l̂) = ?`,a:b,tol:0.005,sol:`\\(\\hat l=\\frac{(${l})}{${fm(m)}}\\Rightarrow\\hat n\\cdot\\hat l\\approx${fm((n[0]*l[0]+n[1]*l[1])/m)}\\)`}}
+],
+l7:[
+()=>{const a=[qR(-6,6),qR(-6,6)],b=[qR(-6,6),qR(-6,6)],z=a[0]*b[1]-a[1]*b[0];return{q:`2D: (${a}) × (${b}) = ? (${L('componenta z','the z-component')})`,a:z,tol:0,sol:`\\(${a[0]}\\cdot${b[1]}-${a[1]}\\cdot${b[0]}=${z}\\)`}},
+()=>{const a=[qR(-4,4),qR(-4,4),qR(-4,4)],b=[qR(-4,4),qR(-4,4),qR(-4,4)],i=qR(0,2),c=[a[1]*b[2]-a[2]*b[1],a[2]*b[0]-a[0]*b[2],a[0]*b[1]-a[1]*b[0]];return{q:`a = (${a}), b = (${b}). ${L('Componenta','The')} ${'xyz'[i]} ${L('a lui a × b','component of a × b')} = ?`,a:c[i],tol:0,sol:`\\(a\\times b=(${c})\\)`}},
+()=>{const a=[qR(-4,4),qR(-4,4),qR(-4,4)],b=[qR(-4,4),qR(-4,4),qR(-4,4)],c=[a[1]*b[2]-a[2]*b[1],a[2]*b[0]-a[0]*b[2],a[0]*b[1]-a[1]*b[0]],A=Math.hypot(...c)/2;if(!A)return GEN.l7[2]();return{q:`${L('Aria triunghiului format de','The area of the triangle spanned by')} a = (${a}) ${L('și','and')} b = (${b}) = ?`,a:A,tol:0.01,sol:`\\(\\tfrac12\\|a\\times b\\|=\\tfrac12\\|(${c})\\|\\approx${fm(A)}\\)`}},
+()=>{const f=qP([[1,0],[0,1],[1,1],[-1,2]]),d=[qR(-6,6),qR(-6,6)],z=f[0]*d[1]-f[1]*d[0];if(!z)return GEN.l7[3]();return{q:`${L('Drona privește spre','The drone faces')} f = (${f}), ${L('ținta e la','the target is at')} d = (${d}). ${L('Încotro virează?','Which way does it turn?')}`,mc:[L('stânga','left'),L('dreapta','right')],ai:z>0?0:1,sol:`f × d = ${z} ${z>0?'> 0 → '+L('stânga','left'):'< 0 → '+L('dreapta','right')}`}}
+],
+l8:[
+()=>{const t=qR(10,60),a=G9q*Math.sin(t*Dg);return{q:`${L('Rampă fără frecare','Frictionless ramp')}, θ = ${t}°, g = 9.81. a = ?`,a,tol:0.01,sol:`\\(a=g\\sin\\theta=9.81\\sin${t}^\\circ\\approx${fm(a)}\\)`}},
+()=>{const m=qR(2,50),t=qR(10,60),N=m*G9q*Math.cos(t*Dg);return{q:`m = ${m} kg ${L('pe o rampă','on a ramp')} θ = ${t}°, g = 9.81. N = ? (N)`,a:N,tol:0.05,sol:`\\(N=mg\\cos\\theta\\approx${fm(N)}\\)`}},
+()=>{const m=qR(50,100),a=qP([1,2,3]),up=qR(0,1),N=m*(G9q+(up?a:-a));return{q:`${L('Lift, accelerează','Lift accelerating')} ${up?L('în sus','upward'):L('în jos','downward')} ${L('cu','at')} ${a} m/s², m = ${m} kg, g = 9.81. N = ?`,a:N,tol:0.05,sol:`\\(N=m(g${up?'+':'-'}a)=${m}(9.81${up?'+':'-'}${a})=${fm(N)}\\)`}},
+()=>{const m=qR(5,40),F=qR(20,200),t=qR(10,45),ax=F*Math.cos(t*Dg)/m;return{q:`m = ${m} kg, F = ${F} N ${L('sub','at')} ${t}°, ${L('fără frecare','no friction')}. aₓ = ?`,a:ax,tol:0.01,sol:`\\(a_x=\\frac{F\\cos\\theta}{m}\\approx${fm(ax)}\\)`}}
+],
+l9:[
+()=>{const M=[[qR(-5,5),qR(-5,5)],[qR(-5,5),qR(-5,5)]],d=M[0][0]*M[1][1]-M[0][1]*M[1][0];return{q:`\\(\\det\\begin{bmatrix}${M[0][0]}&${M[0][1]}\\\\${M[1][0]}&${M[1][1]}\\end{bmatrix}=\\,?\\)`,a:d,tol:0,sol:`\\(ad-bc=${M[0][0]}\\cdot${M[1][1]}-(${M[0][1]})(${M[1][0]})=${d}\\)`}},
+()=>{const M=[[qR(-4,4),qR(-4,4)],[qR(-4,4),qR(-4,4)]],v=[qR(-4,4),qR(-4,4)],r=qR(0,1),x=M[r][0]*v[0]+M[r][1]*v[1];return{q:`\\(\\begin{bmatrix}${M[0][0]}&${M[0][1]}\\\\${M[1][0]}&${M[1][1]}\\end{bmatrix}\\begin{bmatrix}${v[0]}\\\\${v[1]}\\end{bmatrix}\\): ${L('componenta','component')} ${r?'y':'x'} = ?`,a:x,tol:0,sol:`${L('rândul','row')} ${r+1} · v = ${M[r][0]}·${v[0]} + ${M[r][1]}·${v[1]} = ${x}`}},
+()=>{let M,d;do{M=[[qR(-4,4),qR(-4,4)],[qR(-4,4),qR(-4,4)]];d=M[0][0]*M[1][1]-M[0][1]*M[1][0]}while(!d);const e=qR(0,3),I=[M[1][1]/d,-M[0][1]/d,-M[1][0]/d,M[0][0]/d];return{q:`\\(M=\\begin{bmatrix}${M[0][0]}&${M[0][1]}\\\\${M[1][0]}&${M[1][1]}\\end{bmatrix}\\). ${L('Elementul','Entry')} ${['(1,1)','(1,2)','(2,1)','(2,2)'][e]} ${L('din','of')} \\(M^{-1}\\) = ?`,a:I[e],tol:0.002,sol:`\\(M^{-1}=\\frac1{${d}}\\begin{bmatrix}${M[1][1]}&${-M[0][1]}\\\\${-M[1][0]}&${M[0][0]}\\end{bmatrix}\\)`}},
+()=>{const A=[[qR(-3,3),qR(-3,3)],[qR(-3,3),qR(-3,3)]],B=[[qR(-3,3),qR(-3,3)],[qR(-3,3),qR(-3,3)]],i=qR(0,1),j=qR(0,1),v=A[i][0]*B[0][j]+A[i][1]*B[1][j];return{q:`\\(A=\\begin{bmatrix}${A[0][0]}&${A[0][1]}\\\\${A[1][0]}&${A[1][1]}\\end{bmatrix},B=\\begin{bmatrix}${B[0][0]}&${B[0][1]}\\\\${B[1][0]}&${B[1][1]}\\end{bmatrix}\\). \\((AB)_{${i+1}${j+1}}\\) = ?`,a:v,tol:0,sol:`${L('rândul','row')} ${i+1} ${L('din A · coloana','of A · column')} ${j+1} ${L('din B','of B')} = ${A[i][0]}·${B[0][j]} + ${A[i][1]}·${B[1][j]} = ${v}`}}
+],
+l10:[
+()=>{const s=qP([2,3,0.5]),t=qP([30,45,60,90,120,180]),T=[qR(-5,5),qR(-5,5)],p=[qR(1,3),0],x=T[0]+s*p[0]*Math.cos(t*Dg);return{q:`M = T(${T})·R(${t}°)·S(${s}). ${L('Unde ajunge','Where does')} p = (${p}) ${L('? Coordonata x','go? Its x-coordinate')} = ?`,a:x,tol:0.01,sol:`S → (${s*p[0]}, 0), R → (${fm(s*p[0]*Math.cos(t*Dg))}, ${fm(s*p[0]*Math.sin(t*Dg))}), T → x = ${fm(x)}`}},
+()=>{const s=qP([2,3,0.5,1.5]),t=qR(-170,170),a=s*Math.cos(t*Dg),b=s*Math.sin(t*Dg),w=qR(0,1);return{q:`TRS: m11 = ${fm(a)}, m21 = ${fm(b)}. ${w?L('Scara s','Scale s'):L('Unghiul θ (°)','Angle θ (°)')} = ?`,a:w?s:t,tol:w?0.01:0.1,sol:w?`\\(s=\\sqrt{m_{11}^2+m_{21}^2}\\approx${s}\\)`:`\\(\\theta=\\text{atan2}(m_{21},m_{11})\\approx${t}^\\circ\\)`}},
+()=>{const C=[qR(1,6),qR(1,6)],t=qP([90,180,270]),P0=[C[0]+qR(1,3),C[1]],r=[P0[0]-C[0],P0[1]-C[1]],x=C[0]+r[0]*Math.cos(t*Dg)-r[1]*Math.sin(t*Dg),y=C[1]+r[0]*Math.sin(t*Dg)+r[1]*Math.cos(t*Dg);return{q:`${L('Rotește','Rotate')} P = (${P0}) ${L('în jurul lui','about')} C = (${C}) ${L('cu','by')} ${t}°. y = ?`,a:y,tol:0.01,sol:`T(C)·R(${t}°)·T(−C): P − C = (${r}) → ${L('rotit','rotated')} (${fm(x-C[0])}, ${fm(y-C[1])}) → + C = (${fm(x)}, ${fm(y)})`}}
+],
+l11:[
+()=>{const P=[qR(0,8),qR(0,8)],f=qP([0,30,45,90,120,180]),d=qR(1,4),x=P[0]+d*Math.cos(f*Dg);return{q:`${L('Părinte','Parent')} ${L('la','at')} (${P}), ${L('rotit cu','rotated by')} φ = ${f}°. ${L('Copilul are offset local','The child has local offset')} (${d}, 0). x ${L('în lume','in the world')} = ?`,a:x,tol:0.01,sol:`\\(x=${P[0]}+${d}\\cos${f}^\\circ\\approx${fm(x)}\\)`}},
+()=>{const a=qP([0,30,60,90]),b=qP([0,45,90,180]),d1=qR(3,6),d2=qR(1,2),y=d1*Math.sin(a*Dg)+d2*Math.sin((a+b)*Dg);return{q:`${L('Planetă la','Planet at')} R(${a}°)·T(${d1},0) ${L('față de soare (0,0); luna','from the sun (0,0); the moon at')} R(${b}°)·T(${d2},0) ${L('față de planetă','from the planet')}. y ${L('a lunii','of the moon')} = ?`,a:y,tol:0.01,sol:`\\(y=${d1}\\sin${a}^\\circ+${d2}\\sin(${a}^\\circ+${b}^\\circ)\\approx${fm(y)}\\)`}}
+]};
+
+/* ---------- state ---------- */
+S.quiz=S.quiz||{hist:[],per:{}};
+const TOPS=Object.keys(GEN);
+function defaultSel(){const sel=new Set();try{TOPS.forEach(t=>{const o=S.obj||{};if(Object.keys(o).some(k=>k.startsWith(t+'-')&&o[k]))sel.add(t)});const st=S.st||{};Object.keys(st).forEach(id=>{if(st[id].lv>0)sel.add('l'+id.split('.')[0])})}catch(e){}if(!sel.size)['l0','l1','l2','l3'].forEach(t=>sel.add(t));return sel}
+let Q=null;
+const qm=e=>{try{renderMathInElement(e,{delimiters:[{left:'\\[',right:'\\]',display:true},{left:'\\(',right:'\\)',display:false}],throwOnError:false})}catch(_){}};
+function levelBar(t){const p=S.quiz.per[t];if(!p||!p.n)return'<span class="qlv none">'+L('netestat','not tested')+'</span>';const r=p.ok/p.n,lab=r>=0.85?L('stăpânit','solid'):r>=0.6?L('aproape','almost'):r>=0.35?L('nesigur','shaky'):L('de lucrat','needs work');return'<span class="qlv"><i><s style="width:'+Math.round(r*100)+'%"></s></i> '+Math.round(r*100)+'% · '+lab+' <small>('+p.ok+'/'+p.n+')</small></span>'}
+function home(){const sel=defaultSel();
+  QB.innerHTML='<div class="qtop"><b>'+L('Alege capitolele','Pick the chapters')+'</b> <button class="btn2" id="qall">'+L('toate','all')+'</button> <button class="btn2" id="qnone">'+L('niciunul','none')+'</button></div>'+
+  '<table class="qtab"><tr><th></th><th>'+L('Capitol','Chapter')+'</th><th>'+L('Nivelul tău','Your level')+'</th></tr>'+TOPS.map(t=>'<tr><td><input type="checkbox" class="qsel" value="'+t+'"'+(sel.has(t)?' checked':'')+'></td><td><a href="#'+t+'">'+t.slice(1)+' · '+TOP[t]+'</a></td><td>'+levelBar(t)+'</td></tr>').join('')+'</table>'+
+  '<p class="row"><button class="chk" id="qfast">⚡ '+L('Test rapid: 10 întrebări','Quick check: 10 questions')+'</button> <button class="chk" id="qmock">⏱ '+L('Mini-examen: 12 întrebări, 25 min','Mini exam: 12 questions, 25 min')+'</button></p>'+
+  '<p class="hint">'+L('Rapid: vezi imediat dacă e corect și soluția. Mini-examen: ca la examen, rezultatele doar la final. Numerele se generează nou de fiecare dată. Poți scrie fracții, √, pi (ex: 3/4, sqrt(2)/2, 3pi/4).','Quick: you see right away whether it is right, plus the solution. Mini exam: like the real one, results only at the end. The numbers are new every time. You can type fractions, √ and pi (e.g. 3/4, sqrt(2)/2, 3pi/4).')+'</p>'+
+  (S.quiz.hist.length?'<p><b>'+L('Ultimele încercări','Recent attempts')+':</b> '+S.quiz.hist.slice(-6).reverse().map(h=>h.d+' '+(h.m==='mock'?'⏱':'⚡')+' '+h.s+'/'+h.n).join(' · ')+'</p>':'');
+  const cs=()=>[...QB.querySelectorAll('.qsel')];$('qall').onclick=()=>cs().forEach(c=>c.checked=true);$('qnone').onclick=()=>cs().forEach(c=>c.checked=false);
+  const go=m=>{const ts=cs().filter(c=>c.checked).map(c=>c.value);if(!ts.length){alertTxt();return}start(m,ts)};$('qfast').onclick=()=>go('fast');$('qmock').onclick=()=>go('mock')}
+function alertTxt(){const h=QB.querySelector('.hint');if(h)h.innerHTML='<b style="color:var(--red)">'+L('Alege cel puțin un capitol.','Pick at least one chapter.')+'</b>'}
+function start(m,ts){const n=m==='mock'?12:10,qs=[];const pool=ts.slice();for(let i=0;i<n;i++){const t=pool[i%pool.length],g=qP(GEN[t]);let q;try{q=g()}catch(e){q=GEN[t][0]()}q.t=t;qs.push(q)}qs.sort(()=>Math.random()-0.5);
+  Q={m,qs,i:0,res:[],t0:Date.now(),lim:m==='mock'?25*60:0};show()}
+function timerTxt(){if(!Q||!Q.lim)return'';const r=Math.max(0,Q.lim-Math.floor((Date.now()-Q.t0)/1000));return' · ⏱ '+Math.floor(r/60)+':'+String(r%60).padStart(2,'0')}
+let tick=null;
+function show(){const q=Q.qs[Q.i];clearInterval(tick);
+  QB.innerHTML='<div class="qcard"><div class="qhead"><span>'+(Q.i+1)+' / '+Q.qs.length+'</span><span class="qtag">'+q.t.slice(1)+' · '+TOP[q.t]+'</span><span id="qtime">'+timerTxt()+'</span></div><div class="qq">'+q.q+'</div>'+
+  (q.mc?'<div class="qmc">'+q.mc.map((o,k)=>'<label><input type="radio" name="qmc" value="'+k+'"> '+o+'</label>').join('')+'</div>':'<div class="ans"><label>'+L('Răspuns','Answer')+'<input id="qin" autocomplete="off" inputmode="decimal"></label></div>')+
+  '<p class="row"><button class="chk" id="qok">'+(Q.m==='fast'?L('Verifică','Check'):L('Următoarea','Next'))+'</button> <button class="btn2" id="qskip">'+L('Nu știu','Don’t know')+'</button> <button class="btn2" id="qquit">'+L('Ieși','Quit')+'</button></p><div id="qfb"></div></div>';
+  qm(QB);const inp=$('qin');if(inp){inp.focus();inp.addEventListener('keydown',e=>{if(e.key==='Enter')$('qok').click()})}
+  $('qok').onclick=()=>answer(false);$('qskip').onclick=()=>answer(true);$('qquit').onclick=()=>{clearInterval(tick);Q=null;home();qm(QB)};
+  if(Q.lim)tick=setInterval(()=>{const el2=$('qtime');if(el2)el2.textContent=timerTxt();if(Date.now()-Q.t0>Q.lim*1000){clearInterval(tick);while(Q.res.length<Q.qs.length)Q.res.push({ok:false,given:'—'});finish()}},1000)}
+function grade(q,skip){if(skip)return{ok:false,given:L('(sărit)','(skipped)')};if(q.mc){const r=QB.querySelector('input[name=qmc]:checked');if(!r)return null;const k=+r.value;return{ok:k===q.ai,given:q.mc[k]}}
+  const s=($('qin').value||'').trim();if(!s)return null;const v=evalx(s);if(!isFinite(v))return{ok:false,given:s,bad:true};const tol=Math.max(q.tol||0,Math.abs(q.a)*0.002,1e-9);return{ok:Math.abs(v-q.a)<=tol,given:s}}
+function answer(skip){const q=Q.qs[Q.i];if(Q.locked){next();return}const g=grade(q,skip);if(!g){$('qfb').innerHTML='<p class="hint">'+L('Scrie un răspuns sau apasă „Nu știu”.','Type an answer or press “Don’t know”.')+'</p>';return}
+  if(g.bad){$('qfb').innerHTML='<p class="hint">'+L('Nu pot citi răspunsul. Exemple: 2.5, 3/4, sqrt(3)/2, 3pi/4.','I can’t read that answer. Examples: 2.5, 3/4, sqrt(3)/2, 3pi/4.')+'</p>';return}
+  Q.res[Q.i]=g;if(Q.m==='fast'){Q.locked=true;const ans=q.mc?q.mc[q.ai]:fm(q.a);$('qfb').innerHTML='<div class="qsol '+(g.ok?'ok':'no')+'"><b>'+(g.ok?L('Corect!','Correct!'):L('Greșit.','Wrong.')+' '+L('Răspuns','Answer')+': '+ans)+'</b><br>'+q.sol+'</div>';$('qok').textContent=L('Următoarea →','Next →');$('qskip').hidden=true;qm($('qfb'));$('qok').focus()}else next()}
+function next(){Q.locked=false;Q.i++;if(Q.i>=Q.qs.length)finish();else show()}
+function finish(){clearInterval(tick);const per={};Q.qs.forEach((q,i)=>{const r=Q.res[i]||{ok:false};per[q.t]=per[q.t]||{ok:0,n:0};per[q.t].n++;if(r.ok)per[q.t].ok++});
+  Object.keys(per).forEach(t=>{const a=S.quiz.per[t]||{ok:0,n:0};a.ok+=per[t].ok;a.n+=per[t].n;S.quiz.per[t]=a});const sc=Q.res.filter(r=>r&&r.ok).length,d=new Date();
+  S.quiz.hist.push({d:d.getDate()+'.'+(d.getMonth()+1),m:Q.m,s:sc,n:Q.qs.length});S.quiz.hist=S.quiz.hist.slice(-30);save();
+  const weak=Object.keys(per).filter(t=>per[t].ok/per[t].n<0.6),pct=Math.round(100*sc/Q.qs.length);
+  let h='<div class="qcard"><h3 style="margin-top:0;border:0">'+sc+' / '+Q.qs.length+' · '+pct+'%</h3><p><b>'+(pct>=85?L('Excelent. Treci mai departe.','Excellent. Move on.'):pct>=60?L('Bine, dar mai sunt găuri.','Good, but there are still gaps.'):L('Mai e de lucrat. Uite exact unde:','Needs work. Here is exactly where:'))+'</b></p>';
+  h+='<table class="qtab"><tr><th>'+L('Capitol','Chapter')+'</th><th>'+L('Acum','This time')+'</th><th>'+L('Total','Overall')+'</th></tr>'+Object.keys(per).map(t=>'<tr><td><a href="#'+t+'">'+t.slice(1)+' · '+TOP[t]+'</a></td><td>'+per[t].ok+'/'+per[t].n+'</td><td>'+levelBar(t)+'</td></tr>').join('')+'</table>';
+  if(weak.length)h+='<p class="btw">'+L('Recitește ','Re-read ')+weak.map(t=>'<a href="#'+t+'">'+L('lecția ','lesson ')+t.slice(1)+'</a>'+(TK2[t]?L(' (și ticketele Studio ',' (and Studio tickets ')+TK2[t]+')':'')).join(', ')+L(', apoi refă testul doar pe ele.',', then redo the check on just those.')+'</p>';
+  h+='<h4>'+L('Toate întrebările','All questions')+'</h4>'+Q.qs.map((q,i)=>{const r=Q.res[i]||{ok:false,given:'—'};return'<div class="qrev '+(r.ok?'ok':'no')+'"><div>'+(i+1)+'. '+q.q+'</div><div>'+L('Tu','You')+': '+(r.given||'—')+' · '+L('corect','correct')+': '+(q.mc?q.mc[q.ai]:fm(q.a))+'</div><div class="hint">'+q.sol+'</div></div>'}).join('');
+  h+='<p class="row"><button class="chk" id="qagain">'+L('Încă unul','Another one')+'</button> <button class="btn2" id="qhome">'+L('Înapoi la capitole','Back to chapters')+'</button></p></div>';
+  const ts=[...new Set(Q.qs.map(q=>q.t))],m=Q.m;QB.innerHTML=h;qm(QB);$('qagain').onclick=()=>start(m,weak.length?weak:ts);$('qhome').onclick=()=>{Q=null;home();qm(QB)};Q=null;window.scrollTo(0,QB.offsetTop-20)}
+window.__quiz={cur:()=>Q};home();addEventListener('load',()=>qm(QB));
+}}
+
 function mathAll(){try{renderMathInElement(document.body,{delimiters:[{left:'\\[',right:'\\]',display:true},{left:'\\(',right:'\\)',display:false}],throwOnError:false});}catch(e){}trs();}
 if(window.renderMathInElement)mathAll();else addEventListener('load',mathAll);
 }

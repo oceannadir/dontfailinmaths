@@ -273,3 +273,16 @@ svg.trifig text{paint-order:stroke;stroke:var(--pg);stroke-width:4px;stroke-line
 .opsrow button{font-size:14px}
 .opslog{font:13.5px/1.45 var(--fm);max-height:220px;overflow:auto}
 .opslog div{border-bottom:1px dotted #999;padding:3px 0}
+
+/* quick check */
+#quiz{--lb:var(--cyan);--lt:#990066}
+.qtab{width:auto;min-width:min(100%,560px)}.qtab td{vertical-align:middle}
+.qlv{display:inline-flex;gap:8px;align-items:center;font:15px var(--fa)}.qlv i{display:inline-block;width:110px;height:12px;border:2px inset var(--grey);background:var(--box)}.qlv i s{display:block;height:100%;background:var(--navy)}
+.qlv.none{color:var(--tx2);font-style:italic}
+.qcard{background:var(--box);border:2px outset #ccc;padding:12px 16px;max-width:860px}
+.qhead{display:flex;gap:14px;flex-wrap:wrap;font:700 15px var(--fa);border-bottom:2px groove var(--rulec);padding-bottom:6px;margin-bottom:10px}
+.qtag{background:var(--yel);color:#000;padding:0 6px;font-family:var(--fc)}
+.qq{font-size:20px;line-height:1.5;margin:6px 0 10px}
+.qmc{display:grid;gap:6px;margin:8px 0}.qmc label{font-size:19px;cursor:pointer;display:flex;gap:8px;align-items:center}
+.qsol{padding:8px 12px;margin-top:8px;border:2px solid}.qsol.ok{background:var(--okbg);border-color:var(--green)}.qsol.no{background:var(--badbg);border-color:var(--red)}
+.qrev{border-left:6px solid var(--red);padding:6px 10px;margin:8px 0;background:var(--fbx)}.qrev.ok{border-color:var(--green)}
