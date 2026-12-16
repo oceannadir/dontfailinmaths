@@ -12,9 +12,9 @@
 <script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
 </head>
 <body>
-<nav class="top" aria-label="Sections"><div class="scroll" id="nav"><a class="brand" href="#start">dontfail<i>inmaths</i></a><a href="#studio">Studio</a><a href="#quiz">Quick check</a><a href="#exam">Exam simulator</a><a href="#setup">GeoGebra</a><a href="#plan">Plan</a><a href="#l0">0 Arithmetic</a><a href="#l1">1 Triangles</a><a href="#l2">2 Unit circle</a><a href="#l3">3 Functions</a><a href="#l4">4 Vectors</a><a href="#l5">5 Kinematics</a><a href="#l6">6 Dot product</a><a href="#l7">7 Cross product</a><a href="#l8">8 Dynamics</a><a href="#l9">9 Matrices</a><a href="#l10">10 Transformations</a><a href="#l11">11 Scene graphs</a><a href="#mock">Mock exams</a><a href="#formule">Formulas</a></div></nav>
+<nav class="top" aria-label="Sections"><div class="scroll" id="nav"><a class="brand" href="#start">dontfail<i>inmaths</i></a><a href="#studio">Studio</a><a href="#quiz">Quick check</a><a href="#exam">Exam simulator</a><a href="#setup">GeoGebra</a><a href="#plan">Plan</a><a href="#l0">0 Arithmetic</a><a href="#l1">1 Triangles</a><a href="#l2">2 Unit circle</a><a href="#l3">3 Functions</a><a href="#l4">4 Vectors</a><a href="#l5">5 Kinematics</a><a href="#l6">6 Dot product</a><a href="#l7">7 Cross product</a><a href="#l8">8 Dynamics</a><a href="#l9">9 Matrices</a><a href="#l10">10 Transformations</a><a href="#l11">11 Scene graphs</a><a href="#l12">12 View</a><a href="#mock">Mock exams</a><a href="#formule">Formulas</a></div></nav>
 <section class="view" id="start">
-<div class="marq" aria-hidden="true"><span>★ welcome to dontfailinmaths ★ the exam is on 15 january ★ new: the whole Studio is done, 31 tickets ★ solve stuff, tick stuff, ship stuff ★ no calculator on the paper part!!! ★ ★ welcome to dontfailinmaths ★ the exam is on 15 january ★ new: the whole Studio is done, 31 tickets ★ solve stuff, tick stuff, ship stuff ★ no calculator on the paper part!!! ★ </span></div>
+<div class="marq" aria-hidden="true"><span>★ welcome to dontfailinmaths ★ the exam is on 15 january ★ new: exam simulator + chapter 12, 34 tickets ★ solve stuff, tick stuff, ship stuff ★ no calculator on the paper part!!! ★ ★ welcome to dontfailinmaths ★ the exam is on 15 january ★ new: exam simulator + chapter 12, 34 tickets ★ solve stuff, tick stuff, ship stuff ★ no calculator on the paper part!!! ★ </span></div>
 <div class="band hero"><div class="wrap herogrid">
 <div>
 <p class="eyebrow">a second brain · linear algebra</p>
@@ -493,6 +493,67 @@ Planet: \(E_{\text{planet}}=R(\alpha)\,T(d,0)\) (orbiting). Moon: \(E_{\text{moo
 <div class="exs" data-l="l11"></div>
 <div class="gg"><strong>In GeoGebra:</strong> open the demos <code>LINA-Theo12-Scenegraphs-(bone structure) / (jet) / (solar system).ggb</code> and look in the Algebra view at how the E and T matrices are defined, then rebuild them. Make sliders for the angles (α, β): that is asked explicitly (“organize angular sliders”).</div>
 </div></div></section>
+<section class="view lesson" id="l12"><div class="band"><div class="wrap">
+<h2>12 · View transformation</h2>
+<p class="meta">Week13 · Animation Maths §16.1–16.5 · on the exam: theory (pipeline) + calculation (camera and view)</p>
+<ul class="obj" data-l="l12">
+<li>I understand the concept of the rendering pipeline</li>
+<li>I know the four stages of the pipeline: application, geometry, rasterizer, display</li>
+<li>I can explain the 3D geometry stage</li>
+<li>I understand the frustum and the perspective transformation</li>
+<li>I can explain the 2D rasterizer stage</li>
+<li>I can build the camera transformation F</li>
+<li>I can calculate the view transformation V from the camera transformation</li>
+<li>I understand the view operator: from the (moving) camera window to the (fixed) game window</li>
+<li>I master the zooming camera and its view transformation</li>
+</ul><p class="btw">This is the last chapter, and it is half multiple-choice theory (the pipeline) and half one single idea: V is the inverse of the camera. If you know F, you know it all.</p>
+<h3>1. Rendering pipeline</h3>
+<p><strong>The idea:</strong> to get one frame on screen, the data goes through a production line with four stages. Each stage takes the result of the one before it.</p>
+<div class="f"><b>Application</b> (CPU) → <b>Geometry</b> (3D, per vertex) → <b>Rasterizer</b> (2D, per pixel) → <b>Display</b> (the screen)</div>
+<ul>
+<li><b>Application</b>: the game’s code, on the CPU. Input, game logic, physics, collisions, animation. At the end it sends the geometry (vertices, triangles) on.</li>
+<li><b>Geometry</b> (3D, works on <em>vertices</em>): model → world (the scene graph embeddings), <strong>view transformation</strong>, vertex shader and per-vertex lighting, <strong>projection</strong> (frustum → perspective), clipping (cut what leaves the frustum), screen mapping (screen coordinates).</li>
+<li><b>Rasterizer</b> (2D, works on <em>pixels</em>): triangle setup and traversal (which pixels a triangle covers), pixel shading and texturing, <strong>depth testing</strong> (z-buffer: who is in front), blending.</li>
+<li><b>Display</b>: the frame buffer goes to the monitor (double buffering, so you never see a half-drawn frame).</li>
+</ul>
+<p class="btw"><strong>Trick for multiple choice:</strong> ask whether the step works on <em>vertices or 3D coordinates</em> (then it is geometry: view transformation, vertex shader, lighting, projection, clipping) or on <em>pixels</em> (then it is rasterizer: depth testing, texturing, pixel shading, blending). In the theory demo, Q20, “depth testing” is the rasterizer answer.</p>
+<h3>2. Frustum and perspective</h3>
+<p>A 3D camera only sees what is inside the <strong>frustum</strong>: a pyramid with its top cut off, between the <em>near plane</em> and the <em>far plane</em>. Everything outside is cut away by clipping.</p>
+<p><strong>Perspective</strong> projects each point onto a projection plane at distance d from the camera. From similar triangles:</p>
+<div class="f">\[x'=\frac{d\,x}{z}\qquad y'=\frac{d\,y}{z}\]
+The bigger z (the further away), the smaller the object looks. Orthographic projection (no perspective) just drops z: \((x,y,z)\mapsto(x,y)\).</div>
+<h3>3. Camera transformation F</h3>
+<p>The player always looks at the <strong>game window</strong>, a fixed rectangle at the origin (for example 300 × 200). In the world, the camera has a <strong>camera window</strong> of the same shape, which we move, rotate and scale. The camera transformation F takes the game window to the camera window, with the usual TRS:</p>
+<div class="f">\[F_{\vec c}(\theta)=T(\vec c)\,R(\theta)\,S(s)=\begin{pmatrix}s\cos\theta&-s\sin\theta&c_1\\s\sin\theta&s\cos\theta&c_2\\0&0&1\end{pmatrix}\]
+The corners of the camera window in the world are F applied to the game window’s corners: \(A'=F\,(0,0,1)^T=\vec c\), \(B'=F\,(300,0,1)^T\) and so on.</div>
+<svg viewBox="0 0 640 250" class="efig" style="max-width:640px" role="img" aria-label="camera window in the world and the game window">
+<g fill="none" stroke="currentColor" stroke-width="1"><rect x="10" y="10" width="330" height="230" stroke-dasharray="2 4"/><line x1="30" y1="225" x2="330" y2="225"/><line x1="30" y1="225" x2="30" y2="20"/>
+<g transform="translate(150 175) rotate(-20)"><rect x="0" y="-80" width="120" height="80" stroke-width="2" stroke-dasharray="7 4"/></g>
+<path d="M226 128 l22 10 l-22 10 z" stroke-width="2"/>
+<rect x="400" y="60" width="210" height="140" stroke-width="2"/>
+<path d="M545 118 l32 14 l-32 14 z" stroke-width="2"/>
+<path d="M345 120 C 370 100, 380 100, 395 110" stroke-width="1.5"/><path d="M395 110 l-9 -1 l4 8 z" fill="currentColor"/></g>
+<g fill="currentColor" font-size="13"><circle cx="150" cy="175" r="3.5"/><text x="120" y="194">c (Cam)</text><text x="14" y="26">world space (moving camera)</text><text x="186" y="160">θ</text><text x="250" y="126">jet</text><text x="400" y="52">game window (fixed, 300 × 200)</text><text x="400" y="218">(0, 0)</text><text x="580" y="218">(300, 0)</text><text x="582" y="128">jet′ = V·jet</text><text x="345" y="94">V = F⁻¹</text></g></svg>
+<h3>4. View transformation V = F⁻¹</h3>
+<p>On screen we have to draw whatever is <em>inside</em> the camera window. So we go the other way: we take every world point and bring it into the game window. The inverse of a product goes in reverse order, with every piece inverted:</p>
+<div class="f">\[V_{\vec c}(\theta)=F^{-1}=S\!\left(\tfrac1s\right)R(-\theta)\,T(-\vec c)\]
+\[\text{point on screen}=V\cdot\text{world point}=\tfrac1s\,R(-\theta)\,(\vec p-\vec c)\]</div>
+<p>Without scaling (s = 1), with \(\hat v_1=(\cos\theta,\sin\theta)\) and \(\hat v_2=(-\sin\theta,\cos\theta)\) the camera’s axes:</p>
+<div class="f">\[V=\begin{pmatrix}\cos\theta&\sin\theta&-\hat v_1\cdot\vec c\\-\sin\theta&\cos\theta&-\hat v_2\cdot\vec c\\0&0&1\end{pmatrix}\]
+The rows of \(R(-\theta)\) are exactly the camera’s axes, and the third column is \((-\hat v_1\cdot\vec c,\;-\hat v_2\cdot\vec c,\;1)\). That is question 10 of the theory demo.</div>
+<p class="btw"><strong>Careful:</strong> the third column is not −c₁ and −c₂, because the translation happens <em>before</em> the rotation: \(R(-\theta)T(-\vec c)\). The column becomes \(R(-\theta)(-\vec c)\), which is the dot products above. Only when θ = 0 is it exactly \((-c_1,-c_2)\).</p>
+<p><strong>Why the world seems to move the other way:</strong> if you move the camera right, V subtracts c from every point, so everything slides left on screen. Rotate the camera by +θ and the world on screen rotates by −θ.</p>
+<h3>5. Zoom</h3>
+<div class="f">s &lt; 1: camera window smaller than the game window → <b>zoom in</b>, objects look \(\tfrac1s\) times bigger.<br>s &gt; 1: camera window bigger → <b>zoom out</b>, you see more of the world and everything looks smaller.<br>An object of width w in the world has width \(w/s\) on screen.</div>
+<p class="btw"><strong>Trick:</strong> s is the size of the window in the world, not the “zoom power”. A smaller window means the same piece of world fills the whole screen, so you zoom in.</p>
+<h3>6. Everything together</h3>
+<div class="f">\[\text{on screen}=V\cdot E_1E_2\cdots E_n\cdot\text{blueprint}\]
+First the scene graph embeddings (lesson 11) take the object from its own space into the world, then V takes it from the world to the screen. In Unity, <code>Camera.worldToCameraMatrix</code> is V and <code>orthographicSize</code> is the zoom.</div>
+<h3>Exercises</h3>
+<p class="hint">Course convention: game window 300 × 200 with its corner at the origin, F = T(c)·R(θ)·S(s), V = F⁻¹. Answers to 5 decimals.</p>
+<div class="exs" data-l="l12"></div>
+<div class="gg"><strong>In GeoGebra:</strong> open <code>LINA-Theo13-ViewTransformation-(jet)DEMO.ggb</code> (in <code>06 GeoGebra demo files</code>). It has a slider θ, a slider <code>scale</code> and the point <code>Cam</code>, then<br><code>F_c={{scale cos(θ), -scale sin(θ), x(Cam)}, {scale sin(θ), scale cos(θ), y(Cam)}, {0,0,1}}</code><br><code>Rinv</code>, <code>Tinv</code>, <code>Sinv</code> (each inverted separately) and <code>V_c=Sinv*Rinv*Tinv</code>. The camera window is <code>ApplyMatrix(F_c, A)</code> on the game window’s corners, and the jet on screen is <code>ApplyMatrix(V_c, E)</code>. Move Cam and θ and watch jet′ move the other way.</div>
+</div></div></section>
 <section class="view lesson" id="mock"><div class="band"><div class="wrap">
 <h2>Mock exams</h2><p class="btw">The official <a href="#exam">demo exams (theory + lab) and this mock are in the exam simulator</a>, with a timer and grading.</p>
 <p>Do them timed and without notes, exactly like the exam: 80 minutes on paper, then 40 minutes in GeoGebra. Write every step, since a bare result earns no points.</p>
@@ -516,6 +577,7 @@ Planet: \(E_{\text{planet}}=R(\alpha)\,T(d,0)\) (orbiting). Moon: \(E_{\text{moo
 <div class="f"><h4>Dynamics</h4>ΣF = m·a · W = m·g · incline: F∥ = mg sin θ, N = mg cos θ · elevator: N = m(g ± a) · action = reaction</div>
 <div class="f"><h4>Matrices</h4>(m×n)(n×p) = m×p · (AB)ᵀ = BᵀAᵀ · (AB)⁻¹ = B⁻¹A⁻¹ · 2×2⁻¹ = (1/det)[[d, −b], [−c, a]] · det = 0 ⟺ singular</div>
 <div class="f"><h4>Transformations and scene graphs</h4>M = T·R·S (S is applied first) · analysis: t = column 3, sₓ = ‖col1‖, s_y = ‖col2‖, θ = atan2(m₂₁, m₁₁) · pivot T(P)R T(−P) · orbit R T(P) · world = E₁E₂…Eₙ</div>
+<div class="f"><h4>View transformation</h4>Pipeline: application → geometry (3D, vertices: view, vertex shader, lighting, projection, clipping) → rasterizer (2D, pixels: depth test, textures, pixel shading) → display<br>\(F=T(\vec c)R(\theta)S(s)\) · \(V=F^{-1}=S(\tfrac1s)R(-\theta)T(-\vec c)\) · screen \(=\tfrac1s R(-\theta)(\vec p-\vec c)\) · column 3 of V (s = 1): \((-\hat v_1\cdot\vec c,-\hat v_2\cdot\vec c)\) · s &lt; 1 zoom in · perspective \(x'=dx/z\)</div>
 </div>
 </div></div></section>
 

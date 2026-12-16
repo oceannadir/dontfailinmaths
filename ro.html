@@ -12,9 +12,9 @@
 <script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
 </head>
 <body>
-<nav class="top" aria-label="Sections"><div class="scroll" id="nav"><a class="brand" href="#start">dontfail<i>inmaths</i></a><a href="#studio">Studio</a><a href="#quiz">Test rapid</a><a href="#exam">Simulare examen</a><a href="#setup">GeoGebra</a><a href="#plan">Plan</a><a href="#l0">0 Aritmetică</a><a href="#l1">1 Triunghiuri</a><a href="#l2">2 Cercul unitate</a><a href="#l3">3 Funcții</a><a href="#l4">4 Vectori</a><a href="#l5">5 Cinematică</a><a href="#l6">6 Dot product</a><a href="#l7">7 Cross product</a><a href="#l8">8 Dinamică</a><a href="#l9">9 Matrici</a><a href="#l10">10 Transformări</a><a href="#l11">11 Scene graphs</a><a href="#mock">Mock exams</a><a href="#formule">Formule</a></div></nav>
+<nav class="top" aria-label="Sections"><div class="scroll" id="nav"><a class="brand" href="#start">dontfail<i>inmaths</i></a><a href="#studio">Studio</a><a href="#quiz">Test rapid</a><a href="#exam">Simulare examen</a><a href="#setup">GeoGebra</a><a href="#plan">Plan</a><a href="#l0">0 Aritmetică</a><a href="#l1">1 Triunghiuri</a><a href="#l2">2 Cercul unitate</a><a href="#l3">3 Funcții</a><a href="#l4">4 Vectori</a><a href="#l5">5 Cinematică</a><a href="#l6">6 Dot product</a><a href="#l7">7 Cross product</a><a href="#l8">8 Dinamică</a><a href="#l9">9 Matrici</a><a href="#l10">10 Transformări</a><a href="#l11">11 Scene graphs</a><a href="#l12">12 View</a><a href="#mock">Mock exams</a><a href="#formule">Formule</a></div></nav>
 <section class="view" id="start">
-<div class="marq" aria-hidden="true"><span>★ bun venit pe dontfailinmaths ★ examenul e pe 15 ianuarie ★ nou: tot Studio-ul e gata, 31 de tickete ★ rezolvă, bifează, livrează ★ fără calculator la partea pe hârtie!!! ★ ★ bun venit pe dontfailinmaths ★ examenul e pe 15 ianuarie ★ nou: tot Studio-ul e gata, 31 de tickete ★ rezolvă, bifează, livrează ★ fără calculator la partea pe hârtie!!! ★ </span></div>
+<div class="marq" aria-hidden="true"><span>★ bun venit pe dontfailinmaths ★ examenul e pe 15 ianuarie ★ nou: simulare de examen + capitolul 12, 34 de tickete ★ rezolvă, bifează, livrează ★ fără calculator la partea pe hârtie!!! ★ ★ bun venit pe dontfailinmaths ★ examenul e pe 15 ianuarie ★ nou: simulare de examen + capitolul 12, 34 de tickete ★ rezolvă, bifează, livrează ★ fără calculator la partea pe hârtie!!! ★ </span></div>
 <div class="band hero"><div class="wrap herogrid">
 <div>
 <p class="eyebrow">al doilea creier · linear algebra</p>
@@ -494,6 +494,67 @@ Planetă: \(E_{\text{planet}}=R(\alpha)\,T(d,0)\) (orbiting). Lună: \(E_{\text{
 <div class="exs" data-l="l11"></div>
 <div class="gg"><strong>În GeoGebra:</strong> deschide demo-urile <code>LINA-Theo12-Scenegraphs-(bone structure) / (jet) / (solar system).ggb</code> și uită-te în Algebra view cum sunt definite matricile E și T, apoi refă-le. Fă slider-e pentru unghiuri (α, β): asta se cere explicit („organize angular sliders”).</div>
 </div></div></section>
+<section class="view lesson" id="l12"><div class="band"><div class="wrap">
+<h2>12 · View transformation</h2>
+<p class="meta">Week13 · Animation Maths §16.1–16.5 · e pe examen: teorie (pipeline) + calcul (camera și view)</p>
+<ul class="obj" data-l="l12">
+<li>Înțeleg conceptul de rendering pipeline</li>
+<li>Știu cele patru etape ale pipeline-ului: application, geometry, rasterizer, display</li>
+<li>Explic etapa 3D geometry</li>
+<li>Înțeleg frustum-ul și transformarea de perspectivă</li>
+<li>Explic etapa 2D rasterizer</li>
+<li>Construiesc camera transformation F</li>
+<li>Calculez view transformation V pornind de la camera transformation</li>
+<li>Înțeleg view operator-ul: de la camera window (mobil) la game window (fix)</li>
+<li>Stăpânesc camera cu zoom și view transformation-ul ei</li>
+</ul><p class="btw">Ăsta e ultimul capitol și e jumătate teorie de grilă (pipeline-ul), jumătate o singură idee: V e inversa camerei. Dacă știi F, știi tot.</p>
+<h3>1. Rendering pipeline</h3>
+<p><strong>Ideea:</strong> ca să apară un frame pe ecran, datele trec printr-o bandă de producție cu patru etape. Fiecare primește rezultatul celei de dinainte.</p>
+<div class="f"><b>Application</b> (CPU) → <b>Geometry</b> (3D, pe vârfuri) → <b>Rasterizer</b> (2D, pe pixeli) → <b>Display</b> (ecranul)</div>
+<ul>
+<li><b>Application</b>: codul jocului, pe CPU. Input, logica jocului, fizica, coliziunile, animația. La final trimite geometria (vârfuri, triunghiuri) mai departe.</li>
+<li><b>Geometry</b> (3D, lucrează cu <em>vârfuri</em>): model → world (embedding-urile din scene graph), <strong>view transformation</strong>, vertex shader și lighting per vârf, <strong>proiecția</strong> (frustum → perspectivă), clipping (tai ce iese din frustum), screen mapping (coordonate de ecran).</li>
+<li><b>Rasterizer</b> (2D, lucrează cu <em>pixeli</em>): triangle setup și traversal (ce pixeli acoperă triunghiul), pixel shading și texturare, <strong>depth testing</strong> (z-buffer: cine e mai în față), blending.</li>
+<li><b>Display</b>: frame buffer-ul ajunge pe monitor (double buffering, ca să nu vezi frame-ul pe jumătate desenat).</li>
+</ul>
+<p class="btw"><strong>Truc pentru grilă:</strong> întreabă-te dacă pasul lucrează cu <em>vârfuri sau coordonate 3D</em> (atunci e geometry: view transformation, vertex shader, lighting, proiecție, clipping) sau cu <em>pixeli</em> (atunci e rasterizer: depth testing, texturare, pixel shading, blending). În demo-ul de teorie, la Q20, „depth testing” e răspunsul pentru rasterizer.</p>
+<h3>2. Frustum și perspectivă</h3>
+<p>Camera 3D vede doar ce e în <strong>frustum</strong>: o piramidă cu vârful tăiat, între <em>near plane</em> și <em>far plane</em>. Tot ce e în afară se taie la clipping.</p>
+<p><strong>Perspectiva</strong> proiectează fiecare punct pe un plan de proiecție aflat la distanța d de cameră. Din triunghiuri asemenea:</p>
+<div class="f">\[x'=\frac{d\,x}{z}\qquad y'=\frac{d\,y}{z}\]
+Cu cât z e mai mare (obiectul mai departe), cu atât apare mai mic. Proiecția ortografică (fără perspectivă) doar ignoră z: \((x,y,z)\mapsto(x,y)\).</div>
+<h3>3. Camera transformation F</h3>
+<p>Jucătorul se uită mereu la <strong>game window</strong>, un dreptunghi fix în origine (de exemplu 300 × 200). În lume, camera are un <strong>camera window</strong> de aceeași formă, pe care îl mutăm, îl rotim și îl scalăm. Camera transformation F duce game window-ul în camera window, cu TRS-ul obișnuit:</p>
+<div class="f">\[F_{\vec c}(\theta)=T(\vec c)\,R(\theta)\,S(s)=\begin{pmatrix}s\cos\theta&-s\sin\theta&c_1\\s\sin\theta&s\cos\theta&c_2\\0&0&1\end{pmatrix}\]
+Colțurile camera window-ului în lume sunt F aplicat colțurilor game window-ului: \(A'=F\,(0,0,1)^T=\vec c\), \(B'=F\,(300,0,1)^T\) etc.</div>
+<svg viewBox="0 0 640 250" class="efig" style="max-width:640px" role="img" aria-label="camera window in the world and the game window">
+<g fill="none" stroke="currentColor" stroke-width="1"><rect x="10" y="10" width="330" height="230" stroke-dasharray="2 4"/><line x1="30" y1="225" x2="330" y2="225"/><line x1="30" y1="225" x2="30" y2="20"/>
+<g transform="translate(150 175) rotate(-20)"><rect x="0" y="-80" width="120" height="80" stroke-width="2" stroke-dasharray="7 4"/></g>
+<path d="M226 128 l22 10 l-22 10 z" stroke-width="2"/>
+<rect x="400" y="60" width="210" height="140" stroke-width="2"/>
+<path d="M545 118 l32 14 l-32 14 z" stroke-width="2"/>
+<path d="M345 120 C 370 100, 380 100, 395 110" stroke-width="1.5"/><path d="M395 110 l-9 -1 l4 8 z" fill="currentColor"/></g>
+<g fill="currentColor" font-size="13"><circle cx="150" cy="175" r="3.5"/><text x="120" y="194">c (Cam)</text><text x="14" y="26">world space (moving camera)</text><text x="186" y="160">θ</text><text x="250" y="126">jet</text><text x="400" y="52">game window (fixed, 300 × 200)</text><text x="400" y="218">(0, 0)</text><text x="580" y="218">(300, 0)</text><text x="582" y="128">jet′ = V·jet</text><text x="345" y="94">V = F⁻¹</text></g></svg>
+<h3>4. View transformation V = F⁻¹</h3>
+<p>Pe ecran trebuie să desenăm ce se află <em>în</em> camera window. Deci facem drumul invers: luăm fiecare punct din lume și îl ducem în game window. Inversa unui produs se ia în ordine inversă, cu fiecare piesă inversată:</p>
+<div class="f">\[V_{\vec c}(\theta)=F^{-1}=S\!\left(\tfrac1s\right)R(-\theta)\,T(-\vec c)\]
+\[\text{punct pe ecran}=V\cdot\text{punct în lume}=\tfrac1s\,R(-\theta)\,(\vec p-\vec c)\]</div>
+<p>Fără scalare (s = 1), cu \(\hat v_1=(\cos\theta,\sin\theta)\) și \(\hat v_2=(-\sin\theta,\cos\theta)\) axele camerei:</p>
+<div class="f">\[V=\begin{pmatrix}\cos\theta&\sin\theta&-\hat v_1\cdot\vec c\\-\sin\theta&\cos\theta&-\hat v_2\cdot\vec c\\0&0&1\end{pmatrix}\]
+Rândurile lui \(R(-\theta)\) sunt chiar axele camerei, iar a treia coloană e \((-\hat v_1\cdot\vec c,\;-\hat v_2\cdot\vec c,\;1)\). Asta e întrebarea 10 din demo-ul de teorie.</div>
+<p class="btw"><strong>Atenție:</strong> a treia coloană nu e −c₁ și −c₂, pentru că translația se face <em>înainte</em> de rotație: \(R(-\theta)T(-\vec c)\). Coloana devine \(R(-\theta)(-\vec c)\), adică produsele scalare de mai sus. Doar când θ = 0 iese exact \((-c_1,-c_2)\).</p>
+<p class="btw"><strong>De ce pare că lumea se mișcă invers:</strong> dacă muți camera la dreapta, V scade c din fiecare punct, deci totul alunecă pe ecran la stânga. Dacă rotești camera cu +θ, lumea pe ecran se rotește cu −θ.</p>
+<h3>5. Zoom</h3>
+<div class="f">s &lt; 1: camera window mai mic decât game window-ul → <b>zoom in</b>, obiectele apar de \(\tfrac1s\) ori mai mari.<br>s &gt; 1: camera window mai mare → <b>zoom out</b>, vezi mai mult din lume, totul apare mai mic.<br>Un obiect de lățime w în lume are pe ecran lățimea \(w/s\).</div>
+<p class="btw"><strong>Truc:</strong> s e mărimea ferestrei din lume, nu „puterea zoom-ului”. Fereastră mai mică înseamnă că aceeași bucată de lume umple tot ecranul, deci zoom in.</p>
+<h3>6. Totul împreună</h3>
+<div class="f">\[\text{pe ecran}=V\cdot E_1E_2\cdots E_n\cdot\text{blueprint}\]
+Întâi embedding-urile din scene graph (lecția 11) duc obiectul din spațiul lui în lume, apoi V îl duce din lume pe ecran. În Unity, <code>Camera.worldToCameraMatrix</code> e V, iar <code>orthographicSize</code> e zoom-ul.</div>
+<h3>Exercises</h3>
+<p class="hint">Convenția cursului: game window 300 × 200 cu colțul în origine, F = T(c)·R(θ)·S(s), V = F⁻¹. Răspunsurile la 5 zecimale.</p>
+<div class="exs" data-l="l12"></div>
+<div class="gg"><strong>În GeoGebra:</strong> deschide <code>LINA-Theo13-ViewTransformation-(jet)DEMO.ggb</code> (în <code>06 GeoGebra demo files</code>). Are un slider θ, un slider <code>scale</code> și punctul <code>Cam</code>, apoi<br><code>F_c={{scale cos(θ), -scale sin(θ), x(Cam)}, {scale sin(θ), scale cos(θ), y(Cam)}, {0,0,1}}</code><br><code>Rinv</code>, <code>Tinv</code>, <code>Sinv</code> (fiecare inversat separat) și <code>V_c=Sinv*Rinv*Tinv</code>. Camera window e <code>ApplyMatrix(F_c, A)</code> pe colțurile game window-ului, iar jet-ul de pe ecran e <code>ApplyMatrix(V_c, E)</code>. Mișcă Cam și θ și urmărește cum jet′ se mișcă invers.</div>
+</div></div></section>
 <section class="view lesson" id="mock"><div class="band"><div class="wrap">
 <h2>Mock exams</h2><p class="btw">Examenele <a href="#exam">demo oficiale (teorie + lab) și mock-ul ăsta sunt în simularea de examen</a>, cu cronometru și notare.</p>
 <p>Fă-le cronometrat și fără notițe, exact ca la examen: 80 de minute pe hârtie, apoi 40 de minute în GeoGebra. Scrie toți pașii, pentru că rezultatul singur nu ia puncte.</p>
@@ -517,6 +578,7 @@ Planetă: \(E_{\text{planet}}=R(\alpha)\,T(d,0)\) (orbiting). Lună: \(E_{\text{
 <div class="f"><h4>Dinamică</h4>ΣF = m·a · W = m·g · plan înclinat: F∥ = mg sin θ, N = mg cos θ · lift: N = m(g ± a) · acțiune = reacțiune</div>
 <div class="f"><h4>Matrici</h4>(m×n)(n×p) = m×p · (AB)ᵀ = BᵀAᵀ · (AB)⁻¹ = B⁻¹A⁻¹ · 2×2⁻¹ = (1/det)[[d, −b], [−c, a]] · det = 0 ⟺ singulară</div>
 <div class="f"><h4>Transformări și scene graphs</h4>M = T·R·S (S se aplică primul) · analiză: t = coloana 3, sₓ = ‖col1‖, s_y = ‖col2‖, θ = atan2(m₂₁, m₁₁) · pivot T(P)R T(−P) · orbit R T(P) · world = E₁E₂…Eₙ</div>
+<div class="f"><h4>View transformation</h4>Pipeline: application → geometry (3D, vârfuri: view, vertex shader, lighting, proiecție, clipping) → rasterizer (2D, pixeli: depth test, texturi, pixel shading) → display<br>\(F=T(\vec c)R(\theta)S(s)\) · \(V=F^{-1}=S(\tfrac1s)R(-\theta)T(-\vec c)\) · ecran \(=\tfrac1s R(-\theta)(\vec p-\vec c)\) · col. 3 a lui V (s = 1): \((-\hat v_1\cdot\vec c,-\hat v_2\cdot\vec c)\) · s &lt; 1 zoom in · perspectivă \(x'=dx/z\)</div>
 </div>
 </div></div></section>
 
