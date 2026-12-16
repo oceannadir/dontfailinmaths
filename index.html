@@ -12,7 +12,7 @@
 <script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
 </head>
 <body>
-<nav class="top" aria-label="Sections"><div class="scroll" id="nav"><a class="brand" href="#start">dontfail<i>inmaths</i></a><a href="#studio">Studio</a><a href="#quiz">Quick check</a><a href="#setup">GeoGebra</a><a href="#plan">Plan</a><a href="#l0">0 Arithmetic</a><a href="#l1">1 Triangles</a><a href="#l2">2 Unit circle</a><a href="#l3">3 Functions</a><a href="#l4">4 Vectors</a><a href="#l5">5 Kinematics</a><a href="#l6">6 Dot product</a><a href="#l7">7 Cross product</a><a href="#l8">8 Dynamics</a><a href="#l9">9 Matrices</a><a href="#l10">10 Transformations</a><a href="#l11">11 Scene graphs</a><a href="#mock">Mock exams</a><a href="#formule">Formulas</a></div></nav>
+<nav class="top" aria-label="Sections"><div class="scroll" id="nav"><a class="brand" href="#start">dontfail<i>inmaths</i></a><a href="#studio">Studio</a><a href="#quiz">Quick check</a><a href="#exam">Exam simulator</a><a href="#setup">GeoGebra</a><a href="#plan">Plan</a><a href="#l0">0 Arithmetic</a><a href="#l1">1 Triangles</a><a href="#l2">2 Unit circle</a><a href="#l3">3 Functions</a><a href="#l4">4 Vectors</a><a href="#l5">5 Kinematics</a><a href="#l6">6 Dot product</a><a href="#l7">7 Cross product</a><a href="#l8">8 Dynamics</a><a href="#l9">9 Matrices</a><a href="#l10">10 Transformations</a><a href="#l11">11 Scene graphs</a><a href="#mock">Mock exams</a><a href="#formule">Formulas</a></div></nav>
 <section class="view" id="start">
 <div class="marq" aria-hidden="true"><span>★ welcome to dontfailinmaths ★ the exam is on 15 january ★ new: the whole Studio is done, 31 tickets ★ solve stuff, tick stuff, ship stuff ★ no calculator on the paper part!!! ★ ★ welcome to dontfailinmaths ★ the exam is on 15 january ★ new: the whole Studio is done, 31 tickets ★ solve stuff, tick stuff, ship stuff ★ no calculator on the paper part!!! ★ </span></div>
 <div class="band hero"><div class="wrap herogrid">
@@ -62,6 +62,11 @@
 <h2>Quick check</h2>
 <p>See where you stand before the exam. Pick the chapters, get short questions with fresh numbers every time, and find out exactly which chapter still needs work. Your level is saved on this device.</p>
 <div id="quizbox"></div>
+</div></div></section>
+<section class="view lesson" id="exam"><div class="band"><div class="wrap">
+<h2>Exam simulator</h2>
+<p>The official demo exams from LEHO (module “WeekEX Final Exam Info”) and the Lab08 mock, with a timer. Multiple choice is graded automatically with the official grading. For the “solved by steps” problems you write your steps, then press <b>📋 Copy for Claude</b> and paste the text into the chat: I grade them point by point, like the exam. Answers are saved on this device, so you can close it and continue.</p>
+<div id="exambox"></div>
 </div></div></section>
 
 <section class="view lesson" id="setup"><div class="band"><div class="wrap">
@@ -489,7 +494,7 @@ Planet: \(E_{\text{planet}}=R(\alpha)\,T(d,0)\) (orbiting). Moon: \(E_{\text{moo
 <div class="gg"><strong>In GeoGebra:</strong> open the demos <code>LINA-Theo12-Scenegraphs-(bone structure) / (jet) / (solar system).ggb</code> and look in the Algebra view at how the E and T matrices are defined, then rebuild them. Make sliders for the angles (α, β): that is asked explicitly (“organize angular sliders”).</div>
 </div></div></section>
 <section class="view lesson" id="mock"><div class="band"><div class="wrap">
-<h2>Mock exams</h2>
+<h2>Mock exams</h2><p class="btw">The official <a href="#exam">demo exams (theory + lab) and this mock are in the exam simulator</a>, with a timer and grading.</p>
 <p>Do them timed and without notes, exactly like the exam: 80 minutes on paper, then 40 minutes in GeoGebra. Write every step, since a bare result earns no points.</p>
 <ul class="obj" data-l="mock"><li>I did the official mock exam (Lab08), timed</li><li>I did Practice exam 2 (below), timed</li><li>I redid everything I got wrong</li></ul><p class="btw">Do the mock on paper, with a timer, before you look at the solutions. Otherwise you are lying to your brain that you know it.</p>
 <h3>The official mock (Lab08)</h3>

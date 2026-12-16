@@ -286,3 +286,16 @@ svg.trifig text{paint-order:stroke;stroke:var(--pg);stroke-width:4px;stroke-line
 .qmc{display:grid;gap:6px;margin:8px 0}.qmc label{font-size:19px;cursor:pointer;display:flex;gap:8px;align-items:center}
 .qsol{padding:8px 12px;margin-top:8px;border:2px solid}.qsol.ok{background:var(--okbg);border-color:var(--green)}.qsol.no{background:var(--badbg);border-color:var(--red)}
 .qrev{border-left:6px solid var(--red);padding:6px 10px;margin:8px 0;background:var(--fbx)}.qrev.ok{border-color:var(--green)}
+
+/* exam simulator */
+#exam{--lb:var(--brick);--lt:#FFFF00}
+.examhead{position:sticky;top:0;z-index:5;display:flex;gap:14px;align-items:center;flex-wrap:wrap;background:var(--yel);color:#000;border:2px outset #ccc;padding:6px 12px;margin-bottom:10px;font:16px var(--fa)}
+.examhead #etimer{font:700 18px var(--fm)}.examhead .elow{color:#CC0000}
+.eq{background:var(--box);border:2px outset #ccc;padding:10px 14px;margin:10px 0;max-width:900px}
+.eq.etext{background:var(--fbx);border-style:solid;border-width:1px}
+.einp:not(textarea){min-height:30px;padding:3px 6px;border:2px solid;border-color:#808080 #dfdfdf #dfdfdf #808080;background:var(--box);color:var(--tx);font:17px var(--fa);margin-top:6px;width:min(100%,420px)}
+.etxt{width:100%;min-height:150px;padding:8px;border:2px solid;border-color:#808080 #dfdfdf #dfdfdf #808080;background:var(--box);color:var(--tx);font:15px/1.5 var(--fm);margin-top:6px}
+#eout{min-height:220px}
+.epts{font:700 14px var(--fc);color:var(--mag)}
+.efig{display:block;max-width:420px;width:100%;margin:8px 0;color:var(--tx)}
+.etree{font:14px/1.35 var(--fm);background:var(--fbx);border:1px dashed #999;padding:8px;display:inline-block;margin:8px 0}

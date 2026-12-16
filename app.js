@@ -1481,6 +1481,164 @@ function masterTable(fs){return'<table class="qtab"><tr><th>'+L('Formula','Formu
 window.__quiz={cur:()=>Q,m:()=>MQ};home();addEventListener('load',()=>qm(QB));
 }}
 
+/* ================= EXAM SIMULATOR: official demo exams + Lab08 mock, with "copy for Claude" ================= */
+{const EB=$('exambox');if(EB){
+const em=e=>{try{renderMathInElement(e,{delimiters:[{left:'\\[',right:'\\]',display:true},{left:'\\(',right:'\\)',display:false}],throwOnError:false})}catch(_){}};
+const esc=s=>String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;');
+const nz=s=>String(s||'').toLowerCase().replace(/\s+/g,'').replace(/[·*×]/g,'').replace(/→|⃗|vec|\\/g,'');
+const num=(s)=>{const v=evalx(String(s||'').replace(/,(?=\d)/g,'.'));return isFinite(v)?v:NaN};
+const near5=(s,a)=>{const v=num(s);return isFinite(v)&&Math.abs(v-a)<=6e-6+Math.abs(a)*1e-9};
+const GA=[0,0.8,1.6,2.4,3.2,4.0,4.8,5.6,7.0,8.4,10];
+/* ---------- small redrawn figures ---------- */
+const FIG={
+st:`<svg viewBox="0 0 420 220" class="efig"><g fill="none" stroke="currentColor"><line x1="40" y1="150" x2="410" y2="150"/><line x1="60" y1="10" x2="60" y2="205"/><polyline points="60,190 108,190 124,50 172,50" stroke-width="2"/><polyline points="172,50 332,130" stroke-width="2" stroke-dasharray="6 5"/></g><g fill="currentColor" font-size="13"><circle cx="108" cy="190" r="3"/><circle cx="124" cy="50" r="3"/><circle cx="172" cy="50" r="3"/><circle cx="332" cy="130" r="3"/><text x="4" y="54">S_B = 5</text><text x="4" y="134">S_C = 1</text><text x="4" y="194">S_A = −2</text><text x="104" y="166">3</text><text x="122" y="166">4</text><text x="168" y="166">7</text><text x="324" y="166">17</text><text x="400" y="144">t</text><text x="64" y="18">s</text></g></svg>`,
+solar:`<pre class="etree">world space
+   │ E1        C1 ← S(3,3)
+planet local space
+   │ E2        C2 ← S(1,1)
+moon local space
+               C3 ← S(0.5,0.5)
+(C0 = unit circle blueprint)</pre>`,
+bone:`<pre class="etree">world space
+   │ E1
+bone1 local space ── B1 ← S(4,2)
+   │ E2
+bone2 local space ── B2 ← S(3,2)
+   │ E3
+bone3 local space ── B3 ← S(2,1)
+(B0 = diamond blueprint, width 2, height 1)</pre>`,
+proj:`<svg viewBox="0 0 420 200" class="efig"><g fill="none" stroke="currentColor"><line x1="20" y1="170" x2="410" y2="170"/><line x1="40" y1="10" x2="40" y2="190"/><path d="M40 170 Q 190 -40 340 170" stroke-width="2"/><line x1="40" y1="170" x2="90" y2="120" stroke-width="2"/></g><g fill="currentColor" font-size="13"><text x="92" y="118">v₀</text><text x="58" y="162">θ</text><text x="186" y="58">T</text><text x="400" y="164">x</text><text x="46" y="18">y</text><text x="330" y="188">x_R</text></g></svg>`,
+boat:`<svg viewBox="0 0 440 130" class="efig"><g fill="none" stroke="currentColor"><path d="M10 100 Q 120 95 220 100 T 430 100"/><path d="M60 98 L330 98 L350 84 L60 84 Z"/><rect x="180" y="60" width="40" height="24"/><line x1="200" y1="66" x2="370" y2="100" stroke-dasharray="5 4"/></g><g fill="currentColor" font-size="12"><circle cx="200" cy="66" r="3"/><text x="150" y="56">captain's eye (midpoint, 6.54 m)</text><text x="340" y="122">blind area</text><text x="60" y="122">30 m boat</text></g></svg>`,
+tank:`<svg viewBox="-5 -6.5 18 13" class="efig" style="max-width:460px"><g stroke="currentColor" stroke-width=".04" fill="none" opacity=".35">${Array.from({length:18},(_,i)=>`<line x1="${i-5}" y1="-6.5" x2="${i-5}" y2="6.5"/>`).join('')}${Array.from({length:13},(_,i)=>`<line x1="-5" y1="${i-6.5}" x2="13" y2="${i-6.5}"/>`).join('')}</g><g stroke="currentColor" fill="none" stroke-width=".07"><line x1="-5" y1="0" x2="13" y2="0"/><line x1="0" y1="-6.5" x2="0" y2="6.5"/><path d="M9 0 A9 9 0 0 0 4.5 -7.79" stroke-dasharray=".3 .2"/><rect x="-1" y="-2" width="2" height="4" fill="rgba(128,128,128,.25)"/><rect x="8" y="-2" width="2" height="4" fill="rgba(128,128,128,.25)"/><rect x="8" y="-1" width="2" height="2" fill="currentColor"/><rect x="8.75" y="1" width="0.5" height="3" fill="currentColor"/></g><g fill="currentColor" font-size=".6"><text x="-1.6" y="-2.1">L</text><text x="1" y="-2.1">A</text><text x="1" y="2.6">G</text><text x="-1.6" y="2.6">D</text><text x="-.9" y=".7">B₀</text><text x="7.4" y="-2.1">L'</text><text x="10.1" y="-1">A''</text><text x="9.4" y="4.3">barrel</text><text x="10.2" y=".4">turret</text><text x="11" y="5">time = 0</text></g></svg>`
+};
+/* ---------- the exams ---------- */
+const EXAMS=[
+{id:'theo',title:L('Examen TEORIE · demo oficial (Series 2ZT)','THEORY exam · official demo (Series 2ZT)'),mins:60,kind:'theory',
+ intro:L('Fără calculator, fără notițe, 1 oră. 10 întrebări-țintă (răspuns scurt) + 10 grilă. Notare oficială: răspunsurile corecte se transformă în notă după tabelul din examen (1→0.8 … 7→5.6, 8→7, 9→8.4, 10→10), separat pe cele două părți.','No calculator, no notes, 1 hour. 10 target questions (short answer) + 10 multiple choice. Official grading: correct answers turn into a grade through the exam’s table (1→0.8 … 7→5.6, 8→7, 9→8.4, 10→10), per part.'),
+ items:[
+ {h:L('Întrebări-țintă (răspuns scurt)','Target questions (short answer)')},
+ {t:'short',n:1,q:'The sum of two obtuse angles exceeds the elementary period (Yes/No)?',ans:'N (No)',ck:s=>/^(n|no|nu)$/i.test(nz(s))},
+ {t:'short',n:2,q:'Determine \\(\\arcsin\\!\\left(-\\frac{\\sqrt2}{2}\\right)\\) in radian.',ans:'−π/4',ck:s=>Math.abs(num(s)+Math.PI/4)<1e-4},
+ {t:'short',n:3,q:'Complete this so-called ‘Point-to-Vector’ formula \\(\\overrightarrow{KM}=\\ldots\\)?',ans:'m⃗ − k⃗ (M − K)',ck:s=>/^(o?m)-(o?k)$/.test(nz(s).replace(/[()]/g,''))},
+ {t:'short',n:4,q:'Determine the constant velocity (in m/s) between second 3 and second 4 from the graph (both axes in SI units).'+FIG.st,ans:'+7',ck:s=>Math.abs(num(String(s).replace(/m\/s/,''))-7)<1e-6},
+ {t:'short',n:5,q:'Which object type does the dot product of two vector objects return (SCALAR or VECTOR)?',ans:'SCALAR',ck:s=>/scalar|scalair/.test(nz(s))},
+ {t:'short',n:6,q:'When a cross product \\(\\vec a\\times\\vec b\\) equals the zero vector, which angle (in degrees) do \\(\\vec a\\) and \\(\\vec b\\) mutually subtend?',ans:'0°, 180°',ck:s=>{const z=nz(s);return/(^|[^0-9])0/.test(z)&&/180/.test(z)}},
+ {t:'short',n:7,q:'When a matrix and its transpose matrix are of the same size, they must be square sized (Yes/No)?',ans:'Y (Yes)',ck:s=>/^(y|yes|da)$/i.test(nz(s))},
+ {t:'short',n:8,q:'Given the TRS-composite action matrix \\(A=\\begin{pmatrix}a&b&c\\\\k&l&m\\\\0&0&1\\end{pmatrix}\\), answer the expression which determines the vertical scale factor \\(s_y\\).',ans:'s_y = √(b² + l²)',ck:s=>{const z=nz(s).replace(/s_?y=/,'').replace(/√/g,'sqrt').replace(/²/g,'^2');return/^sqrt\((b\^2\+l\^2|l\^2\+b\^2)\)$/.test(z)}},
+ {t:'short',n:9,q:'Given the object tree of this solar system, answer the scale-free product matrix (for instance as T2·R1·R2, without any S) of the local embedding in the planet local space of the moon local space.'+FIG.solar,ans:'E2 = R2 · T2',ck:s=>nz(s).replace(/^e2=/,'')==='r2t2'},
+ {t:'short',n:10,q:'Given the camera transformation \\(F_{\\vec c}(\\theta)=\\begin{pmatrix}s_x\\cos\\theta&-s_y\\sin\\theta&c_1\\\\s_x\\sin\\theta&s_y\\cos\\theta&c_2\\\\0&0&1\\end{pmatrix}\\) without scaling (\\(s_x=s_y=1\\)), return from its view transformation \\(V_{\\vec c}(\\theta)\\) only the third column.',ans:'(−v̂₁·c⃗, −v̂₂·c⃗, 1) where v̂₁, v̂₂ are the camera’s axis unit vectors',ck:null},
+ {h:L('Grilă (multiple choice)','Multiple choice')},
+ {t:'mc',n:11,q:'Which single statement is false for angles \\(\\alpha\\neq k(90^\\circ)\\), \\(k\\in\\mathbb Z\\)?',o:['\\(\\cot(-\\alpha)\\tan\\alpha=1\\)','\\((\\sin(-\\alpha))^2+(\\cos\\alpha)^2=1\\)','\\(\\cot(-\\alpha)=\\frac{1}{\\tan(-\\alpha)}\\)','\\(\\cos(-\\alpha)=\\cos\\alpha\\)'],a:0},
+ {t:'mc',n:12,q:'Select the one true domain in \\(\\mathbb R\\) of the function \\(\\arctan(x)\\).',o:['\\([-1,1]\\)','\\(]-1,1[\\)','\\([-\\frac\\pi2,\\frac\\pi2]\\)','\\(]-\\frac\\pi2,\\frac\\pi2[\\)','none of these'],a:4},
+ {t:'mc',n:13,q:'Which one is true? Base vectors are ‘linearly independent’ means:',o:['they have a linear combination which equals the zero vector','their lengths are mutually different','none of them can be a linear combination of the remaining ones','they provide a linear combination to create any requested vector in their space','none of these'],a:2},
+ {t:'mc',n:14,q:'Given this vector scheme of the projectile motion (launch from the origin at speed v₀ and angle θ), select its single correct location vector:'+FIG.proj,o:['\\(\\vec s=\\begin{pmatrix}(v_0\\cos\\theta)t\\\\0\\\\(v_0\\sin\\theta)t+\\frac12(-9.81)t^2\\end{pmatrix}\\)','\\(\\vec s=\\begin{pmatrix}v_0\\cos(\\theta t)\\\\v_0\\sin(\\theta t)+\\frac12(-9.81)t^2\\\\0\\end{pmatrix}\\)','\\(\\vec s=\\begin{pmatrix}(v_0\\cos\\theta)t\\\\(v_0\\sin\\theta)t+\\frac12(-9.81)t^2\\\\0\\end{pmatrix}\\)','\\(\\vec s=\\begin{pmatrix}(v_0\\cos\\theta)t\\\\(v_0\\sin\\theta)t-\\frac12(-9.81)t^2\\\\0\\end{pmatrix}\\)'],a:2},
+ {t:'mc',n:15,q:'When a dot product gets negative, we conclude its corresponding subtended angle gets',o:['zero','acute','right','obtuse','none of these'],a:3},
+ {t:'mc',n:16,q:'The cross product of a vector with itself returns',o:['the zero vector','the vector itself','zero','none of these'],a:0},
+ {t:'mc',n:17,q:'Determine the only false statement about inverses, given \\(\\lambda\\in\\mathbb R\\setminus\\{0\\}\\), the identity \\(I\\) and invertible \\(A\\), \\(B\\):',o:['\\((A^{-1})^{-1}=A\\)','\\((\\lambda A)^{-1}=\\lambda^{-1}A\\)','\\((A\\cdot B)^{-1}=B^{-1}\\cdot A^{-1}\\)','\\(A\\cdot A^{-1}=I\\)'],a:1,lab:['1)','2)','3)','4)']},
+ {t:'mc',n:18,q:'Select the one action matrix which pivots an object at distance 5 (from the origin) and scales it horizontally by factor \\(s_x=5\\).',o:['\\(\\begin{pmatrix}\\cos\\theta&-\\sin\\theta&5\\\\\\sin\\theta&\\cos\\theta&0\\\\0&0&1\\end{pmatrix}\\)','\\(\\begin{pmatrix}\\cos\\theta&-\\sin\\theta&5\\\\\\sin\\theta&\\cos\\theta&5\\\\0&0&1\\end{pmatrix}\\)','\\(\\begin{pmatrix}5\\cos\\theta&-\\sin\\theta&5\\\\5\\sin\\theta&\\cos\\theta&0\\\\0&0&1\\end{pmatrix}\\)','none of these'],a:2},
+ {t:'mc',n:19,q:'Given the object tree of this moveable bone structure, answer the single correct product matrix to embed its bone B₃ in the bone₂ local space.'+FIG.bone,o:['\\(R_3\\cdot T_3\\)','\\(T_3\\cdot R_3\\)','\\(T_3\\cdot R_3\\cdot T_2\\cdot R_2\\)','\\(R_3\\cdot T_3\\cdot S_{(2,1)}\\)','\\(T_3\\cdot R_3\\cdot S_{(2,1)}\\)'],a:4},
+ {t:'mc',n:20,q:'Which single one of these belongs to the 2D rasterizer stage (of the rendering pipeline)?',o:['view transformation','lighting','depth testing','vertex shader'],a:2}
+]},
+{id:'lab',title:L('Examen LAB (GeoGebra) · demo oficial (Series 2ZT)','LAB exam (GeoGebra) · official demo (Series 2ZT)'),mins:120,kind:'lab',
+ intro:L('Până la 2 ore, cu GeoGebra Classic 6. Toate numerele cu 5 zecimale, rotunjite. Răspunsurile din căsuțe nu iau puncte fără pașii de calcul: scrie-i în căsuțele de strategie, apoi copiază totul pentru Claude.','Up to 2 hours, with GeoGebra Classic 6. All numbers with 5 decimals, rounded. Boxed answers score nothing without the calculation steps: write them in the strategy boxes, then copy everything for Claude.'),
+ items:[
+ {h:'TRIGONOMETRY · /6'},
+ {t:'text',q:'This tow boat is 30 m long and suffers a <b>blind area</b> in front of it, half of the boat’s length, measured over a still flat sea up to its nose (the prow). The captain’s steering house and his viewpoint are exactly in the midpoint of the boat’s length.<br>Tow boats can also be designed so that their blind area in front of the prow is minimal: underneath the new design for the same boat body (30 m), the blind area equals only 1/8 of the boat’s length, and the captain’s viewpoint too lies at 1/8 of the boat’s length from the prow.<br>The captain’s line of sight down to the front waters subtends the so-called <b>angle of depression</b> with the flat still sea. The captain’s eye remained in both of the above designs at an altitude of 6.54 m above the flat still sea.'+FIG.boat},
+ {t:'final',id:'boat',pts:1,q:'<b>Blind area: conclusive result.</b> Instead of horizontally shifting the steering house, the designer alternatively keeps it in its midpoint and increases the altitude of the captain’s eye, so the height of the steering house, to decrease the blind area. Answer the <i>difference</i> in altitude (m) required to go from the initial angle of depression (midpoint design) to the new angle of depression (1/8 design), but from such a midpoint-anchored altitude.',lab:'altitude difference =',a:9.81},
+ {t:'steps',id:'boatS',pts:5,q:'<b>Blind area: solution strategy.</b> Your intermediate reasoning and calculation steps towards your answer.'},
+ {h:'CROSS · /7'},
+ {t:'text',q:'This oblique pyramid has a triangular base ABC and an apex D with base vertices A(−2, 2, 1), B(−1.18051, −3.36123, 0), C(2.74849, −1.40761, 0) and apex D(0, 0, 6).'},
+ {t:'final',id:'area',pts:1,q:'<b>Oblique pyramid: area.</b> The area (no units) of the triangular base ABC, <i>obligatory</i> by making use of the cross product. Alternative workarounds not based on the cross product will not score.',lab:'area =',a:11.54304},
+ {t:'steps',id:'areaS',pts:2,q:'<b>Strategy to area.</b> Your intermediate reasoning and calculation steps, <i>obligatory</i> based on the cross product.'},
+ {t:'final',id:'height',pts:1,q:'<b>Oblique pyramid: height.</b> The height of this oblique pyramid, <i>obligatory</i> making use of the cross and the dot product.',lab:'height =',a:5.41848},
+ {t:'steps',id:'heightS',pts:3,q:'<b>Strategy to height</b> (include obligatory a sketch, describe it in words). Your steps, <i>obligatory</i> based on the cross and dot product.'},
+ {h:'SCENE GRAPHS · /7'},
+ {t:'text',q:'<b>Tank wars.</b> A tank patrolling a circular trajectory around its headquarters <i>keeps pointing</i> its turret with barrel towards the South. Namings are obligatory: the rectangular blueprint <b>B₀</b> with vertices L(−1, 2), A(1, 2), G(1, −2), D(−1, −2) scales uniformly by factor 1 to the driving <b>tank</b>; it scales non-uniformly by factor 0.5 to the hence square <b>turret</b>; and non-uniformly by factor 0.25 to the hence stretched <b>barrel</b>. The tank’s centroid rides in a circle around the headquarters in the origin. One round takes 30 minutes, anti-clockwise; the initial position of the tank’s centroid is (9, 0) at time 0. The pivot centroid of the turret is located in the tank’s centroid. The barrel is fixed immovably midway to the turret, as portrayed.'+FIG.tank},
+ {t:'steps',id:'tree',pts:1,q:'<b>Tank wars: object tree.</b> Tie up the tank-turret-barrel system as a layered scene graph (world space → …). Do not yet describe the matrices, just the tree.'},
+ {t:'final',id:'lx',pts:1,q:'<b>Left front.</b> The x-coordinate of the tank’s left front vertex L′ at time = 16 minutes.',lab:'x_L′ =',a:-7.40936},
+ {t:'steps',id:'lxS',pts:2,q:'<b>Strategy to left front.</b> Your intermediate embedding transformations Eᵢ used to compute x_L′.'},
+ {t:'final',id:'ax',pts:1,q:'<b>Turret.</b> The x-coordinate of the turret’s vertex A″ at time = 17 minutes.',lab:'x_A″ =',a:-7.22191},
+ {t:'steps',id:'axS',pts:2,q:'<b>Strategy to turret.</b> Your intermediate embedding transformations Eᵢ used to compute x_A″.'}
+]},
+{id:'lab08',title:L('Mock Lab08 (Q1Q2 pe hârtie + Q3 GeoGebra)','Mock Lab08 (Q1Q2 on paper + Q3 GeoGebra)'),mins:120,kind:'lab',
+ intro:L('Q1 și Q2 fără calculator (80 min), Q3 cu GeoGebra (40 min), 5 zecimale. Scrie pașii exact cum i-ai scrie pe foaie.','Q1 and Q2 without a calculator (80 min), Q3 with GeoGebra (40 min), 5 decimals. Write your steps exactly as you would on paper.'),
+ items:[
+ {h:'Q1 · Baltimore’s meteo · /6'},
+ {t:'text',q:'Average monthly temperatures (°F) for Baltimore behave sinusoidally. The months run horizontally from x = 1 (January, 32 °F, the minimum) up to 13; the maximum is 77 °F in July (x = 7); the period is 12 months.'},
+ {t:'steps',id:'baltS',pts:4,q:'Retrieve the general sine function \\(h(x)=r\\sin(\\omega x+\\theta)+c\\) for any moment x of the measured year. Reasoning:'},
+ {t:'final',id:'balt',pts:1,q:'Answer: \\(h(x)\\) (write it out; the check uses h(12))',lab:'h(12) from your model =',a:35.01443,tol:0.01},
+ {t:'steps',id:'baltD',pts:1,q:'According to your model, what would Baltimore’s temperature for December (x = 12) look like? Reasoning & answer:'},
+ {h:'Q2 · Gun unit vector · /7'},
+ {t:'text',q:'The position of a moving target S with time t is \\(\\vec s(t)=\\vec a+t\\,\\overrightarrow{AB}\\), with A(−3, 12), B(13, 15) and \\(t=\\frac13\\).'},
+ {t:'steps',id:'gunS',pts:6,q:'Compute stepwise the gun unit vector \\(\\hat s=\\frac{\\overrightarrow{OS}}{\\|\\overrightarrow{OS}\\|}\\) which directs from the origin O to the moving target S.'},
+ {t:'final',id:'gunx',pts:0.5,q:'\\(\\hat s_x\\)',lab:'ŝₓ =',a:0.17666,tol:0.00001},
+ {t:'final',id:'guny',pts:0.5,q:'\\(\\hat s_y\\)',lab:'ŝ_y =',a:0.98427,tol:0.00001},
+ {h:'Q3 (GeoGebra) · City fireworks · /7'},
+ {t:'text',q:'A fuse is shot from ground level with an initial speed of 70 m/s at 75° with the horizontal, and explodes exactly at its highest point. Neglect air resistance, use g = 9.80665 m/s², and put the launch point in the origin.'},
+ {t:'steps',id:'fireS',pts:1,q:'Sketch (describe in words) the decomposition of the initial velocity vector and the trajectory.'},
+ {t:'final',id:'ft',pts:2,q:'Time (s) from launch to explosion.',lab:'t =',a:6.89479},
+ {t:'final',id:'fy',pts:3,q:'Height (m) at which the fuse explodes.',lab:'y_max =',a:233.095},
+ {t:'final',id:'fx',pts:1,q:'Horizontal displacement (m) from launch to explosion.',lab:'Δx =',a:124.91524},
+ {t:'steps',id:'fireT',pts:0,q:'Calculation steps for t, y_max and Δx:'}
+]}
+];
+/* ---------- state ---------- */
+S.exam=S.exam||{};
+const ES=id=>S.exam[id]||(S.exam[id]={v:{},t0:0,done:false,self:{}});
+let cur=null,tk=null;
+function list(){clearInterval(tk);cur=null;
+  EB.innerHTML='<div class="row" style="align-items:stretch">'+EXAMS.map(x=>{const s=S.exam[x.id];const st=s&&s.done?L('trimis · vezi rezultatul','submitted · see result'):s&&s.t0?L('în lucru','in progress'):L('neînceput','not started');return'<div class="card" style="flex:1 1 260px"><h4>'+x.title+'</h4><p>'+x.intro+'</p><p><b>⏱ '+x.mins+' min</b> · '+st+'</p><p class="row"><button class="chk" data-ex="'+x.id+'">'+(s&&s.t0&&!s.done?L('Continuă','Continue'):s&&s.done?L('Deschide','Open'):L('Începe','Start'))+'</button>'+(s&&s.t0?' <button class="btn2" data-rs="'+x.id+'">'+L('Reia de la zero','Start over')+'</button>':'')+'</p></div>'}).join('')+'</div>';
+  EB.querySelectorAll('[data-ex]').forEach(b=>b.onclick=()=>open(b.dataset.ex));EB.querySelectorAll('[data-rs]').forEach(b=>b.onclick=()=>{delete S.exam[b.dataset.rs];save();list()})}
+function left(x,s){return Math.max(0,x.mins*60-Math.floor((Date.now()-s.t0)/1000))}
+function fmtT(r){return Math.floor(r/60)+':'+String(r%60).padStart(2,'0')}
+function open(id){const x=EXAMS.find(e=>e.id===id),s=ES(id);if(!s.t0){s.t0=Date.now();save()}cur=x;
+  let h='<div class="examhead"><b>'+x.title+'</b><span id="etimer"></span><button class="btn2" id="eback">← '+L('toate examenele','all exams')+'</button></div>';
+  x.items.forEach((it,i)=>{const k=it.id||('n'+it.n),v=s.v[k]||'',dis=s.done?' disabled':'';
+    if(it.h){h+='<h3>'+it.h+'</h3>';return}
+    if(it.t==='text'){h+='<div class="eq etext">'+it.q+'</div>';return}
+    if(it.t==='short')h+='<div class="eq"><div><b>'+it.n+'.</b> '+it.q+'</div><input class="einp" data-k="'+k+'" value="'+esc(v)+'"'+dis+' autocomplete="off"></div>';
+    if(it.t==='mc'){const lab=it.lab||'ABCDE'.split('').map(c=>c+')');h+='<div class="eq"><div><b>'+it.n+'.</b> '+it.q+'</div><div class="qmc">'+it.o.map((o,j)=>'<label><input type="radio" name="'+k+'" value="'+j+'"'+(String(v)===String(j)?' checked':'')+dis+'> '+lab[j]+' '+o+'</label>').join('')+'</div></div>'}
+    if(it.t==='final')h+='<div class="eq"><div>'+it.q+' <span class="epts">/'+it.pts+'</span></div><div class="ans"><label>'+it.lab+'<input class="einp" data-k="'+k+'" value="'+esc(v)+'"'+dis+' autocomplete="off" inputmode="decimal"></label></div></div>';
+    if(it.t==='steps')h+='<div class="eq"><div>'+it.q+(it.pts?' <span class="epts">/'+it.pts+'</span>':'')+'</div><textarea class="einp etxt" data-k="'+k+'"'+dis+' placeholder="'+L('Pașii tăi, ca pe foaie…','Your steps, as on paper…')+'">'+esc(v)+'</textarea></div>'});
+  h+='<div id="eres"></div><p class="row">'+(s.done?'':'<button class="chk" id="esub">'+L('Predă examenul','Hand in')+'</button> ')+'<button class="btn2" id="ecopy">📋 '+L('Copiază pentru Claude','Copy for Claude')+'</button> <span id="ecmsg" class="hint"></span></p><textarea id="eout" class="etxt" readonly hidden></textarea>';
+  EB.innerHTML=h;em(EB);
+  EB.querySelectorAll('.einp').forEach(e=>e.addEventListener('input',()=>{s.v[e.dataset.k]=e.value;save()}));
+  EB.querySelectorAll('input[type=radio]').forEach(e=>e.addEventListener('change',()=>{s.v[e.name]=e.value;save()}));
+  $('eback').onclick=list;$('ecopy').onclick=()=>copyOut(x,s);if($('esub'))$('esub').onclick=()=>{if(!confirmBox())return;s.done=true;s.t1=Date.now();save();open(id)};
+  if(s.done)result(x,s);else{const tick=()=>{const r=left(x,s),e=$('etimer');if(e){e.textContent='⏱ '+fmtT(r);e.className=r<300?'elow':''}if(r<=0){clearInterval(tk);s.done=true;s.t1=Date.now();save();open(id)}};tick();tk=setInterval(tick,1000)}
+  window.scrollTo(0,EB.offsetTop-10)}
+function confirmBox(){const b=$('esub');if(b.dataset.ok)return true;b.dataset.ok=1;b.textContent=L('Sigur? Apasă din nou ca să predai','Sure? Press again to hand in');return false}
+function grade(x,s){const r={short:0,mc:0,ns:0,nm:0,pts:0,max:0,steps:0,rows:[]};
+  x.items.forEach(it=>{const k=it.id||('n'+it.n),v=s.v[k];
+    if(it.t==='short'){r.ns++;let ok=it.ck?!!(v&&it.ck(v)):!!s.self[k];if(it.ck===null)r.selfQ=true;if(ok)r.short++;r.rows.push({it,k,v,ok})}
+    if(it.t==='mc'){r.nm++;const ok=v!==undefined&&+v===it.a;if(ok)r.mc++;r.rows.push({it,k,v,ok})}
+    if(it.t==='final'){r.max+=it.pts;const ok=it.tol?Math.abs(num(v)-it.a)<=it.tol:near5(v,it.a);if(ok)r.pts+=it.pts;r.rows.push({it,k,v,ok})}
+    if(it.t==='steps'){r.steps+=it.pts;r.rows.push({it,k,v,ok:null})}});
+  return r}
+function result(x,s){const r=grade(x,s);let h='<div class="qcard">';
+  if(x.kind==='theory'){const g1=GA[r.short],g2=GA[r.mc];h+='<h3 style="margin-top:0;border:0">'+fm2(g1+g2)+' / 20</h3><p>'+L('Țintă','Target')+': '+r.short+'/10 → '+g1+' · '+L('Grilă','Multiple choice')+': '+r.mc+'/10 → '+g2+'</p>'}
+  else h+='<h3 style="margin-top:0;border:0">'+L('Răspunsuri finale','Final answers')+': '+fm2(r.pts)+' / '+r.max+'</h3><p>'+L('Mai sunt ','Another ')+r.steps+L(' puncte pe pași: apasă „Copiază pentru Claude” și lipește în chat ca să ți-i corectez.',' points are for the steps: press “Copy for Claude” and paste it in the chat so I can grade them.')+'</p>';
+  h+=r.rows.map(o=>{const it=o.it;let exp='',mine=o.v===undefined||o.v===''?'—':esc(o.v);
+    if(it.t==='mc'){const lab=it.lab||'ABCDE'.split('').map(c=>c+')');exp=lab[it.a];mine=o.v===undefined?'—':lab[+o.v]}
+    if(it.t==='short')exp=it.ans;if(it.t==='final')exp=fm5(it.a);if(it.t==='steps')return'';
+    const self=it.t==='short'&&it.ck===null?' <label class="hint"><input type="checkbox" data-self="'+o.k+'"'+(s.self[o.k]?' checked':'')+'> '+L('am avut-o corect','I had it right')+'</label>':'';
+    return'<div class="qrev '+(o.ok?'ok':'no')+'">'+(it.n?it.n+'. ':'')+(it.lab||'')+' '+L('tu','you')+': <b>'+mine+'</b> · '+L('oficial','official')+': '+exp+self+'</div>'}).join('');
+  h+='</div>';$('eres').innerHTML=h;em($('eres'));$('eres').querySelectorAll('[data-self]').forEach(c=>c.onchange=()=>{s.self[c.dataset.self]=c.checked;save();result(x,s)})}
+const fm2=v=>(+v.toFixed(2)).toString(),fm5=v=>(+v).toFixed(5);
+function copyOut(x,s){const r=grade(x,s),used=s.t0?Math.round(((s.t1||Date.now())-s.t0)/60000):0,strip=q=>String(q).replace(/<svg[\s\S]*?<\/svg>|<pre[\s\S]*?<\/pre>/g,' [figure] ').replace(/<br>/g,'\n').replace(/<[^>]+>/g,'').replace(/\\\(|\\\)/g,'$').replace(/&amp;/g,'&');
+  let t='=== dontfailinmaths · '+strip(x.title)+' · '+new Date().toLocaleString()+' · '+L('timp folosit','time used')+': '+used+' / '+x.mins+' min'+(s.done?'':' · ('+L('nepredat încă','not handed in yet')+')')+' ===\n';
+  x.items.forEach(it=>{const k=it.id||('n'+it.n),v=(s.v[k]||'').trim();
+    if(it.h){t+='\n## '+strip(it.h)+'\n';return}
+    if(it.t==='text'){t+='\n[CONTEXT] '+strip(it.q)+'\n';return}
+    if(it.t==='short'||it.t==='mc'){const row=r.rows.find(o=>o.k===k),lab=it.lab||'ABCDE'.split('').map(c=>c+')');t+='\n['+it.n+'] '+strip(it.q)+'\n'+L('Răspunsul meu','My answer')+': '+(it.t==='mc'?(v===''?'—':lab[+v]):v||'—')+'  →  '+(row.ok?'✓':'✗')+' ('+L('oficial','official')+': '+(it.t==='mc'?lab[it.a]:it.ans)+')\n';return}
+    if(it.t==='final'){const row=r.rows.find(o=>o.k===k);t+='\n[FINAL /'+it.pts+'] '+strip(it.q)+'\n'+it.lab+' '+(v||'—')+'  →  '+(row.ok?'✓':'✗')+' ('+L('oficial','official')+': '+fm5(it.a)+')\n';return}
+    if(it.t==='steps')t+='\n[STEPS'+(it.pts?' /'+it.pts:'')+'] '+strip(it.q)+'\n'+L('Pașii mei','My steps')+':\n'+(v||'(empty)')+'\n'});
+  t+='\n---\n'+(x.kind==='theory'?L('Scor automat: ','Auto score: ')+fm2(GA[r.short]+GA[r.mc])+' / 20\n':L('Puncte pe răspunsuri finale: ','Points on final answers: ')+fm2(r.pts)+' / '+r.max+'\n')+L('Claude: corectează-mi pașii ca la examenul LINA, pe puncte, spune-mi unde pierd puncte și ce să repet.','Claude: please grade my steps like the LINA exam, point by point, tell me where I lose points and what to review.');
+  const o=$('eout');o.hidden=false;o.value=t;o.select();const done=m=>$('ecmsg').textContent=m;try{navigator.clipboard.writeText(t).then(()=>done(L('Copiat ✓ Lipește-l în chat la Claude.','Copied ✓ Paste it into the chat with Claude.')),()=>done(L('Selectat: Ctrl+C','Selected: Ctrl+C')))}catch(e){done(L('Selectat: Ctrl+C','Selected: Ctrl+C'))}}
+window.__exam={EXAMS,grade:(id)=>grade(EXAMS.find(e=>e.id===id),ES(id))};
+list();
+}}
+
 function mathAll(){try{renderMathInElement(document.body,{delimiters:[{left:'\\[',right:'\\]',display:true},{left:'\\(',right:'\\)',display:false}],throwOnError:false});}catch(e){}trs();}
 if(window.renderMathInElement)mathAll();else addEventListener('load',mathAll);
 }

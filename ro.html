@@ -12,7 +12,7 @@
 <script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
 </head>
 <body>
-<nav class="top" aria-label="Sections"><div class="scroll" id="nav"><a class="brand" href="#start">dontfail<i>inmaths</i></a><a href="#studio">Studio</a><a href="#quiz">Test rapid</a><a href="#setup">GeoGebra</a><a href="#plan">Plan</a><a href="#l0">0 Aritmetică</a><a href="#l1">1 Triunghiuri</a><a href="#l2">2 Cercul unitate</a><a href="#l3">3 Funcții</a><a href="#l4">4 Vectori</a><a href="#l5">5 Cinematică</a><a href="#l6">6 Dot product</a><a href="#l7">7 Cross product</a><a href="#l8">8 Dinamică</a><a href="#l9">9 Matrici</a><a href="#l10">10 Transformări</a><a href="#l11">11 Scene graphs</a><a href="#mock">Mock exams</a><a href="#formule">Formule</a></div></nav>
+<nav class="top" aria-label="Sections"><div class="scroll" id="nav"><a class="brand" href="#start">dontfail<i>inmaths</i></a><a href="#studio">Studio</a><a href="#quiz">Test rapid</a><a href="#exam">Simulare examen</a><a href="#setup">GeoGebra</a><a href="#plan">Plan</a><a href="#l0">0 Aritmetică</a><a href="#l1">1 Triunghiuri</a><a href="#l2">2 Cercul unitate</a><a href="#l3">3 Funcții</a><a href="#l4">4 Vectori</a><a href="#l5">5 Cinematică</a><a href="#l6">6 Dot product</a><a href="#l7">7 Cross product</a><a href="#l8">8 Dinamică</a><a href="#l9">9 Matrici</a><a href="#l10">10 Transformări</a><a href="#l11">11 Scene graphs</a><a href="#mock">Mock exams</a><a href="#formule">Formule</a></div></nav>
 <section class="view" id="start">
 <div class="marq" aria-hidden="true"><span>★ bun venit pe dontfailinmaths ★ examenul e pe 15 ianuarie ★ nou: tot Studio-ul e gata, 31 de tickete ★ rezolvă, bifează, livrează ★ fără calculator la partea pe hârtie!!! ★ ★ bun venit pe dontfailinmaths ★ examenul e pe 15 ianuarie ★ nou: tot Studio-ul e gata, 31 de tickete ★ rezolvă, bifează, livrează ★ fără calculator la partea pe hârtie!!! ★ </span></div>
 <div class="band hero"><div class="wrap herogrid">
@@ -62,6 +62,11 @@
 <h2>Test rapid</h2>
 <p>Vezi unde ești înainte de examen. Alegi capitolele, primești întrebări scurte cu numere noi de fiecare dată și afli exact ce capitol mai trebuie lucrat. Nivelul se salvează pe device.</p>
 <div id="quizbox"></div>
+</div></div></section>
+<section class="view lesson" id="exam"><div class="band"><div class="wrap">
+<h2>Simulare examen</h2>
+<p>Examenele demo oficiale de pe LEHO (modulul „WeekEX Final Exam Info”) și mock-ul Lab08, cu cronometru. Grila se corectează automat cu notarea oficială. La problemele „solved by steps” îți scrii pașii, apoi apeși <b>📋 Copiază pentru Claude</b> și lipești textul în chat: ți-i corectez pe puncte, ca la examen. Răspunsurile se salvează pe device, poți închide și continua.</p>
+<div id="exambox"></div>
 </div></div></section>
 
 <section class="view lesson" id="setup"><div class="band"><div class="wrap">
@@ -490,7 +495,7 @@ Planetă: \(E_{\text{planet}}=R(\alpha)\,T(d,0)\) (orbiting). Lună: \(E_{\text{
 <div class="gg"><strong>În GeoGebra:</strong> deschide demo-urile <code>LINA-Theo12-Scenegraphs-(bone structure) / (jet) / (solar system).ggb</code> și uită-te în Algebra view cum sunt definite matricile E și T, apoi refă-le. Fă slider-e pentru unghiuri (α, β): asta se cere explicit („organize angular sliders”).</div>
 </div></div></section>
 <section class="view lesson" id="mock"><div class="band"><div class="wrap">
-<h2>Mock exams</h2>
+<h2>Mock exams</h2><p class="btw">Examenele <a href="#exam">demo oficiale (teorie + lab) și mock-ul ăsta sunt în simularea de examen</a>, cu cronometru și notare.</p>
 <p>Fă-le cronometrat și fără notițe, exact ca la examen: 80 de minute pe hârtie, apoi 40 de minute în GeoGebra. Scrie toți pașii, pentru că rezultatul singur nu ia puncte.</p>
 <ul class="obj" data-l="mock"><li>Am făcut mock exam-ul oficial (Lab08) cronometrat</li><li>Am făcut Practice exam 2 (cel de mai jos) cronometrat</li><li>Am refăcut tot ce am greșit</li></ul><p class="btw">Fă mock-ul pe hârtie, cu cronometru, înainte să te uiți la soluții. Altfel îți minți creierul că știi.</p>
 <h3>Mock oficial (Lab08)</h3>
