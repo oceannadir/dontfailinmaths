@@ -1724,6 +1724,125 @@ window.__exam={EXAMS,grade:(id)=>grade(EXAMS.find(e=>e.id===id),ES(id))};
 list();
 }}
 
+/* ================= THEORY IN SHORT: read mode + flashcards (cards in English, like the exam) ================= */
+{const TB=$('theobox');if(TB){
+const tm=e=>{try{renderMathInElement(e,{delimiters:[{left:'\\[',right:'\\]',display:true},{left:'\\(',right:'\\)',display:false}],throwOnError:false})}catch(_){}};
+/* [chapter, front, back]  ·  ★ = came up in the official demo exam */
+const CARDS=[
+['l0','What is the elementary period of sine and cosine?','\\(360^\\circ\\), i.e. \\(2\\pi\\) rad.'],
+['l0','★ Can the sum of two obtuse angles exceed the elementary period?','No. Each obtuse angle is below 180°, so the sum stays below 360°.'],
+['l0','Degrees ↔ radians?','deg → rad: \\(\\times\\frac{\\pi}{180}\\) · rad → deg: \\(\\times\\frac{180}{\\pi}\\) · 1 rad ≈ 57.29578°.'],
+['l0','Discriminant of \\(ax^2+bx+c=0\\), and what its sign tells you?','\\(D=b^2-4ac\\). D &gt; 0: two real roots · D = 0: one · D &lt; 0: none. Roots \\(x=\\frac{-b\\pm\\sqrt D}{2a}\\).'],
+['l1','SOH CAH TOA?','In a <b>right</b> triangle: \\(\\sin=\\frac{opp}{hyp}\\), \\(\\cos=\\frac{adj}{hyp}\\), \\(\\tan=\\frac{opp}{adj}\\).'],
+['l1','When can you use Pythagoras?','Only in a right triangle: \\(c^2=a^2+b^2\\), c the hypotenuse.'],
+['l1','Naming convention in a triangle?','Angle α sits at vertex A, β at B, γ at C. Side a is <b>opposite</b> A, b opposite B, c opposite C.'],
+['l1','Law of sines? When?','\\(\\frac{a}{\\sin\\alpha}=\\frac{b}{\\sin\\beta}=\\frac{c}{\\sin\\gamma}\\). When you know a side and its opposite angle (ASA, AAS, SSA).'],
+['l1','Law of cosines? When?','\\(a^2=b^2+c^2-2bc\\cos\\alpha\\). When you know two sides and the angle between them (SAS), or all three sides (SSS).'],
+['l1','Why is SSA the ambiguous case?','arcsin gives one angle, but \\(180^\\circ-\\alpha\\) has the same sine. Check whether that second angle still fits in the triangle.'],
+['l1','Area of a triangle from two sides and the angle between them?','\\(A=\\tfrac12ab\\sin\\gamma\\).'],
+['l2','Coordinates of a point on the unit circle at angle θ?','\\((\\cos\\theta,\\sin\\theta)\\): cos is x, sin is y.'],
+['l2','Signs per quadrant?','Q1: all + · Q2: only sin + · Q3: only tan + · Q4: only cos +.'],
+['l2','Exact values at 30°, 45°, 60°?','sin: \\(\\frac12,\\frac{\\sqrt2}2,\\frac{\\sqrt3}2\\) · cos: \\(\\frac{\\sqrt3}2,\\frac{\\sqrt2}2,\\frac12\\) · tan: \\(\\frac{\\sqrt3}3,1,\\sqrt3\\).'],
+['l2','Pythagorean identity?','\\(\\sin^2\\alpha+\\cos^2\\alpha=1\\), also with \\((\\sin(-\\alpha))^2\\) since squaring removes the sign.'],
+['l2','Negative angles: cos(−α), sin(−α), tan(−α), cot(−α)?','cos is even: \\(\\cos(-\\alpha)=\\cos\\alpha\\). The others are odd: \\(\\sin(-\\alpha)=-\\sin\\alpha\\), \\(\\tan(-\\alpha)=-\\tan\\alpha\\), \\(\\cot(-\\alpha)=-\\cot\\alpha\\).'],
+['l2','★ Is \\(\\cot(-\\alpha)\\tan\\alpha=1\\)?','No, it is <b>−1</b>: \\(\\cot(-\\alpha)=-\\cot\\alpha\\) and \\(\\cot\\alpha\\tan\\alpha=1\\). This was the false statement in demo Q11.'],
+['l2','tan and cot in terms of sin and cos?','\\(\\tan=\\frac{\\sin}{\\cos}\\), \\(\\cot=\\frac{\\cos}{\\sin}=\\frac1{\\tan}\\). tan is undefined at 90° + k·180°, cot at k·180°.'],
+['l2','sin and cos of \\(180^\\circ-\\alpha\\)?','\\(\\sin(180^\\circ-\\alpha)=\\sin\\alpha\\), \\(\\cos(180^\\circ-\\alpha)=-\\cos\\alpha\\).'],
+['l3','arcsin: domain and range?','In: \\([-1,1]\\) · out: \\([-\\frac\\pi2,\\frac\\pi2]\\).'],
+['l3','arccos: domain and range?','In: \\([-1,1]\\) · out: \\([0,\\pi]\\).'],
+['l3','★ arctan: domain and range?','In: <b>all of ℝ</b> · out: \\(]-\\frac\\pi2,\\frac\\pi2[\\) (open). So the domain options in demo Q12 were all wrong: “none of these”.'],
+['l3','★ \\(\\arcsin(-\\frac{\\sqrt2}2)\\)?','\\(-\\frac\\pi4\\). Not \\(\\frac{7\\pi}4\\): arcsin only answers in \\([-\\frac\\pi2,\\frac\\pi2]\\).'],
+['l3','Why use atan2(y, x) instead of arctan(y/x)?','arctan cannot tell Q1 from Q3 (or Q2 from Q4). atan2 looks at both signs and gives the full angle in \\((-\\pi,\\pi]\\).'],
+['l3','General sine function and its parameters?','\\(h(x)=r\\sin(\\omega x+\\theta)+c\\): amplitude \\(r=\\frac{max-min}2\\), midline \\(c=\\frac{max+min}2\\), \\(\\omega=\\frac{2\\pi}T\\), θ the phase shift.'],
+['l3','Period from ω?','\\(T=\\frac{2\\pi}{\\omega}\\).'],
+['l4','★ Point-to-vector formula \\(\\overrightarrow{KM}\\)?','\\(\\overrightarrow{KM}=\\vec m-\\vec k\\): head minus tail (end point minus start point).'],
+['l4','Length and unit vector?','\\(\\|\\vec v\\|=\\sqrt{x^2+y^2(+z^2)}\\) · \\(\\hat v=\\frac{\\vec v}{\\|\\vec v\\|}\\), length 1, same direction.'],
+['l4','Vector of length ℓ at angle α?','\\((\\ell\\cos\\alpha,\\;\\ell\\sin\\alpha)\\).'],
+['l4','★ Linearly independent base vectors means…','None of them can be written as a linear combination of the others.'],
+['l4','What does a set of base vectors that spans the space give you?','Every vector of the space is a linear combination of them.'],
+['l4','Multiplying a vector by λ?','Length × |λ|. λ &lt; 0 flips the direction.'],
+['l4','Lerp between A and B?','\\(P=A+t(B-A)\\): t = 0 gives A, t = 1 gives B, t = 0.5 the midpoint.'],
+['l5','The three kinematics equations, and how to pick one?','\\(v=v_0+at\\) (no Δx) · \\(\\Delta x=v_0t+\\frac12at^2\\) (no v) · \\(v^2=v_0^2+2a\\Delta x\\) (no t). Pick the one without the quantity you don’t know and don’t need.'],
+['l5','★ Velocity from an s–t graph?','The slope: \\(v=\\frac{\\Delta s}{\\Delta t}\\). From (3, −2) to (4, 5): \\(\\frac{5-(-2)}{1}=+7\\) m/s.'],
+['l5','★ Location vector of a projectile from the origin?','\\(\\vec s=\\big((v_0\\cos\\theta)t,\\;(v_0\\sin\\theta)t+\\frac12(-9.81)t^2,\\;0\\big)\\). The −9.81 already carries the minus: a second minus in front would make it fly up forever.'],
+['l5','Projectile: what stays constant?','The horizontal velocity \\(v_0\\cos\\theta\\). Gravity only changes the vertical part.'],
+['l5','Time to the top and maximum height?','\\(t_{top}=\\frac{v_0\\sin\\theta}g\\) · \\(y_{max}=\\frac{(v_0\\sin\\theta)^2}{2g}\\).'],
+['l6','★ What does the dot product return?','A <b>scalar</b> (a number): \\(\\vec a\\cdot\\vec b=\\sum a_ib_i=\\|\\vec a\\|\\|\\vec b\\|\\cos\\theta\\).'],
+['l6','★ Sign of the dot product and the angle?','&gt; 0: acute · = 0: right angle (perpendicular) · &lt; 0: <b>obtuse</b>.'],
+['l6','Angle between two vectors?','\\(\\theta=\\arccos\\frac{\\vec a\\cdot\\vec b}{\\|\\vec a\\|\\|\\vec b\\|}\\).'],
+['l6','\\(\\vec a\\cdot\\vec a\\)?','\\(\\|\\vec a\\|^2\\).'],
+['l6','Length of the projection of a on b?','\\(\\vec a\\cdot\\hat b\\) (dot with the <b>unit</b> vector of b).'],
+['l6','Dot product in lighting?','Brightness = \\(\\hat n\\cdot\\hat l\\) (normal · light direction), clamped at 0.'],
+['l7','What does the cross product return, and where does it exist?','A <b>vector</b>, only in 3D, perpendicular to both \\(\\vec a\\) and \\(\\vec b\\) (right-hand rule).'],
+['l7','Length of \\(\\vec a\\times\\vec b\\)?','\\(\\|\\vec a\\|\\|\\vec b\\|\\sin\\theta\\) = area of the parallelogram. The triangle is half of it.'],
+['l7','★ \\(\\vec a\\times\\vec a\\)?','The <b>zero vector</b> (not the number zero).'],
+['l7','★ \\(\\vec a\\times\\vec b=\\vec 0\\): which angle between them?','0° or 180°: the vectors are parallel or anti-parallel.'],
+['l7','Is the cross product commutative?','No: \\(\\vec a\\times\\vec b=-\\vec b\\times\\vec a\\) (anti-commutative).'],
+['l7','Height of a pyramid with base ABC and apex D?','\\(\\hat n=\\frac{\\vec{AB}\\times\\vec{AC}}{\\|\\ldots\\|}\\), then \\(h=|\\vec{AD}\\cdot\\hat n|\\): cross for the normal, dot to project.'],
+['l8','Newton’s second law?','\\(\\sum\\vec F=m\\vec a\\).'],
+['l8','Weight on an incline of angle θ?','Along the slope \\(mg\\sin\\theta\\), into the slope \\(mg\\cos\\theta\\) (balanced by the normal force N).'],
+['l8','Newton’s third law?','Action = reaction: equal size, opposite direction, acting on the other body.'],
+['l9','Size of a product?','\\((m\\times n)(n\\times p)=m\\times p\\). The inner sizes must match.'],
+['l9','Is \\(AB=BA\\)?','In general no: matrix multiplication is not commutative.'],
+['l9','Transpose and inverse of a product?','\\((AB)^T=B^TA^T\\) · \\((AB)^{-1}=B^{-1}A^{-1}\\): reverse the order.'],
+['l9','★ \\((\\lambda A)^{-1}\\)?','\\(\\lambda^{-1}A^{-1}\\). Not \\(\\lambda^{-1}A\\): that was the false statement in demo Q17.'],
+['l9','★ A matrix and its transpose have the same size. Square?','Yes: m × n and n × m equal means m = n.'],
+['l9','Inverse of a 2 × 2 matrix?','\\(\\begin{bmatrix}a&b\\\\c&d\\end{bmatrix}^{-1}=\\frac1{ad-bc}\\begin{bmatrix}d&-b\\\\-c&a\\end{bmatrix}\\). det = 0: singular, no inverse.'],
+['l10','Why 3 × 3 matrices for 2D?','Homogeneous coordinates (x, y, 1) let translation be a matrix product too.'],
+['l10','TRS order?','\\(M=T\\,R\\,S\\): S acts first (rightmost), then R, then T.'],
+['l10','★ Read a TRS matrix \\(\\begin{pmatrix}a&b&c\\\\k&l&m\\\\0&0&1\\end{pmatrix}\\)?','Translation (c, m) · \\(s_x=\\sqrt{a^2+k^2}\\) (column 1) · \\(s_y=\\sqrt{b^2+l^2}\\) (column 2) · \\(\\theta=\\operatorname{atan2}(k,a)\\).'],
+['l10','★ What does a scale \\(s_x\\) do to the matrix?','It multiplies only the first column: \\(T(5,0)R(\\theta)S(5,1)=\\begin{pmatrix}5\\cos\\theta&-\\sin\\theta&5\\\\5\\sin\\theta&\\cos\\theta&0\\\\0&0&1\\end{pmatrix}\\) (demo Q18).'],
+['l10','Rotate about a pivot P?','\\(T(P)\\,R(\\theta)\\,T(-P)\\).'],
+['l10','Orbit transformation?','\\(R(\\theta)\\,T(d,0)\\): translate first, then rotate around the parent. It breaks the TRS order on purpose.'],
+['l10','Column vs row formalism?','Transpose every matrix and reverse the order: \\(TRS\\,\\vec p\\) becomes \\(\\vec p^T S^TR^TT^T\\).'],
+['l11','What is an embedding transformation E?','The matrix that takes a child’s local space into its parent’s space.'],
+['l11','World position of a node deep in the tree?','\\(W=E_1E_2\\cdots E_n\\cdot p\\): root on the left, the node on the right.'],
+['l11','Bone embedding?','\\(E=T(\\ell_{parent},0)\\,R(\\text{angle})\\): mount at the end of the parent bone, then rotate.'],
+['l11','★ Planet/moon embedding (scale-free)?','Orbit: \\(E_2=R_2\\,T_2\\) (rotate around the planet after moving out).'],
+['l11','Where does the blueprint scale S go?','It stays at its own node (the body of that object) and is not passed on to the children: embeddings are scale-free.'],
+['l11','★ Embed bone B₃ (body S(2, 1)) in bone₂ space?','\\(T_3\\,R_3\\,S_{(2,1)}\\): the embedding E₃ = T₃R₃, times the body’s own scale.'],
+['l11','World angle of a child?','The sum of all rotation angles along the chain.'],
+['l12','The four stages of the rendering pipeline?','Application (CPU) → Geometry (3D, vertices) → Rasterizer (2D, pixels) → Display.'],
+['l12','What happens in the geometry stage?','Model → world, view transformation, vertex shader and per-vertex lighting, projection, clipping, screen mapping.'],
+['l12','★ What happens in the rasterizer stage?','Triangle setup and traversal, pixel shading, texturing, <b>depth testing</b> (z-buffer), blending.'],
+['l12','Frustum?','The truncated pyramid between the near and far plane that a 3D camera sees. Everything outside is clipped.'],
+['l12','Perspective projection onto a plane at distance d?','\\(x\'=\\frac{d\\,x}z\\), \\(y\'=\\frac{d\\,y}z\\): further away means smaller.'],
+['l12','Camera transformation F?','\\(F=T(\\vec c)\\,R(\\theta)\\,S(s)\\): takes the fixed game window to the camera window in the world.'],
+['l12','View transformation V?','\\(V=F^{-1}=S(\\tfrac1s)\\,R(-\\theta)\\,T(-\\vec c)\\): takes the world into the game window.'],
+['l12','★ Third column of V without scaling?','\\((-\\hat v_1\\cdot\\vec c,\\;-\\hat v_2\\cdot\\vec c,\\;1)\\), with \\(\\hat v_1=(\\cos\\theta,\\sin\\theta)\\), \\(\\hat v_2=(-\\sin\\theta,\\cos\\theta)\\). Not \\((-c_1,-c_2)\\) unless θ = 0.'],
+['l12','Zoom: s &lt; 1 or s &gt; 1?','s &lt; 1: smaller camera window → zoom in (×1/s bigger). s &gt; 1: zoom out.']
+];
+const CH={l0:'0 · Arithmetic',l1:'1 · Triangles',l2:'2 · Unit circle',l3:'3 · Functions',l4:'4 · Vectors',l5:'5 · Kinematics',l6:'6 · Dot product',l7:'7 · Cross product',l8:'8 · Dynamics',l9:'9 · Matrices',l10:'10 · TRS',l11:'11 · Scene graphs',l12:'12 · View'};
+CARDS.forEach((c,i)=>c.id=c[0]+'-'+i);
+S.th=S.th||{};
+let mode='cards',sel=new Set(Object.keys(CH)),onlyNew=false,deck=[],pos=0,flip=false,star=false;
+function pool(){return CARDS.filter(c=>sel.has(c[0])&&(!onlyNew||S.th[c.id]!==1)&&(!star||c[1].startsWith('★')))}
+function shuffle(a){for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
+function known(){return CARDS.filter(c=>S.th[c.id]===1).length}
+function top(){return'<div class="qtop"><b>'+L('Capitole','Chapters')+'</b> <button class="btn2" id="tall">'+L('toate','all')+'</button> <button class="btn2" id="tnone">'+L('niciunul','none')+'</button><div class="thchips">'+Object.keys(CH).map(k=>{const n=CARDS.filter(c=>c[0]===k),kn=n.filter(c=>S.th[c.id]===1).length;return'<label class="thchip"><input type="checkbox" value="'+k+'"'+(sel.has(k)?' checked':'')+'> '+CH[k]+' <small>'+kn+'/'+n.length+'</small></label>'}).join('')+'</div>'+
+  '<p class="row"><button class="'+(mode==='cards'?'chk':'btn2')+'" id="tmc">🃏 '+L('Cartonașe','Flashcards')+'</button> <button class="'+(mode==='read'?'chk':'btn2')+'" id="tmr">📖 '+L('Citește tot','Read it all')+'</button> <label><input type="checkbox" id="tonly"'+(onlyNew?' checked':'')+'> '+L('doar ce nu știu încă','only what I don’t know yet')+'</label> <label><input type="checkbox" id="tstar"'+(star?' checked':'')+'> '+L('doar ★ (a picat la demo)','only ★ (came up in the demo)')+'</label></p>'+
+  '<p class="hint">'+L('Știi ','You know ')+known()+' / '+CARDS.length+L(' cartonașe. Cartonașele sunt în engleză, ca examenul. ★ = a apărut în examenul demo oficial.',' cards. Cards are in English, like the exam. ★ = came up in the official demo exam.')+'</p></div>'}
+function bind(){TB.querySelectorAll('.thchip input').forEach(c=>c.onchange=()=>{c.checked?sel.add(c.value):sel.delete(c.value);restart()});
+  $('tall').onclick=()=>{sel=new Set(Object.keys(CH));restart()};$('tnone').onclick=()=>{sel=new Set();restart()};
+  $('tmc').onclick=()=>{mode='cards';restart()};$('tmr').onclick=()=>{mode='read';render()};$('tonly').onchange=e=>{onlyNew=e.target.checked;restart()};$('tstar').onchange=e=>{star=e.target.checked;restart()}}
+function restart(){deck=shuffle(pool());pos=0;flip=false;render()}
+function render(){let h=top();
+  if(mode==='read'){const p=pool();Object.keys(CH).filter(k=>p.some(c=>c[0]===k)).forEach(k=>{h+='<h3>'+CH[k]+'</h3><dl class="thlist">'+p.filter(c=>c[0]===k).map(c=>'<dt>'+(S.th[c.id]===1?'✓ ':'')+c[1]+'</dt><dd>'+c[2]+'</dd>').join('')+'</dl>'});if(!p.length)h+='<p>'+L('Niciun cartonaș pentru selecția asta.','No cards for this selection.')+'</p>'}
+  else if(!deck.length)h+='<div class="qcard"><p>'+(pool().length?'':L('Niciun cartonaș pentru selecția asta. ','No cards for this selection. '))+(onlyNew&&!pool().length?L('Le știi pe toate! 🎉','You know them all! 🎉'):'')+'</p></div>';
+  else if(pos>=deck.length){const k=deck.filter(c=>S.th[c.id]===1).length;h+='<div class="qcard"><h3 style="margin-top:0;border:0">'+L('Gata runda!','Round done!')+' '+k+' / '+deck.length+L(' știute',' known')+'</h3><p class="row"><button class="chk" id="tagain">'+L('Încă o rundă','Another round')+'</button> <button class="btn2" id="twrong">'+L('Doar ce nu am știut','Only the ones I missed')+'</button></p></div>'}
+  else{const c=deck[pos];h+='<div class="thcard'+(flip?' fl':'')+'" id="tcard" tabindex="0"><div class="thmeta">'+CH[c[0]]+' · '+(pos+1)+' / '+deck.length+'</div><div class="thq">'+c[1]+'</div>'+(flip?'<div class="tha">'+c[2]+'</div>':'<div class="thhint">'+L('click sau Space ca să întorci','click or Space to flip')+'</div>')+'</div>'+
+    '<p class="row">'+(flip?'<button class="btn2" id="tno">✗ '+L('Nu știam','Didn’t know')+' (1)</button> <button class="chk" id="tyes">✓ '+L('Știam','Knew it')+' (2)</button>':'<button class="chk" id="tflip">'+L('Întoarce','Flip')+' (Space)</button>')+'</p>'}
+  TB.innerHTML=h;tm(TB);bind();
+  const tc=$('tcard');if(tc)tc.onclick=()=>{flip=!flip;render()};if($('tflip'))$('tflip').onclick=()=>{flip=true;render()};
+  if($('tyes'))$('tyes').onclick=()=>mark(1);if($('tno'))$('tno').onclick=()=>mark(0);
+  if($('tagain'))$('tagain').onclick=restart;if($('twrong'))$('twrong').onclick=()=>{deck=shuffle(deck.filter(c=>S.th[c.id]!==1));pos=0;flip=false;render()}}
+function mark(v){const c=deck[pos];S.th[c.id]=v;save();pos++;flip=false;render()}
+document.addEventListener('keydown',e=>{if(!document.querySelector('#teorie.on')||mode!=='cards'||/INPUT|TEXTAREA/.test(document.activeElement.tagName))return;if(pos>=deck.length)return;
+  if(e.code==='Space'){e.preventDefault();flip=!flip;render()}else if(flip&&e.key==='1')mark(0);else if(flip&&e.key==='2')mark(1)});
+window.__theory={CARDS};
+restart();
+}}
+
 function mathAll(){try{renderMathInElement(document.body,{delimiters:[{left:'\\[',right:'\\]',display:true},{left:'\\(',right:'\\)',display:false}],throwOnError:false});}catch(e){}trs();}
 if(window.renderMathInElement)mathAll();else addEventListener('load',mathAll);
 }

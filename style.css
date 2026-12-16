@@ -299,3 +299,14 @@ svg.trifig text{paint-order:stroke;stroke:var(--pg);stroke-width:4px;stroke-line
 .epts{font:700 14px var(--fc);color:var(--mag)}
 .efig{display:block;max-width:420px;width:100%;margin:8px 0;color:var(--tx)}
 .etree{font:14px/1.35 var(--fm);background:var(--fbx);border:1px dashed #999;padding:8px;display:inline-block;margin:8px 0}
+
+/* theory flashcards */
+.thchips{display:flex;flex-wrap:wrap;gap:6px 14px;margin:8px 0}
+.thchip{font:15px var(--fa)}.thchip small{color:var(--mag)}
+.thcard{background:var(--box);border:3px outset #ccc;max-width:720px;min-height:220px;padding:18px 22px;cursor:pointer;margin:12px 0;outline:none}
+.thcard.fl{border-style:inset}
+.thmeta{font:13px var(--fc);color:var(--mag);margin-bottom:10px}
+.thq{font:700 20px/1.4 var(--fc)}
+.tha{margin-top:16px;padding-top:12px;border-top:2px dashed #999;font:18px/1.5 var(--fa)}
+.thhint{margin-top:30px;color:#888;font:14px var(--fa)}
+.thlist dt{font:700 16px var(--fc);margin-top:12px}.thlist dd{margin:4px 0 0 18px;font:16px/1.5 var(--fa)}

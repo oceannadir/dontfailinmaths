@@ -12,7 +12,7 @@
 <script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
 </head>
 <body>
-<nav class="top" aria-label="Sections"><div class="scroll" id="nav"><a class="brand" href="#start">dontfail<i>inmaths</i></a><a href="#studio">Studio</a><a href="#quiz">Quick check</a><a href="#exam">Exam simulator</a><a href="#setup">GeoGebra</a><a href="#plan">Plan</a><a href="#l0">0 Arithmetic</a><a href="#l1">1 Triangles</a><a href="#l2">2 Unit circle</a><a href="#l3">3 Functions</a><a href="#l4">4 Vectors</a><a href="#l5">5 Kinematics</a><a href="#l6">6 Dot product</a><a href="#l7">7 Cross product</a><a href="#l8">8 Dynamics</a><a href="#l9">9 Matrices</a><a href="#l10">10 Transformations</a><a href="#l11">11 Scene graphs</a><a href="#l12">12 View</a><a href="#mock">Mock exams</a><a href="#formule">Formulas</a></div></nav>
+<nav class="top" aria-label="Sections"><div class="scroll" id="nav"><a class="brand" href="#start">dontfail<i>inmaths</i></a><a href="#studio">Studio</a><a href="#quiz">Quick check</a><a href="#exam">Exam simulator</a><a href="#teorie">Theory in short</a><a href="#setup">GeoGebra</a><a href="#plan">Plan</a><a href="#l0">0 Arithmetic</a><a href="#l1">1 Triangles</a><a href="#l2">2 Unit circle</a><a href="#l3">3 Functions</a><a href="#l4">4 Vectors</a><a href="#l5">5 Kinematics</a><a href="#l6">6 Dot product</a><a href="#l7">7 Cross product</a><a href="#l8">8 Dynamics</a><a href="#l9">9 Matrices</a><a href="#l10">10 Transformations</a><a href="#l11">11 Scene graphs</a><a href="#l12">12 View</a><a href="#mock">Mock exams</a><a href="#formule">Formulas</a></div></nav>
 <section class="view" id="start">
 <div class="marq" aria-hidden="true"><span>★ welcome to dontfailinmaths ★ the exam is on 15 january ★ new: exam simulator + chapter 12, 34 tickets ★ solve stuff, tick stuff, ship stuff ★ no calculator on the paper part!!! ★ ★ welcome to dontfailinmaths ★ the exam is on 15 january ★ new: exam simulator + chapter 12, 34 tickets ★ solve stuff, tick stuff, ship stuff ★ no calculator on the paper part!!! ★ </span></div>
 <div class="band hero"><div class="wrap herogrid">
@@ -67,6 +67,11 @@
 <h2>Exam simulator</h2>
 <p>The official demo exams from LEHO (module “WeekEX Final Exam Info”) and the Lab08 mock, with a timer. Multiple choice is graded automatically with the official grading. For the “solved by steps” problems you write your steps, then press <b>📋 Copy for Claude</b> and paste the text into the chat: I grade them point by point, like the exam. Answers are saved on this device, so you can close it and continue.</p>
 <div id="exambox"></div>
+</div></div></section>
+<section class="view lesson" id="teorie"><div class="band"><div class="wrap">
+<h2>Theory in short</h2>
+<p>Everything you need for the theory part (multiple choice + short answers), on flashcards. Flip them, then say honestly whether you knew them: the known ones are saved, so you can repeat only what you don’t know yet. “Read it all” shows them as a cheat sheet, by chapter. 10 minutes a day, on your phone, is enough.</p>
+<div id="theobox"></div>
 </div></div></section>
 
 <section class="view lesson" id="setup"><div class="band"><div class="wrap">

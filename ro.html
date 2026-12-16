@@ -12,7 +12,7 @@
 <script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
 </head>
 <body>
-<nav class="top" aria-label="Sections"><div class="scroll" id="nav"><a class="brand" href="#start">dontfail<i>inmaths</i></a><a href="#studio">Studio</a><a href="#quiz">Test rapid</a><a href="#exam">Simulare examen</a><a href="#setup">GeoGebra</a><a href="#plan">Plan</a><a href="#l0">0 Aritmetică</a><a href="#l1">1 Triunghiuri</a><a href="#l2">2 Cercul unitate</a><a href="#l3">3 Funcții</a><a href="#l4">4 Vectori</a><a href="#l5">5 Cinematică</a><a href="#l6">6 Dot product</a><a href="#l7">7 Cross product</a><a href="#l8">8 Dinamică</a><a href="#l9">9 Matrici</a><a href="#l10">10 Transformări</a><a href="#l11">11 Scene graphs</a><a href="#l12">12 View</a><a href="#mock">Mock exams</a><a href="#formule">Formule</a></div></nav>
+<nav class="top" aria-label="Sections"><div class="scroll" id="nav"><a class="brand" href="#start">dontfail<i>inmaths</i></a><a href="#studio">Studio</a><a href="#quiz">Test rapid</a><a href="#exam">Simulare examen</a><a href="#teorie">Teorie pe scurt</a><a href="#setup">GeoGebra</a><a href="#plan">Plan</a><a href="#l0">0 Aritmetică</a><a href="#l1">1 Triunghiuri</a><a href="#l2">2 Cercul unitate</a><a href="#l3">3 Funcții</a><a href="#l4">4 Vectori</a><a href="#l5">5 Cinematică</a><a href="#l6">6 Dot product</a><a href="#l7">7 Cross product</a><a href="#l8">8 Dinamică</a><a href="#l9">9 Matrici</a><a href="#l10">10 Transformări</a><a href="#l11">11 Scene graphs</a><a href="#l12">12 View</a><a href="#mock">Mock exams</a><a href="#formule">Formule</a></div></nav>
 <section class="view" id="start">
 <div class="marq" aria-hidden="true"><span>★ bun venit pe dontfailinmaths ★ examenul e pe 15 ianuarie ★ nou: simulare de examen + capitolul 12, 34 de tickete ★ rezolvă, bifează, livrează ★ fără calculator la partea pe hârtie!!! ★ ★ bun venit pe dontfailinmaths ★ examenul e pe 15 ianuarie ★ nou: simulare de examen + capitolul 12, 34 de tickete ★ rezolvă, bifează, livrează ★ fără calculator la partea pe hârtie!!! ★ </span></div>
 <div class="band hero"><div class="wrap herogrid">
@@ -67,6 +67,11 @@
 <h2>Simulare examen</h2>
 <p>Examenele demo oficiale de pe LEHO (modulul „WeekEX Final Exam Info”) și mock-ul Lab08, cu cronometru. Grila se corectează automat cu notarea oficială. La problemele „solved by steps” îți scrii pașii, apoi apeși <b>📋 Copiază pentru Claude</b> și lipești textul în chat: ți-i corectez pe puncte, ca la examen. Răspunsurile se salvează pe device, poți închide și continua.</p>
 <div id="exambox"></div>
+</div></div></section>
+<section class="view lesson" id="teorie"><div class="band"><div class="wrap">
+<h2>Teorie pe scurt</h2>
+<p>Tot ce trebuie să știi pentru partea de teorie (grilă + răspuns scurt), pe cartonașe. Le întorci, apoi spui sincer dacă le-ai știut: cele știute se salvează și poți repeta doar ce nu știi încă. Modul „Citește tot” le arată ca pe o fițuică, pe capitole. 10 minute pe zi, pe telefon, ajung.</p>
+<div id="theobox"></div>
 </div></div></section>
 
 <section class="view lesson" id="setup"><div class="band"><div class="wrap">
