@@ -310,3 +310,13 @@ svg.trifig text{paint-order:stroke;stroke:var(--pg);stroke-width:4px;stroke-line
 .tha{margin-top:16px;padding-top:12px;border-top:2px dashed #999;font:18px/1.5 var(--fa)}
 .thhint{margin-top:30px;color:#888;font:14px var(--fa)}
 .thlist dt{font:700 16px var(--fc);margin-top:12px}.thlist dd{margin:4px 0 0 18px;font:16px/1.5 var(--fa)}
+
+.thset{margin:8px 0 4px}.thset summary{cursor:pointer;font:700 15px var(--fc);padding:6px 0}
+.threte{display:flex;gap:10px;flex-wrap:wrap;margin:10px 0}
+@media (max-width:700px){
+ .thcard{min-height:46vh;padding:16px;margin:8px 0}.thq{font-size:19px}.tha{font-size:17px}
+ .threte{position:sticky;bottom:0;background:var(--pg);padding:8px 0 12px;z-index:4}
+ .threte button{flex:1;min-height:52px;font-size:18px}
+ .thchip{font-size:14px}
+}
+@media (max-width:700px){body:has(#teorie.on) .lang{display:none}#teorie>.band>.wrap>p:first-of-type{font-size:15px}}
