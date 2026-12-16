@@ -1519,14 +1519,14 @@ const EXAMS=[
  {h:L('Întrebări-țintă (răspuns scurt)','Target questions (short answer)')},
  {t:'short',n:1,q:'The sum of two obtuse angles exceeds the elementary period (Yes/No)?',ans:'N (No)',ck:s=>/^(n|no|nu)$/i.test(nz(s))},
  {t:'short',n:2,q:'Determine \\(\\arcsin\\!\\left(-\\frac{\\sqrt2}{2}\\right)\\) in radian.',ans:'−π/4',ck:s=>Math.abs(num(s)+Math.PI/4)<1e-4},
- {t:'short',n:3,q:'Complete this so-called ‘Point-to-Vector’ formula \\(\\overrightarrow{KM}=\\ldots\\)?',ans:'m⃗ − k⃗ (M − K)',ck:s=>/^(o?m)-(o?k)$/.test(nz(s).replace(/[()]/g,''))},
+ {t:'short',n:3,q:'Complete this so-called ‘Point-to-Vector’ formula \\(\\overrightarrow{KM}=\\ldots\\)?',ans:'m − k  (position vectors: M − K)',ck:s=>/^(o?m)-(o?k)$/.test(nz(s).replace(/[()]/g,''))},
  {t:'short',n:4,q:'Determine the constant velocity (in m/s) between second 3 and second 4 from the graph (both axes in SI units).'+FIG.st,ans:'+7',ck:s=>Math.abs(num(String(s).replace(/m\/s/,''))-7)<1e-6},
  {t:'short',n:5,q:'Which object type does the dot product of two vector objects return (SCALAR or VECTOR)?',ans:'SCALAR',ck:s=>/scalar|scalair/.test(nz(s))},
  {t:'short',n:6,q:'When a cross product \\(\\vec a\\times\\vec b\\) equals the zero vector, which angle (in degrees) do \\(\\vec a\\) and \\(\\vec b\\) mutually subtend?',ans:'0°, 180°',ck:s=>{const z=nz(s);return/(^|[^0-9])0/.test(z)&&/180/.test(z)}},
  {t:'short',n:7,q:'When a matrix and its transpose matrix are of the same size, they must be square sized (Yes/No)?',ans:'Y (Yes)',ck:s=>/^(y|yes|da)$/i.test(nz(s))},
  {t:'short',n:8,q:'Given the TRS-composite action matrix \\(A=\\begin{pmatrix}a&b&c\\\\k&l&m\\\\0&0&1\\end{pmatrix}\\), answer the expression which determines the vertical scale factor \\(s_y\\).',ans:'s_y = √(b² + l²)',ck:s=>{const z=nz(s).replace(/s_?y=/,'').replace(/√/g,'sqrt').replace(/²/g,'^2');return/^sqrt\((b\^2\+l\^2|l\^2\+b\^2)\)$/.test(z)}},
  {t:'short',n:9,q:'Given the object tree of this solar system, answer the scale-free product matrix (for instance as T2·R1·R2, without any S) of the local embedding in the planet local space of the moon local space.'+FIG.solar,ans:'E2 = R2 · T2',ck:s=>nz(s).replace(/^e2=/,'')==='r2t2'},
- {t:'short',n:10,q:'Given the camera transformation \\(F_{\\vec c}(\\theta)=\\begin{pmatrix}s_x\\cos\\theta&-s_y\\sin\\theta&c_1\\\\s_x\\sin\\theta&s_y\\cos\\theta&c_2\\\\0&0&1\\end{pmatrix}\\) without scaling (\\(s_x=s_y=1\\)), return from its view transformation \\(V_{\\vec c}(\\theta)\\) only the third column.',ans:'(−v̂₁·c⃗, −v̂₂·c⃗, 1) where v̂₁, v̂₂ are the camera’s axis unit vectors',ck:null},
+ {t:'short',n:10,q:'Given the camera transformation \\(F_{\\vec c}(\\theta)=\\begin{pmatrix}s_x\\cos\\theta&-s_y\\sin\\theta&c_1\\\\s_x\\sin\\theta&s_y\\cos\\theta&c_2\\\\0&0&1\\end{pmatrix}\\) without scaling (\\(s_x=s_y=1\\)), return from its view transformation \\(V_{\\vec c}(\\theta)\\) only the third column.',ans:'(−v̂₁·c, −v̂₂·c, 1), where v̂₁, v̂₂ are the camera’s axis unit vectors and c is the camera position',ck:null},
  {h:L('Grilă (multiple choice)','Multiple choice')},
  {t:'mc',n:11,q:'Which single statement is false for angles \\(\\alpha\\neq k(90^\\circ)\\), \\(k\\in\\mathbb Z\\)?',o:['\\(\\cot(-\\alpha)\\tan\\alpha=1\\)','\\((\\sin(-\\alpha))^2+(\\cos\\alpha)^2=1\\)','\\(\\cot(-\\alpha)=\\frac{1}{\\tan(-\\alpha)}\\)','\\(\\cos(-\\alpha)=\\cos\\alpha\\)'],a:0},
  {t:'mc',n:12,q:'Select the one true domain in \\(\\mathbb R\\) of the function \\(\\arctan(x)\\).',o:['\\([-1,1]\\)','\\(]-1,1[\\)','\\([-\\frac\\pi2,\\frac\\pi2]\\)','\\(]-\\frac\\pi2,\\frac\\pi2[\\)','none of these'],a:4},
@@ -1622,7 +1622,7 @@ function result(x,s){const r=grade(x,s);let h='<div class="qcard">';
     if(it.t==='mc'){const lab=it.lab||'ABCDE'.split('').map(c=>c+')');exp=lab[it.a];mine=o.v===undefined?'—':lab[+o.v]}
     if(it.t==='short')exp=it.ans;if(it.t==='final')exp=fm5(it.a);if(it.t==='steps')return'';
     const self=it.t==='short'&&it.ck===null?' <label class="hint"><input type="checkbox" data-self="'+o.k+'"'+(s.self[o.k]?' checked':'')+'> '+L('am avut-o corect','I had it right')+'</label>':'';
-    return'<div class="qrev '+(o.ok?'ok':'no')+'">'+(it.n?it.n+'. ':'')+(it.lab||'')+' '+L('tu','you')+': <b>'+mine+'</b> · '+L('oficial','official')+': '+exp+self+'</div>'}).join('');
+    return'<div class="qrev '+(o.ok?'ok':'no')+'">'+(it.n?it.n+'. ':'')+(it.t==='final'?it.lab:'')+' '+L('tu','you')+': <b>'+mine+'</b> · '+L('oficial','official')+': '+exp+self+'</div>'}).join('');
   h+='</div>';$('eres').innerHTML=h;em($('eres'));$('eres').querySelectorAll('[data-self]').forEach(c=>c.onchange=()=>{s.self[c.dataset.self]=c.checked;save();result(x,s)})}
 const fm2=v=>(+v.toFixed(2)).toString(),fm5=v=>(+v).toFixed(5);
 function copyOut(x,s){const r=grade(x,s),used=s.t0?Math.round(((s.t1||Date.now())-s.t0)/60000):0,strip=q=>String(q).replace(/<svg[\s\S]*?<\/svg>|<pre[\s\S]*?<\/pre>/g,' [figure] ').replace(/<br>/g,'\n').replace(/<[^>]+>/g,'').replace(/\\\(|\\\)/g,'$').replace(/&amp;/g,'&');
